@@ -1,0 +1,15 @@
+# Secrets / per-developer config
+app/env/*.json
+!app/env/example.json
+.env
+.env.*
+supabase/.env
+supabase/.temp/
+supabase/.branches/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
