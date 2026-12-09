@@ -1,0 +1,57 @@
+# Project schedule
+
+Machine-readable version: [`schedule.csv`](schedule.csv) (one row per bar; import it into
+Excel, Google Sheets, GanttProject or Mermaid to draw the Gantt chart).
+
+## How commits map to the chart
+
+Every commit subject starts with its task ID, e.g. `[S0-T05] Add senior-friendly design
+system`. To list the commits for one bar:
+
+```
+git log --oneline --grep "\[S0-T05\]"
+```
+
+Commit dates are the real time the work was committed; they are not back- or forward-dated.
+Sprint 0 was built and committed on 9 December 2026, so its tasks all sit on that day.
+From Sprint 1, each task's commits land on the days the work is actually done, and new
+task IDs (`S1-T01`, `S1-T02`, …) are added to `schedule.csv` as the sprint is planned.
+
+## Plan (from 9 December 2026)
+
+Assumptions, to adjust once the course deadlines are confirmed:
+
+- Two-week sprints, built in the order of `IMPLEMENTATION_PLAN.md` §4.
+- Sprint 2 gets three weeks because it spans the year-end break.
+- Sprints 3, 4 and 6 only depend on Sprint 1, so with the team working in parallel they can
+  overlap; the dates below are the sequential worst case.
+
+| Sprint | Module | Owner | Start | End |
+|--------|--------|-------|-------|-----|
+| 0 | Foundation | Luqmaan | 9 Dec 2026 | 9 Dec 2026 (done) |
+| 1 | Auth & Pairing | Luqmaan | 10 Dec 2026 | 23 Dec 2026 |
+| 2 | Health & Safety | Parisa | 24 Dec 2026 | 13 Jan 2027 |
+| 3 | Geofencing & Map | Raza | 14 Jan 2027 | 27 Jan 2027 |
+| 4 | Learning | Leena | 28 Jan 2027 | 10 Feb 2027 |
+| 5 | AI | Numaan | 11 Feb 2027 | 24 Feb 2027 |
+| 6 | Messaging | Numaan | 25 Feb 2027 | 10 Mar 2027 |
+| 7 | Admin Web | Luqmaan | 11 Mar 2027 | 24 Mar 2027 |
+| 8 | Integration & QA | Whole team | 25 Mar 2027 | 7 Apr 2027 |
+
+```mermaid
+gantt
+  title Babushka! build plan
+  dateFormat YYYY-MM-DD
+  section Foundation
+  Sprint 0 Foundation        :done, s0, 2026-12-09, 1d
+  section Modules
+  Sprint 1 Auth & Pairing    :s1, 2026-12-10, 14d
+  Sprint 2 Health & Safety   :s2, after s1, 21d
+  Sprint 3 Geofencing & Map  :s3, after s2, 14d
+  Sprint 4 Learning          :s4, after s3, 14d
+  Sprint 5 AI                :s5, after s4, 14d
+  Sprint 6 Messaging         :s6, after s5, 14d
+  Sprint 7 Admin Web         :s7, after s6, 14d
+  section Release
+  Sprint 8 Integration & QA  :s8, after s7, 14d
+```

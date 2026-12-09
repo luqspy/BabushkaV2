@@ -1,0 +1,21 @@
+id,sprint,task,owner,start,end,status,depends_on
+S0-T01,0,Repository setup and implementation plan,Luqmaan,2026-12-09,2026-12-09,done,
+S0-T02,0,Supabase schema RLS and seed,Luqmaan,2026-12-09,2026-12-09,done,S0-T01
+S0-T03,0,Flutter project for Android iOS and web,Luqmaan,2026-12-09,2026-12-09,done,S0-T01
+S0-T04,0,EN and BM localisation,Luqmaan,2026-12-09,2026-12-09,done,S0-T03
+S0-T05,0,Senior-friendly design system,Luqmaan,2026-12-09,2026-12-09,done,S0-T03
+S0-T06,0,Clay icons and Oyen mascot,Luqmaan,2026-12-09,2026-12-09,done,S0-T05
+S0-T07,0,Routing shell and Sprint 0 screens,Luqmaan,2026-12-09,2026-12-09,done,S0-T04;S0-T05
+S0-T08,0,Widget and contrast tests,Luqmaan,2026-12-09,2026-12-09,done,S0-T07
+S0-T09,0,CI workflow,Luqmaan,2026-12-09,2026-12-09,done,S0-T08
+S0-T10,0,Design decisions and Sprint 0 report,Luqmaan,2026-12-09,2026-12-09,done,S0-T07
+S0-T11,0,Senior UX skill package,Luqmaan,2026-12-09,2026-12-09,done,S0-T10
+S0-T12,0,Project schedule,Luqmaan,2026-12-09,2026-12-09,done,S0-T01
+S1,1,Auth and pairing (sign-up/in; role onboarding; 6-digit and QR pairing; PDPA consent),Luqmaan,2026-12-10,2026-12-23,planned,S0-T12
+S2,2,Health and safety (medicines; reminders; dose check-in; SOS; I'm OK check-in),Parisa,2026-12-24,2027-01-13,planned,S1
+S3,3,Geofencing and map (opt-in sharing; live map; safe zones; alerts; 30-day retention),Raza,2027-01-14,2027-01-27,planned,S1
+S4,4,Learning (catalogue; lesson player with TTS; quizzes; progress; seeded courses),Leena,2027-01-28,2027-02-10,planned,S1
+S5,5,AI (companion; scam checker; course helper; guardrails; rate limits),Numaan,2027-02-11,2027-02-24,planned,S4
+S6,6,Messaging (family chat; channels; realtime; report and block; moderation queue),Numaan,2027-02-25,2027-03-10,planned,S1
+S7,7,Admin web (analytics; user management; course CMS; moderation; audit log),Luqmaan,2027-03-11,2027-03-24,planned,S4;S6
+S8,8,Integration and QA (accessibility pass; BM review; tests; demo data; guides; APK),Whole team,2027-03-25,2027-04-07,planned,S2;S3;S5;S7
