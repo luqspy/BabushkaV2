@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Babushka clay icon: two chat bubbles with a heart. Original artwork. -->
+  <defs>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1B2B24" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#1B2B24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#55DB90"/>
+      <stop offset="1" stop-color="#0C8A45"/>
+    </linearGradient>
+    <linearGradient id="white" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D3E0DA"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8F8F"/>
+      <stop offset="1" stop-color="#D9374A"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="62" cy="108" rx="40" ry="6" fill="url(#shadow)"/>
+  <path d="M30 18 h40 a18 18 0 0 1 18 18 v10 a18 18 0 0 1 -18 18 h-26 l-14 11 v-12 a18 18 0 0 1 -16 -17 v-10 a18 18 0 0 1 16 -18 z" fill="url(#green)"/>
+  <rect x="22" y="24" width="30" height="6" rx="3" fill="#FFFFFF" opacity="0.35"/>
+  <circle cx="38" cy="42" r="4" fill="#FFFFFF"/>
+  <circle cx="51" cy="42" r="4" fill="#FFFFFF"/>
+  <circle cx="64" cy="42" r="4" fill="#FFFFFF" opacity="0.6"/>
+  <path d="M54 48 h40 a18 18 0 0 1 18 18 v10 a18 18 0 0 1 -16 17 v12 l-14 -11 h-28 a18 18 0 0 1 -18 -18 v-10 a18 18 0 0 1 18 -18 z" fill="url(#white)"/>
+  <path d="M75 92 C 60 82 61 68 69 67 C 72.5 66.6 75 70 75 70 C 75 70 77.5 66.6 81 67 C 89 68 90 82 75 92 Z" fill="url(#heart)"/>
+  <ellipse cx="70" cy="72" rx="3" ry="2" fill="#FFFFFF" opacity="0.6"/>
+</svg>

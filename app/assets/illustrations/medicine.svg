@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Babushka clay icon: medicine bottle and capsule. Original artwork. -->
+  <defs>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1B2B24" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#1B2B24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC46B"/>
+      <stop offset="0.55" stop-color="#F29A2E"/>
+      <stop offset="1" stop-color="#C96A12"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#CFDCD6"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4FD98A"/>
+      <stop offset="1" stop-color="#0C8A45"/>
+    </linearGradient>
+    <linearGradient id="white" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D5E2DC"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="106" rx="40" ry="7" fill="url(#shadow)"/>
+  <rect x="28" y="36" width="50" height="66" rx="13" fill="url(#bottle)"/>
+  <rect x="34" y="42" width="8" height="52" rx="4" fill="#FFFFFF" opacity="0.35"/>
+  <rect x="33" y="56" width="40" height="28" rx="7" fill="#FFFDF8"/>
+  <rect x="49" y="61" width="8" height="18" rx="2.5" fill="#0C8A45"/>
+  <rect x="44" y="66" width="18" height="8" rx="2.5" fill="#0C8A45"/>
+  <rect x="25" y="20" width="56" height="20" rx="8" fill="url(#cap)"/>
+  <g stroke="#B7C7C0" stroke-width="2" stroke-linecap="round">
+    <line x1="36" y1="25" x2="36" y2="35"/>
+    <line x1="46" y1="25" x2="46" y2="35"/>
+    <line x1="56" y1="25" x2="56" y2="35"/>
+    <line x1="66" y1="25" x2="66" y2="35"/>
+  </g>
+  <g transform="rotate(-32 90 86)">
+    <rect x="70" y="77" width="40" height="18" rx="9" fill="url(#white)"/>
+    <path d="M79 77 h11 v18 h-11 a9 9 0 0 1 0 -18 z" fill="url(#green)"/>
+    <rect x="75" y="80" width="26" height="4" rx="2" fill="#FFFFFF" opacity="0.55"/>
+  </g>
+</svg>

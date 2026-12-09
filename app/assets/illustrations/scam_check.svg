@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Babushka clay icon: warning shield. Original artwork. -->
+  <defs>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1B2B24" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#1B2B24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD36E"/>
+      <stop offset="0.6" stop-color="#F5A623"/>
+      <stop offset="1" stop-color="#C77700"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE7A8"/>
+      <stop offset="1" stop-color="#F7B544"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="109" rx="34" ry="6" fill="url(#shadow)"/>
+  <path d="M60 10 L98 23 V54 C98 80 82 97 60 106 C38 97 22 80 22 54 V23 Z" fill="url(#amber)" stroke="#C77700" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 20 L89 30 V55 C89 75 77 88 60 96 C43 88 31 75 31 55 V30 Z" fill="url(#inner)"/>
+  <path d="M37 32 L58 25" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <rect x="54" y="38" width="12" height="34" rx="6" fill="#7A4600"/>
+  <circle cx="60" cy="83" r="6.5" fill="#7A4600"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Babushka clay icon: phone with a lesson playing. Original artwork. -->
+  <defs>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1B2B24" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#1B2B24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4D5E59"/>
+      <stop offset="1" stop-color="#1A2421"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0FCF5"/>
+      <stop offset="1" stop-color="#BFEBD3"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4FD98A"/>
+      <stop offset="1" stop-color="#0C8A45"/>
+    </linearGradient>
+    <linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A5A68"/>
+      <stop offset="1" stop-color="#1E2933"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="108" rx="34" ry="6" fill="url(#shadow)"/>
+  <rect x="32" y="14" width="54" height="92" rx="13" fill="url(#frame)"/>
+  <rect x="36" y="20" width="4" height="78" rx="2" fill="#FFFFFF" opacity="0.18"/>
+  <rect x="38" y="24" width="42" height="72" rx="7" fill="url(#screen)"/>
+  <circle cx="59" cy="50" r="15" fill="url(#green)"/>
+  <path d="M54 42 L67 50 L54 58 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="45" y="73" width="28" height="5" rx="2.5" fill="#0C8A45" opacity="0.45"/>
+  <rect x="45" y="82" width="20" height="5" rx="2.5" fill="#0C8A45" opacity="0.3"/>
+  <g transform="translate(70 6)">
+    <path d="M22 4 L44 13 L22 22 L0 13 Z" fill="url(#capTop)" stroke="#1E2933" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M10 18 v8 c0 5 24 5 24 0 v-8 l-12 5 z" fill="#2A3742"/>
+    <path d="M40 14 v12" stroke="#FFC23D" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="40" cy="28" r="3.5" fill="#FFC23D"/>
+  </g>
+</svg>
