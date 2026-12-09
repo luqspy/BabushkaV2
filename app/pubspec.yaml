@@ -1,0 +1,42 @@
+name: babushka
+description: "Babushka! - digital literacy, safety and companionship for Malaysian seniors."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.3.2
+  go_router: ^17.5.0
+  supabase_flutter: ^2.18.4
+  intl: any
+  shared_preferences: ^2.5.5
+  flutter_svg: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  # Clay icons and the Oyen mascot: original artwork drawn as SVG for this
+  # project (see docs/design/DESIGN_DECISIONS.md).
+  assets:
+    - assets/illustrations/
+
+  # Atkinson Hyperlegible Next (Braille Institute), SIL Open Font License 1.1.
+  # Variable font: weights are set with FontVariation in app_theme.dart.
+  fonts:
+    - family: AtkinsonHyperlegibleNext
+      fonts:
+        - asset: assets/fonts/AtkinsonHyperlegibleNext.ttf
