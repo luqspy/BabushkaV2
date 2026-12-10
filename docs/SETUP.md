@@ -87,6 +87,21 @@ Created by `supabase/seed.sql`. Password for all: `babushka-demo-1`.
 | caregiver@demo.babushka.test | Caregiver | "Aminah", linked to Mak Siti with all permissions |
 | admin@demo.babushka.test | Admin | Moderator of all community channels |
 
+### Demo phone numbers (no SMS is sent)
+
+No SMS provider is connected, so phone sign-in only works with Supabase's test
+numbers (`auth.sms.test_otp` in `supabase/config.jsonc`). The code is always
+**123456**. Builds with `"SMS_DEMO": true` in `env/local.json` say this on screen.
+
+| Number | Account |
+|--------|---------|
+| 012-000 0001 | Mak Siti (senior) |
+| 012-000 0002 | Aminah (caregiver, linked to Mak Siti) |
+| 012-000 0003, 012-000 0004 | Free: use them to try signing up |
+
+After changing `supabase/config.jsonc`, restart the stack
+(`npx supabase stop` then `npx supabase start`).
+
 ## Project layout
 
 ```

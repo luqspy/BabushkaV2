@@ -23,13 +23,15 @@ Assumptions, to adjust once the course deadlines are confirmed:
 
 - Two-week sprints, built in the order of `IMPLEMENTATION_PLAN.md` §4.
 - Sprint 2 gets three weeks because it spans the year-end break.
+- Sprint 1 finished on 9 December, ahead of its planned 10–23 December slot. The later
+  dates are left as planned (a buffer) until the team agrees to move them.
 - Sprints 3, 4 and 6 only depend on Sprint 1, so with the team working in parallel they can
   overlap; the dates below are the sequential worst case.
 
 | Sprint | Module | Owner | Start | End |
 |--------|--------|-------|-------|-----|
 | 0 | Foundation | Luqmaan | 9 Dec 2026 | 9 Dec 2026 (done) |
-| 1 | Auth & Pairing | Luqmaan | 10 Dec 2026 | 23 Dec 2026 |
+| 1 | Auth & Pairing | Luqmaan | 9 Dec 2026 | 9 Dec 2026 (done, ahead of the plan) |
 | 2 | Health & Safety | Parisa | 24 Dec 2026 | 13 Jan 2027 |
 | 3 | Geofencing & Map | Raza | 14 Jan 2027 | 27 Jan 2027 |
 | 4 | Learning | Leena | 28 Jan 2027 | 10 Feb 2027 |
@@ -45,8 +47,8 @@ gantt
   section Foundation
   Sprint 0 Foundation        :done, s0, 2026-12-09, 1d
   section Modules
-  Sprint 1 Auth & Pairing    :s1, 2026-12-10, 14d
-  Sprint 2 Health & Safety   :s2, after s1, 21d
+  Sprint 1 Auth & Pairing    :done, s1, 2026-12-09, 1d
+  Sprint 2 Health & Safety   :s2, 2026-12-24, 21d
   Sprint 3 Geofencing & Map  :s3, after s2, 14d
   Sprint 4 Learning          :s4, after s3, 14d
   Sprint 5 AI                :s5, after s4, 14d
