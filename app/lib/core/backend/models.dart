@@ -1,0 +1,143 @@
+import 'package:flutter/foundation.dart';
+
+import '../models/user_role.dart';
+
+/// The signed-in person's profile (`public.profiles`).
+@immutable
+class Profile {
+  const Profile({
+    required this.id,
+    required this.role,
+    required this.fullName,
+    this.phone,
+    this.email,
+  });
+
+  final String id;
+  final UserRole role;
+  final String fullName;
+  final String? phone;
+  final String? email;
+}
+
+/// What a new account starts with. Sent as sign-up metadata; the database
+/// trigger `handle_new_user` copies it into `profiles` and refuses "admin".
+@immutable
+class SignUpDetails {
+  const SignUpDetails({
+    required this.role,
+    required this.fullName,
+    required this.locale,
+  });
+
+  final UserRole role;
+  final String fullName;
+  final String locale;
+}
+
+/// Mirrors `public.consent_type`.
+enum ConsentType {
+  terms,
+  locationSharing('location_sharing'),
+  healthSharing('health_sharing'),
+  aiChat('ai_chat');
+
+  const ConsentType([this.dbName]);
+
+  final String? dbName;
+
+  String get value => dbName ?? name;
+}
+
+/// A short-lived code a senior shows to a family member.
+@immutable
+class PairingCode {
+  const PairingCode({required this.code, required this.expiresAt});
+
+  final String code;
+  final DateTime expiresAt;
+
+  /// "482913" → "482 913", easier to read aloud and copy.
+  String get grouped => '${code.substring(0, 3)} ${code.substring(3)}';
+}
+
+/// One senior–caregiver link (`public.senior_caregivers`), seen from either
+/// side. [otherName] and [otherPhone] are the person on the other end.
+@immutable
+class Link {
+  const Link({
+    required this.seniorId,
+    required this.caregiverId,
+    required this.otherName,
+    this.otherPhone,
+    this.relationship,
+    this.canViewHealth = true,
+    this.canViewLocation = false,
+    this.canReceiveAlerts = true,
+  });
+
+  final String seniorId;
+  final String caregiverId;
+  final String otherName;
+  final String? otherPhone;
+  final String? relationship;
+  final bool canViewHealth;
+  final bool canViewLocation;
+  final bool canReceiveAlerts;
+
+  Link copyWith({
+    bool? canViewHealth,
+    bool? canViewLocation,
+    bool? canReceiveAlerts,
+  }) => Link(
+    seniorId: seniorId,
+    caregiverId: caregiverId,
+    otherName: otherName,
+    otherPhone: otherPhone,
+    relationship: relationship,
+    canViewHealth: canViewHealth ?? this.canViewHealth,
+    canViewLocation: canViewLocation ?? this.canViewLocation,
+    canReceiveAlerts: canReceiveAlerts ?? this.canReceiveAlerts,
+  );
+}
+
+/// Why a backend call failed, in terms the screens can explain.
+enum BackendError {
+  /// Email or password is wrong.
+  wrongPassword,
+
+  /// No account uses this phone number or email.
+  noAccount,
+
+  /// An account already uses this phone number or email.
+  alreadyRegistered,
+
+  /// The SMS code is wrong or has expired.
+  wrongCode,
+
+  /// The SMS could not be sent (no SMS provider in the demo).
+  smsNotSent,
+
+  /// The pairing code is wrong, used or expired.
+  pairingCodeInvalid,
+
+  /// Too many pairing attempts in the last hour.
+  tooManyAttempts,
+
+  /// The password is too short or too common.
+  weakPassword,
+
+  /// No connection to the server.
+  offline,
+  unknown,
+}
+
+class BackendException implements Exception {
+  const BackendException(this.error, [this.detail]);
+
+  final BackendError error;
+  final String? detail;
+
+  @override
+  String toString() => 'BackendException($error, $detail)';
+}

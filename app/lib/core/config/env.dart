@@ -11,6 +11,10 @@ class Env {
     'SUPABASE_PUBLISHABLE_KEY',
   );
 
+  /// True when no SMS provider is connected and only the demo phone numbers
+  /// in supabase/seed.sql can sign in. The sign-in screens then say so.
+  static const smsIsDemo = bool.fromEnvironment('SMS_DEMO');
+
   /// True when the app was built with backend credentials.
   static bool get hasBackend =>
       supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
