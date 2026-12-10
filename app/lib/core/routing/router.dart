@@ -3,25 +3,135 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/admin/admin_shell_screen.dart';
+import '../../features/auth/auth_flow_screen.dart';
+import '../../features/auth/consent_screen.dart';
+import '../../features/auth/needs_account_screen.dart';
+import '../../features/auth/starting_screen.dart';
 import '../../features/caregiver/caregiver_home_screen.dart';
+import '../../features/family/caregiver_link_screen.dart';
+import '../../features/family/caregiver_senior_screen.dart';
+import '../../features/family/link_permissions_screen.dart';
+import '../../features/family/scan_code_screen.dart';
+import '../../features/family/senior_family_screen.dart';
 import '../../features/planned/planned_feature.dart';
 import '../../features/planned/planned_feature_screen.dart';
 import '../../features/senior/senior_home_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/welcome/welcome_screen.dart';
+import '../backend/backend.dart';
+import '../backend/models.dart';
 
-/// Route table. Sprint 1 adds an auth redirect that sends signed-in users to
-/// their role's home and keeps others on /.
+/// Pages anyone may open while signed out.
+const _publicPaths = {'/', '/sign-in', '/sign-up', '/settings'};
+
+/// Where the app should be, given who is signed in. Null means "stay".
+///
+/// - Preview (no server): every screen is open, as in Sprint 0.
+/// - Signed out: only the public pages.
+/// - Signed in but still loading (or loading failed): /starting, which
+///   shows a spinner, or the error with "Try again".
+/// - Privacy notice not yet agreed: /consent.
+/// - Otherwise each role stays in its own area; the shared pages
+///   (/settings, /planned/…) are open to all.
+@visibleForTesting
+String? authRedirect({
+  required String location,
+  required bool hasBackend,
+  required AsyncValue<String?> userId,
+  required AsyncValue<Profile?> profile,
+  required AsyncValue<TermsAnswer?> terms,
+}) {
+  String? stayOn(String path) => location == path ? null : path;
+
+  if (!hasBackend) {
+    const needsServer = {'/sign-in', '/sign-up', '/consent', '/starting'};
+    return needsServer.contains(location) ? '/' : null;
+  }
+
+  if (!userId.hasValue) return stayOn('/starting');
+  final id = userId.value;
+  if (id == null) return _publicPaths.contains(location) ? null : '/';
+
+  // Only trust answers that belong to this user (not the previous one).
+  final p = profile.value;
+  final t = terms.value;
+  if (p == null || p.id != id || t == null || t.userId != id) {
+    return stayOn('/starting');
+  }
+  if (!t.accepted) return stayOn('/consent');
+
+  if (location == '/settings' || location.startsWith('/planned/')) return null;
+  final home = p.role.homePath;
+  if (location == home || location.startsWith('$home/')) return null;
+  return home;
+}
+
+/// Route table. Re-checks [authRedirect] whenever sign-in state, the profile
+/// or the privacy answer changes.
 final routerProvider = Provider<GoRouter>((ref) {
-  return GoRouter(
+  final refresh = ValueNotifier(0);
+  void bump(_, _) => refresh.value++;
+  ref
+    ..listen(authUserIdProvider, bump)
+    ..listen(profileProvider, bump)
+    ..listen(termsAcceptedProvider, bump)
+    ..onDispose(refresh.dispose);
+
+  final hasBackend = ref.read(backendProvider) != null;
+  GoRoute needsAccount(String path, GoRouterWidgetBuilder builder) => GoRoute(
+    path: path,
+    builder: hasBackend ? builder : (_, _) => const NeedsAccountScreen(),
+  );
+
+  final router = GoRouter(
     // The web build is the admin console; phones start at the welcome screen.
     initialLocation: kIsWeb ? '/admin' : '/',
+    refreshListenable: refresh,
+    redirect: (_, state) => authRedirect(
+      location: state.matchedLocation,
+      hasBackend: hasBackend,
+      userId: ref.read(authUserIdProvider),
+      profile: ref.read(profileProvider),
+      terms: ref.read(termsAcceptedProvider),
+    ),
     routes: [
       GoRoute(path: '/', builder: (_, _) => const WelcomeScreen()),
-      GoRoute(path: '/senior', builder: (_, _) => const SeniorHomeScreen()),
+      GoRoute(
+        path: '/sign-up',
+        builder: (_, _) => const AuthFlowScreen(mode: AuthMode.signUp),
+      ),
+      GoRoute(
+        path: '/sign-in',
+        builder: (_, _) => const AuthFlowScreen(mode: AuthMode.signIn),
+      ),
+      GoRoute(path: '/starting', builder: (_, _) => const StartingScreen()),
+      GoRoute(path: '/consent', builder: (_, _) => const ConsentScreen()),
+      GoRoute(
+        path: '/senior',
+        builder: (_, _) => const SeniorHomeScreen(),
+        routes: [
+          needsAccount('family', (_, _) => const SeniorFamilyScreen()),
+          GoRoute(
+            path: 'family/:caregiverId',
+            builder: (_, state) => LinkPermissionsScreen(
+              caregiverId: state.pathParameters['caregiverId']!,
+            ),
+          ),
+        ],
+      ),
       GoRoute(
         path: '/caregiver',
         builder: (_, _) => const CaregiverHomeScreen(),
+        routes: [
+          needsAccount('link', (_, _) => const CaregiverLinkScreen()),
+          GoRoute(path: 'link/scan', builder: (_, _) => const ScanCodeScreen()),
+          GoRoute(
+            path: 'senior/:seniorId',
+            builder: (_, state) => CaregiverSeniorScreen(
+              seniorId: state.pathParameters['seniorId']!,
+            ),
+          ),
+        ],
       ),
       GoRoute(path: '/admin', builder: (_, _) => const AdminShellScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
@@ -37,4 +147,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  ref.onDispose(router.dispose);
+  return router;
 });
