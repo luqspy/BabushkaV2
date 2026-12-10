@@ -143,6 +143,13 @@ class SeniorHomeScreen extends ConsumerWidget {
             );
           },
         ),
+        ActionCard(
+          icon: Icons.diversity_1_rounded,
+          title: l10n.myFamily,
+          description: l10n.myFamilyHint,
+          onTap: () => context.push('/senior/family'),
+        ),
+        const SizedBox(height: AppTokens.gap),
         // A wider gap: the scam checker is a different kind of task.
         const SizedBox(height: AppTokens.gap * 0.5),
         ActionCard(
