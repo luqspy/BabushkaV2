@@ -30,6 +30,7 @@ class AppPage extends StatelessWidget {
     this.actions = const [],
     this.band = false,
     this.hero,
+    this.onBack,
     this.bottom,
     this.bottomBar,
   });
@@ -53,12 +54,16 @@ class AppPage extends StatelessWidget {
 
   /// An illustration shown above the title (onboarding, empty states).
   final Widget? hero;
+
+  /// Replaces what "Back" does, e.g. the previous step of a form. When set,
+  /// "Back" shows even on the first page.
+  final VoidCallback? onBack;
   final Widget? bottom;
   final Widget? bottomBar;
 
   @override
   Widget build(BuildContext context) {
-    final canGoBack = GoRouter.of(context).canPop();
+    final canGoBack = onBack != null || GoRouter.of(context).canPop();
     final hasNavRow = canGoBack || showSettings || actions.isNotEmpty;
     final colors = BabushkaColors.of(context);
     final bandColor = colors.highContrast
@@ -75,6 +80,7 @@ class AppPage extends StatelessWidget {
     final navRow = hasNavRow
         ? _NavRow(
             showBack: canGoBack,
+            onBack: onBack,
             showSettings: showSettings,
             actions: actions,
             onBand: band,
@@ -283,12 +289,14 @@ class _Heading extends StatelessWidget {
 class _NavRow extends StatelessWidget {
   const _NavRow({
     required this.showBack,
+    this.onBack,
     required this.showSettings,
     required this.actions,
     required this.onBand,
   });
 
   final bool showBack;
+  final VoidCallback? onBack;
   final bool showSettings;
   final List<PageAction> actions;
   final bool onBand;
@@ -324,7 +332,7 @@ class _NavRow extends StatelessWidget {
               icon: Icons.arrow_back_rounded,
               label: l10n.back,
               onBand: onBand,
-              onPressed: () => context.pop(),
+              onPressed: onBack ?? () => context.pop(),
             ),
           if (trailing.isNotEmpty)
             Wrap(

@@ -263,6 +263,44 @@ class AppTheme {
         ),
       ),
       dividerTheme: DividerThemeData(color: colors.divider, thickness: 1),
+      // Text fields: white, 2px border (≥ 3:1), label kept above the field
+      // rather than vanishing placeholder text, errors in words (G15, G18).
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppTokens.surface,
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        labelStyle: text.titleMedium,
+        floatingLabelStyle: text.titleMedium,
+        hintStyle: text.bodyLarge?.copyWith(color: colors.muted),
+        helperStyle: text.bodyMedium?.copyWith(color: colors.muted),
+        errorStyle: text.bodyMedium?.copyWith(color: scheme.error),
+        errorMaxLines: 4,
+        helperMaxLines: 3,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 20,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: colors.interactiveBorder, width: 2),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: colors.interactiveBorder, width: 2),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: scheme.primary, width: 3),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: scheme.error, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: scheme.error, width: 3),
+        ),
+      ),
       navigationRailTheme: NavigationRailThemeData(
         backgroundColor: AppTokens.surface,
         indicatorColor: scheme.primary,

@@ -8,7 +8,6 @@ import '../../l10n/gen/app_localizations.dart';
 ///
 /// Remove an entry once its sprint ships and route to the real screen.
 enum PlannedFeature {
-  linkSenior(sprint: 1, icon: Icons.link_rounded),
   checkIn(sprint: 2, icon: Icons.check_circle_rounded),
   medicine(sprint: 2, icon: Icons.medication_rounded),
   reminders(sprint: 2, icon: Icons.notifications_rounded),
@@ -37,7 +36,6 @@ enum PlannedFeature {
   }
 
   String title(AppLocalizations l10n) => switch (this) {
-    linkSenior => l10n.addSenior,
     checkIn => l10n.tileImOk,
     medicine => l10n.tileMedicine,
     reminders => l10n.reminders,
@@ -53,7 +51,6 @@ enum PlannedFeature {
   };
 
   String description(AppLocalizations l10n) => switch (this) {
-    linkSenior => l10n.plannedLinkSenior,
     checkIn => l10n.plannedCheckIn,
     medicine => l10n.plannedMedicine,
     reminders => l10n.plannedReminders,

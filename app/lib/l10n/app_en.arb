@@ -8,7 +8,7 @@
   "continueAsSenior": "I am a senior",
   "continueAsCaregiver": "I look after someone",
   "continueAsAdmin": "Administrator",
-  "previewNotice": "Preview mode: choose a role to look around. Signing in arrives in Sprint 1.",
+  "previewNotice": "Preview mode: this build has no server, so you can look around each role without an account. Signing in needs the server (see docs/SETUP.md).",
   "offlineNotice": "Not connected to the Babushka server. Nothing you do here is saved.",
   "settingsDisplay": "Display",
   "language": "Language",
@@ -51,7 +51,6 @@
     }
   },
   "whatItWillDo": "What it will do",
-  "plannedLinkSenior": "Enter the 6-digit code from your family member to link your accounts. They choose whether you see their health, location and alerts.",
   "plannedCheckIn": "Tap once a day to tell your family you are OK. If you forget, they get a gentle reminder to check on you.",
   "plannedMedicine": "See today's medicines, get a reminder at the right time, and tick each dose. Your caregiver can see if a dose was missed.",
   "plannedSos": "Alerts your caregivers straight away with your location, and gives you big buttons to call them or 999.",
@@ -74,7 +73,7 @@
   "welcomeCaregiverHint": "Help a parent or relative stay safe",
   "previewTitle": "Preview",
   "caregiverStepsTitle": "How linking works",
-  "caregiverSteps": "1. Your family member opens Babushka.\n2. They show you their 6-digit code.\n3. You enter the code here.",
+  "caregiverSteps": "1. Your family member opens Babushka and taps \"My family\".\n2. They show you their 6-digit code or QR code.\n3. You type the code here, or scan the QR code.",
   "colours": "Colours",
   "standardColours": "Standard colours",
   "standardColoursHint": "Softer colours and lighter borders",
@@ -84,5 +83,246 @@
   "navHome": "Home",
   "navMedicine": "Medicine",
   "navAiFriend": "AI friend",
-  "seniorNavLabel": "Main menu"
+  "seniorNavLabel": "Main menu",
+  "createAccount": "Create an account",
+  "haveAccount": "I already have an account",
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "whoIsAccountFor": "Who is this account for?",
+  "accountForMe": "For me",
+  "accountForMeHint": "I want help with my phone, medicine and family",
+  "accountForCaregiver": "I look after someone",
+  "accountForCaregiverHint": "I want to help a parent or relative",
+  "askName": "What should we call you?",
+  "nameLabel": "Your name",
+  "nameHint": "For example: Siti",
+  "nameRequired": "Please type your name",
+  "askPhone": "What is your mobile number?",
+  "phoneLabel": "Mobile number",
+  "phoneHint": "For example: 012-345 6789",
+  "phoneInvalid": "That is not a Malaysian mobile number. It should start with 01 and have 10 or 11 digits.",
+  "useEmailInstead": "Use email instead",
+  "usePhoneInstead": "Use mobile number instead",
+  "sendCode": "Send me a code",
+  "sending": "Sending…",
+  "askCode": "Type the 6-digit code",
+  "codeSentTo": "We sent a code by SMS to {phone}.",
+  "@codeSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "codeNeverShare": "Never share this code with anyone. Babushka will never ask for it by phone.",
+  "codeLabel": "6-digit code",
+  "confirm": "Confirm",
+  "checking": "Checking…",
+  "resendCode": "Send a new code",
+  "codeResent": "A new code is on its way.",
+  "smsDemoTitle": "Demo: SMS is not connected",
+  "smsDemoBody": "No text message is sent. Sign in with 012-000 0001 (senior) or 012-000 0002 (caregiver), or try signing up with 012-000 0003. The code is always 123456.",
+  "askEmail": "What is your email?",
+  "emailLabel": "Email",
+  "emailInvalid": "Please check the email address",
+  "askNewPassword": "Choose a password",
+  "askPassword": "Type your password",
+  "passwordLabel": "Password",
+  "passwordRule": "At least 8 characters",
+  "passwordTooShort": "Please use at least 8 characters",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "next": "Next",
+  "errWrongPassword": "The email or password is not right. Please try again.",
+  "errNoAccount": "We couldn't find an account. Check the details, or create an account.",
+  "errAlreadyRegistered": "An account already uses this. Try signing in instead.",
+  "errWrongCode": "That code is not right or has expired. Check the SMS, or send a new code.",
+  "errSmsNotSent": "We couldn't send the SMS. Please try again later.",
+  "errSmsNotSentDemo": "We couldn't send the SMS: this demo has no SMS service, so only the demo numbers work.",
+  "errPairingInvalid": "That code didn't work. It may have expired or been used. Ask your family member for a new one.",
+  "errTooManyAttempts": "Too many tries. Please wait an hour, then try again.",
+  "errWeakPassword": "Please choose a stronger password: at least 8 characters and not a common word.",
+  "errOffline": "No internet connection. Check your Wi-Fi or mobile data, then try again.",
+  "errUnknown": "Something went wrong. Please try again.",
+  "tryAgain": "Try again",
+  "starting": "Opening Babushka…",
+  "startingError": "We couldn't open your account.",
+  "consentLead": "Before you start",
+  "consentTitle": "Your privacy",
+  "consentPoint1": "Your information is kept safe and used only to run Babushka.",
+  "consentPoint2": "Family members see only what you allow. You can change this any time.",
+  "consentPoint3": "We never sell your information or use it to train AI.",
+  "consentReadMore": "Read the full notice",
+  "consentHideFull": "Hide the full notice",
+  "consentFull": "This notice follows Malaysia's Personal Data Protection Act 2010.\n\nWhat we keep: your name, phone number or email, your settings, and what you choose to add later, such as medicines, check-ins and messages.\n\nWhy: to run Babushka for you and the family members you link.\n\nWho sees it: you, the family members you link (only what you allow), and Babushka administrators when they need to keep the service safe.\n\nYour rights: you can see and correct your information, change what family can see, or stop using Babushka at any time.",
+  "agree": "I agree",
+  "notNow": "Not now",
+  "consentDeclined": "You have not agreed, so you are signed out. You can come back any time.",
+  "myFamily": "My family",
+  "myFamilyHint": "Show your code so family can link",
+  "yourCode": "Your code",
+  "codeHowTo": "Ask your family member to open Babushka, tap \"Link a family member\" and type this code.",
+  "codeValidFor": "{minutes, plural, =1{Valid for 1 more minute} other{Valid for {minutes} more minutes}}",
+  "@codeValidFor": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "codeExpired": "This code has expired.",
+  "newCode": "Get a new code",
+  "shareWhatsApp": "Share by WhatsApp",
+  "whatsAppMessage": "My Babushka code is {code}. Open Babushka, tap \"Link a family member\" and type it in. It works for 15 minutes.",
+  "@whatsAppMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "qrLabel": "QR code for {code}",
+  "@qrLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedFamily": "Linked family",
+  "noFamilyYet": "No one is linked yet.",
+  "whatTheySee": "What {name} can see",
+  "@whatTheySee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tapToChange": "Tap to change what they can see",
+  "permHealth": "Health",
+  "permHealthDesc": "Your medicines, whether you took them, and your daily \"I'm OK\".",
+  "permLocation": "Location",
+  "permLocationDesc": "Where you are, and a message when you leave a safe place. Off until you turn it on.",
+  "permAlerts": "Alerts",
+  "permAlertsDesc": "A message when you press SOS or miss your daily check-in.",
+  "permOn": "On",
+  "permOff": "Off",
+  "permSaved": "Saved",
+  "removePerson": "Remove {name}",
+  "@removePerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removePersonTitle": "Remove {name}?",
+  "@removePersonTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removePersonBody": "{name} will no longer see anything about you. You can link again later with a new code.",
+  "@removePersonBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remove": "Remove",
+  "cancel": "Cancel",
+  "linkAnother": "Link another family member",
+  "enterCodeTitle": "Type their code",
+  "enterCodeHelp": "Ask your family member to open Babushka and tap \"My family\". Their 6-digit code is on that screen.",
+  "relationshipLabel": "How are you related? (optional)",
+  "relationshipHint": "For example: Daughter",
+  "link": "Link",
+  "linking": "Linking…",
+  "scanQr": "Scan their QR code",
+  "scanQrHelp": "Point your camera at the QR code on their screen.",
+  "cameraUnavailable": "The camera isn't available. Please type the code instead.",
+  "linkedTo": "You are now linked to {name}",
+  "@linkedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedToBody": "{name} decides what you can see. You will find them on your home screen.",
+  "@linkedToBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "done": "Done",
+  "sharesWithYou": "What {name} shares with you",
+  "@sharesWithYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callPerson": "Call {name}",
+  "@callPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seniorDetailPlanned": "Their medicines, daily check-ins and SOS alerts will appear here in Sprint 2.",
+  "removeLinkWith": "Remove link with {name}",
+  "@removeLinkWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeLinkTitle": "Remove the link with {name}?",
+  "@removeLinkTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeLinkBody": "You will no longer see anything about {name}. They can link you again with a new code.",
+  "@removeLinkBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "account": "Account",
+  "signedInAs": "Signed in as {name}",
+  "@signedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "needsAccountTitle": "Needs an account",
+  "needsAccountBody": "Linking family members needs a signed-in account. This preview is not connected to the server."
 }
