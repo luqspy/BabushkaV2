@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/backend/backend.dart';
+import '../../core/backend/models.dart';
+import '../../core/phone.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
@@ -19,6 +22,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final settings = ref.watch(settingsProvider);
+    final profile = ref.watch(profileProvider).value;
     final controller = ref.read(settingsProvider.notifier);
 
     String sizeLabel(TextSize s) => switch (s) {
@@ -82,6 +86,47 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => controller.setLocale(locale),
               ),
           ],
+        ),
+        if (profile != null) _AccountSection(profile: profile),
+      ],
+    );
+  }
+}
+
+/// Who is signed in, and the way out. Only shown with an account.
+class _AccountSection extends ConsumerWidget {
+  const _AccountSection({required this.profile});
+
+  final Profile profile;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final contact = profile.phone != null
+        ? formatMalaysianMobile(profile.phone!)
+        : profile.email;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(l10n.account, style: text.titleLarge),
+        ),
+        const SizedBox(height: 8),
+        Text(l10n.signedInAs(profile.fullName), style: text.bodyLarge),
+        if (contact != null)
+          Text(
+            contact,
+            style: text.bodyLarge?.copyWith(
+              color: BabushkaColors.of(context).muted,
+            ),
+          ),
+        const SizedBox(height: AppTokens.gap),
+        OutlinedButton.icon(
+          onPressed: () => ref.read(backendProvider)?.signOut(),
+          icon: const Icon(Icons.logout_rounded),
+          label: Text(l10n.signOut),
         ),
       ],
     );
