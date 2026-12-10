@@ -5,26 +5,33 @@
 --   senior@demo.babushka.test     / babushka-demo-1   (Mak Siti, senior)
 --   caregiver@demo.babushka.test  / babushka-demo-1   (Aminah, caregiver of Mak Siti)
 --   admin@demo.babushka.test      / babushka-demo-1   (Admin)
+--
+-- Demo phone numbers (no SMS is sent; the code is always 123456, see
+-- auth.sms.test_otp in config.jsonc):
+--   012-000 0001  Mak Siti        012-000 0002  Aminah
+--   012-000 0003 and 012-000 0004 are free for trying sign-up.
 -- =============================================================================
 
 -- ---------------------------------------------------------------- demo users --
 do $$
 declare
   v_users jsonb := '[
-    {"id":"11111111-1111-4111-8111-111111111111","email":"senior@demo.babushka.test","name":"Mak Siti","role":"senior","locale":"ms"},
-    {"id":"22222222-2222-4222-8222-222222222222","email":"caregiver@demo.babushka.test","name":"Aminah","role":"caregiver","locale":"en"},
+    {"id":"11111111-1111-4111-8111-111111111111","email":"senior@demo.babushka.test","phone":"60120000001","name":"Mak Siti","role":"senior","locale":"ms"},
+    {"id":"22222222-2222-4222-8222-222222222222","email":"caregiver@demo.babushka.test","phone":"60120000002","name":"Aminah","role":"caregiver","locale":"en"},
     {"id":"33333333-3333-4333-8333-333333333333","email":"admin@demo.babushka.test","name":"Admin","role":"caregiver","locale":"en"}
   ]';
   u jsonb;
 begin
   for u in select * from jsonb_array_elements(v_users) loop
     insert into auth.users (
-      instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+      instance_id, id, aud, role, email, phone, phone_confirmed_at,
+      encrypted_password, email_confirmed_at,
       raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
       confirmation_token, recovery_token, email_change_token_new, email_change
     ) values (
       '00000000-0000-0000-0000-000000000000', (u->>'id')::uuid, 'authenticated',
-      'authenticated', u->>'email', extensions.crypt('babushka-demo-1', extensions.gen_salt('bf')),
+      'authenticated', u->>'email', u->>'phone',
+      case when u ? 'phone' then now() end, extensions.crypt('babushka-demo-1', extensions.gen_salt('bf')),
       now(), '{"provider":"email","providers":["email"]}',
       jsonb_build_object('full_name', u->>'name', 'role', u->>'role', 'locale', u->>'locale'),
       now(), now(), '', '', '', ''
@@ -44,7 +51,7 @@ update public.profiles set role = 'admin'
 where id = '33333333-3333-4333-8333-333333333333';
 
 update public.profiles
-set phone = '+60123456789', emergency_contact = 'Aminah (daughter) +60198765432',
+set emergency_contact = 'Aminah (daughter) +60198765432',
     date_of_birth = '1952-03-14', text_scale = 1.2
 where id = '11111111-1111-4111-8111-111111111111';
 

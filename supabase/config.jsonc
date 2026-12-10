@@ -303,7 +303,9 @@
     "sms": {
       // Allow/disallow the phone provider. When false, users can't sign up or sign in with SMS.
       // To block new signups only, set enable_signup = false under [auth] instead.
-      "enabled": false,
+      // Babushka: on for the demo. No SMS provider is connected, so only the
+      // test numbers below can sign in (seed.sql lists them).
+      "enabled": true,
       // If enabled, users need to confirm their phone number before signing in.
       "enable_confirmations": false,
       // Template for sending OTP to users
@@ -313,15 +315,22 @@
 
       // Use pre-defined map of phone number to OTP for testing.
       // Keys are the phone number with country code and without the + prefix.
-      // "test_otp": {
-      //   "14152127777": "123456"
-      // },
+      "test_otp": {
+        "60120000001": "123456",
+        "60120000002": "123456",
+        "60120000003": "123456",
+        "60120000004": "123456"
+      },
 
       // Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
+      // Babushka: Supabase needs a provider switched on before it accepts phone
+      // sign-in. These are deliberately fake values, so a real number gets a
+      // "could not send" error instead of an SMS. Replace them (token via the
+      // env var) to send real SMS.
       "twilio": {
-        "enabled": false,
-        "account_sid": "",
-        "message_service_sid": "",
+        "enabled": true,
+        "account_sid": "AC00000000000000000000000000000000",
+        "message_service_sid": "MG00000000000000000000000000000000",
         // DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
         "auth_token": "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
       }
