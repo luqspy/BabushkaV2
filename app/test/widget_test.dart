@@ -9,17 +9,6 @@ import 'package:babushka/core/widgets/tappable_card.dart';
 
 import 'helpers.dart';
 
-/// Scrolls a lazily built list until [finder] is fully on screen.
-Future<void> reveal(WidgetTester tester, Finder finder) async {
-  await tester.scrollUntilVisible(
-    finder,
-    200,
-    scrollable: find.byType(Scrollable).first,
-  );
-  await tester.ensureVisible(finder);
-  await tester.pumpAndSettle();
-}
-
 Future<void> openSeniorHome(WidgetTester tester) async {
   await tester.tap(find.text('I am a senior'));
   await tester.pumpAndSettle();
@@ -252,7 +241,9 @@ void main() {
     });
   });
 
-  testWidgets('caregiver empty state leads to linking', (tester) async {
+  testWidgets('caregiver empty state leads to linking (preview explains)', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await tester.tap(find.text('I look after someone'));
     await tester.pumpAndSettle();
@@ -261,8 +252,9 @@ void main() {
     await reveal(tester, find.text('Link a family member'));
     await tester.tap(find.text('Link a family member'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('6-digit code'), findsWidgets);
-    expect(find.textContaining('planned for Sprint 1'), findsOneWidget);
+    // Preview builds have no server, so linking explains why it can't run.
+    expect(find.text('Needs an account'), findsOneWidget);
+    expect(find.textContaining('not connected to the server'), findsOneWidget);
   });
 
   testWidgets('admin sections each describe their planned content', (
@@ -366,7 +358,8 @@ void main() {
     '/caregiver',
     '/settings',
     '/planned/sos',
-    '/planned/linkSenior',
+    '/caregiver/link',
+    '/senior/family',
     '/planned/reminders',
   ];
   for (final size in [const Size(360, 640), const Size(412, 915)]) {
