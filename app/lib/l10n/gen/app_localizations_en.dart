@@ -150,18 +150,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatItWillDo => 'What it will do';
 
   @override
-  String get plannedCheckIn =>
-      'Tap once a day to tell your family you are OK. If you forget, they get a gentle reminder to check on you.';
-
-  @override
-  String get plannedMedicine =>
-      'See today\'s medicines, get a reminder at the right time, and tick each dose. Your caregiver can see if a dose was missed.';
-
-  @override
-  String get plannedSos =>
-      'Alerts your caregivers straight away with your location, and gives you big buttons to call them or 999.';
-
-  @override
   String get plannedLearn =>
       'Short, simple lessons on using your phone, WhatsApp and online banking, and on spotting scams.';
 
@@ -241,10 +229,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminders => 'Reminders';
-
-  @override
-  String get plannedReminders =>
-      'See today\'s reminders in one place: medicine times and your daily \"I\'m OK\" check-in.';
 
   @override
   String get welcomeLead => 'Welcome to';
@@ -652,10 +636,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get seniorDetailPlanned =>
-      'Their medicines, daily check-ins and SOS alerts will appear here in Sprint 2.';
-
-  @override
   String removeLinkWith(String name) {
     return 'Remove link with $name';
   }
@@ -683,5 +663,598 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get needsAccountBody =>
-      'Linking family members needs a signed-in account. This preview is not connected to the server.';
+      'This needs a signed-in account. This preview is not connected to the server, so it cannot save anything.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saving => 'Saving…';
+
+  @override
+  String get saved => 'Saved.';
+
+  @override
+  String savedFamilySees(String names) {
+    return 'Saved. $names can see it.';
+  }
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get optional => 'You can skip this.';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get loading => 'Loading…';
+
+  @override
+  String get backToHome => 'Back to home';
+
+  @override
+  String get statusUnavailable =>
+      'Couldn\'t load today\'s news. Open to try again.';
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get onlySomeDays => 'Only on some days';
+
+  @override
+  String checkInAsk(String names) {
+    return 'Tap the button to let $names know you are fine today.';
+  }
+
+  @override
+  String get checkInAskNoFamily =>
+      'Tap the button once a day to say you are fine. Link a family member in My family so someone can see it.';
+
+  @override
+  String checkInThanks(String name) {
+    return 'Thank you, $name';
+  }
+
+  @override
+  String get checkInThanksPlain => 'Thank you';
+
+  @override
+  String checkInDoneFamily(String names) {
+    return '$names can see that you are OK today.';
+  }
+
+  @override
+  String get checkInDoneNoFamily =>
+      'Your check-in is saved. No family member is linked to see it yet.';
+
+  @override
+  String checkedInAt(String time) {
+    return 'Checked in at $time';
+  }
+
+  @override
+  String checkInDoneHint(String time) {
+    return 'Done at $time. Thank you.';
+  }
+
+  @override
+  String get moodQuestion => 'How are you feeling?';
+
+  @override
+  String get moodVeryGood => 'Very good';
+
+  @override
+  String get moodGood => 'Good';
+
+  @override
+  String get moodOkay => 'Okay';
+
+  @override
+  String get moodNotGood => 'Not so good';
+
+  @override
+  String get moodBad => 'Bad';
+
+  @override
+  String get checkInNoteLabel => 'Anything to tell your family?';
+
+  @override
+  String get checkInNoteHint => 'For example: My knee hurts a little today';
+
+  @override
+  String get checkInSection => 'Daily check-in';
+
+  @override
+  String checkInWaiting(String time) {
+    return 'Not checked in yet. Expected by $time.';
+  }
+
+  @override
+  String checkInMissed(String time) {
+    return 'Missed today\'s check-in (due by $time)';
+  }
+
+  @override
+  String checkInMissedHelp(String name) {
+    return 'It may be nothing, but it is worth giving $name a call.';
+  }
+
+  @override
+  String get checkInNotShared => 'Check-ins are not shared with you';
+
+  @override
+  String checkInDueBy(String time) {
+    return 'Expected each day by $time';
+  }
+
+  @override
+  String get changeCheckInTime => 'Change check-in time';
+
+  @override
+  String get checkInTimePickerTitle => 'Expect the check-in by';
+
+  @override
+  String moodToday(String mood) {
+    return 'Feeling: $mood';
+  }
+
+  @override
+  String noteToday(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String notSharedAlerts(String name) {
+    return '$name has not turned on alerts for you, so check-ins and SOS alerts are not shown.';
+  }
+
+  @override
+  String notSharedHealth(String name) {
+    return '$name has not shared health with you, so medicines are not shown.';
+  }
+
+  @override
+  String get myMedicines => 'My medicines';
+
+  @override
+  String theirMedicines(String name) {
+    return '$name\'s medicines';
+  }
+
+  @override
+  String get medicineSection => 'Medicines';
+
+  @override
+  String get noMedicinesTitle => 'No medicines yet';
+
+  @override
+  String get noMedicinesBody =>
+      'Add your medicines so Babushka can remind you at the right time. A family member can also add them for you.';
+
+  @override
+  String noMedicinesTheirs(String name) {
+    return 'No medicines added for $name yet. You can add them here.';
+  }
+
+  @override
+  String get noDosesToday => 'No medicine to take today.';
+
+  @override
+  String get addMedicine => 'Add a medicine';
+
+  @override
+  String get changeMedicine => 'Change medicine';
+
+  @override
+  String get changeMyMedicines => 'Add or change my medicines';
+
+  @override
+  String get manageMedicines => 'Add or change medicines';
+
+  @override
+  String get iTookIt => 'I took it';
+
+  @override
+  String doseTakenAt(String time) {
+    return 'Taken at $time';
+  }
+
+  @override
+  String get doseUpcoming => 'Not yet time';
+
+  @override
+  String get doseLate => 'Not taken yet';
+
+  @override
+  String get doseMissed => 'Missed';
+
+  @override
+  String doseOpensAt(String time) {
+    return 'You can mark it from $time';
+  }
+
+  @override
+  String doseOpenUntil(String time) {
+    return 'You can mark it until $time';
+  }
+
+  @override
+  String doseClosedAt(String time) {
+    return 'Too late to mark it. The time ended at $time';
+  }
+
+  @override
+  String pillOfColour(String colour) {
+    return '$colour pill';
+  }
+
+  @override
+  String get pillWhite => 'White';
+
+  @override
+  String get pillYellow => 'Yellow';
+
+  @override
+  String get pillOrange => 'Orange';
+
+  @override
+  String get pillPink => 'Pink';
+
+  @override
+  String get pillRed => 'Red';
+
+  @override
+  String get pillBlue => 'Blue';
+
+  @override
+  String get pillGreen => 'Green';
+
+  @override
+  String get pillBrown => 'Brown';
+
+  @override
+  String get pillPurple => 'Purple';
+
+  @override
+  String get pillLookLabel => 'Which looks most like your pill?';
+
+  @override
+  String get pillLookHint =>
+      'The pictures show the shape and colour only, not your exact medicine.';
+
+  @override
+  String get pillLookNone => 'None of these';
+
+  @override
+  String get chosen => 'Chosen';
+
+  @override
+  String get pillLookWhiteLong => 'White long pill';
+
+  @override
+  String get pillLookWhiteRound => 'White round pill';
+
+  @override
+  String get pillLookWhiteOval => 'White oval pill';
+
+  @override
+  String get pillLookWhiteHexagon => 'White six-sided pill';
+
+  @override
+  String get pillLookYellowRound => 'Yellow round pill';
+
+  @override
+  String get pillLookYellowOval => 'Yellow oval pill';
+
+  @override
+  String get pillLookPinkRound => 'Pink round pill';
+
+  @override
+  String get pillLookRedRound => 'Red round pill';
+
+  @override
+  String get pillLookOrangeRound => 'Orange round pill';
+
+  @override
+  String get pillLookBlueLong => 'Blue long pill';
+
+  @override
+  String get pillLookGreenLong => 'Green long pill';
+
+  @override
+  String get pillLookPurpleOval => 'Purple oval pill';
+
+  @override
+  String get pillLookBrownRound => 'Brown round pill';
+
+  @override
+  String get pillLookRedYellowCapsule => 'Red and yellow capsule';
+
+  @override
+  String get medicineNameLabel => 'Medicine name';
+
+  @override
+  String get medicineNameHint => 'For example: Metformin';
+
+  @override
+  String get medicineNameRequired => 'Please write the medicine\'s name.';
+
+  @override
+  String get medicineDoseLabel => 'How much (you can skip this)';
+
+  @override
+  String get medicineDoseHint => 'For example: 500 mg, or 1 tablet';
+
+  @override
+  String get medicineTimesLabel => 'What time?';
+
+  @override
+  String get medicineTimesHint => 'The phone reminds you at each time.';
+
+  @override
+  String get medicineTimeRequired => 'Please add at least one time.';
+
+  @override
+  String get medicineDaysLabel => 'Which days?';
+
+  @override
+  String get medicineDaysRequired => 'Please choose at least one day.';
+
+  @override
+  String get medicineNotesLabel => 'How to take it (you can skip this)';
+
+  @override
+  String get medicineNotesHint => 'For example: Take with food';
+
+  @override
+  String get medicineNotFound => 'This medicine has been stopped or removed.';
+
+  @override
+  String get addTime => 'Add a time';
+
+  @override
+  String timeLabel(String time) {
+    return 'Time: $time';
+  }
+
+  @override
+  String changeTime(String time) {
+    return 'Change $time';
+  }
+
+  @override
+  String removeTime(String time) {
+    return 'Remove $time';
+  }
+
+  @override
+  String get stopMedicine => 'Stop this medicine';
+
+  @override
+  String get stopMedicineHint =>
+      'Stopped taking it? Stop it here. Past doses stay in the history.';
+
+  @override
+  String stopMedicineTitle(String name) {
+    return 'Stop $name?';
+  }
+
+  @override
+  String get stopMedicineBody =>
+      'There will be no more reminders for it. Past doses stay in the history.';
+
+  @override
+  String get keepMedicine => 'Keep it';
+
+  @override
+  String adherenceWeek(int taken, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$taken of $total doses taken in the last 7 days',
+      one: '$taken of 1 dose taken in the last 7 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adherenceNone => 'No doses to count yet this week.';
+
+  @override
+  String get reminderChannel => 'Medicine reminders';
+
+  @override
+  String get alertChannel => 'SOS alerts';
+
+  @override
+  String get reminderTaken => 'Taken';
+
+  @override
+  String get reminderSnooze => 'Remind me in 10 min';
+
+  @override
+  String get reminderBodyDefault => 'Time for your medicine';
+
+  @override
+  String get reminderTimes => 'When your phone will remind you';
+
+  @override
+  String get remindersOnTitle => 'Reminders are on';
+
+  @override
+  String get remindersOnBody =>
+      'Your phone will ring at each medicine time, even when Babushka is closed.';
+
+  @override
+  String get remindersOffTitle => 'Reminders are off';
+
+  @override
+  String get remindersOffBody =>
+      'Turn them on so your phone rings when it is time for your medicine.';
+
+  @override
+  String get remindersWhy =>
+      'Babushka needs your permission to ring at medicine times. Your phone will ask you next. Tap Allow.';
+
+  @override
+  String get remindersDenied =>
+      'Your phone did not allow reminders. You can turn them on in your phone\'s Settings, under Notifications, then Babushka.';
+
+  @override
+  String get remindersWebTitle => 'Reminders ring on the phone app';
+
+  @override
+  String get remindersWebBody =>
+      'This web version of Babushka cannot ring. Install Babushka on your phone to get medicine reminders.';
+
+  @override
+  String get turnOnReminders => 'Turn on reminders';
+
+  @override
+  String get sendTestReminder => 'Send a test reminder';
+
+  @override
+  String get testReminderTitle => 'This is a test reminder';
+
+  @override
+  String get testReminderBody => 'Your medicine reminders will look like this.';
+
+  @override
+  String get testReminderSent => 'Sent. Look at the top of your screen.';
+
+  @override
+  String sosCountdown(String names, int seconds) {
+    return 'Alerting $names in $seconds…';
+  }
+
+  @override
+  String sosCountdownNoFamily(int seconds) {
+    return 'Sending your SOS in $seconds…';
+  }
+
+  @override
+  String get sosCancel => 'Cancel, I\'m OK';
+
+  @override
+  String get sosSending => 'Sending your alert…';
+
+  @override
+  String get sosFailed =>
+      'Your alert could not be sent. Try again, or call 999 now.';
+
+  @override
+  String get sosActiveTitle => 'Your SOS is on';
+
+  @override
+  String sosSentTo(String names) {
+    return '$names has been alerted';
+  }
+
+  @override
+  String get sosSentNoFamily => 'Your SOS is saved';
+
+  @override
+  String sosSentAt(String time) {
+    return 'Sent at $time.';
+  }
+
+  @override
+  String get sosSeenInApp =>
+      'They see it in their Babushka app. Call them or 999 below.';
+
+  @override
+  String get sosNoFamilyBody =>
+      'No family member gets your alerts yet. If you need help now, call 999.';
+
+  @override
+  String get callEmergency => 'Call 999 (emergency)';
+
+  @override
+  String get sosImSafe => 'I\'m safe now';
+
+  @override
+  String get sosKeepOn => 'Keep SOS on';
+
+  @override
+  String get sosEndTitle => 'Are you safe now?';
+
+  @override
+  String get sosEndBody =>
+      'This ends the SOS and tells your family you are safe.';
+
+  @override
+  String get sosEndedTitle => 'Glad you are safe';
+
+  @override
+  String sosEndedBody(String names) {
+    return 'Your SOS has ended. $names can see that you are safe.';
+  }
+
+  @override
+  String get sosEndedBodyNoFamily => 'Your SOS has ended.';
+
+  @override
+  String get sosOpenTitle => 'Your SOS is on';
+
+  @override
+  String get sosOpenHint => 'Open to call for help or to say you are safe';
+
+  @override
+  String sosAlertTitle(String name) {
+    return '$name pressed SOS';
+  }
+
+  @override
+  String sosAlertBody(String time) {
+    return 'At $time. Call now to check on them.';
+  }
+
+  @override
+  String sosPressedAt(String time) {
+    return 'Pressed SOS at $time';
+  }
+
+  @override
+  String get sosResolve => 'Mark as dealt with';
+
+  @override
+  String sosResolveTitle(String name) {
+    return 'Has $name been helped?';
+  }
+
+  @override
+  String sosResolveBody(String name) {
+    return 'This ends the SOS for everyone. Only do this once you know $name is safe.';
+  }
+
+  @override
+  String get notSharedWithYou => 'Not shared with you';
+
+  @override
+  String dosesMissedToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count doses missed today',
+      one: '1 dose missed today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sharesNothing => 'Nothing shared yet';
+
+  @override
+  String sharesList(String list) {
+    return 'Shares: $list';
+  }
 }

@@ -22,6 +22,9 @@ dependencies:
   qr_flutter: ^4.1.0
   mobile_scanner: ^7.5.0
   url_launcher: ^6.3.2
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
 
 dev_dependencies:
   flutter_test:
@@ -36,6 +39,7 @@ flutter:
   # project (see docs/design/DESIGN_DECISIONS.md).
   assets:
     - assets/illustrations/
+    - assets/pills/
 
   # Atkinson Hyperlegible Next (Braille Institute), SIL Open Font License 1.1.
   # Variable font: weights are set with FontVariation in app_theme.dart.

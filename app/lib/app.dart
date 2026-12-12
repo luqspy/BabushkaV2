@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/reminders/reminder_responder.dart';
 import 'core/routing/router.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/theme/app_theme.dart';
@@ -36,7 +37,7 @@ class BabushkaApp extends ConsumerWidget {
         final scale = (osScale * settings.textSize.scale).clamp(1.0, 2.0);
         return MediaQuery(
           data: media.copyWith(textScaler: TextScaler.linear(scale)),
-          child: child!,
+          child: ReminderResponder(child: child!),
         );
       },
     );

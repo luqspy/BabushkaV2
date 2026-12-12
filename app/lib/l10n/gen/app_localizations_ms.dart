@@ -150,18 +150,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get whatItWillDo => 'Apa fungsinya';
 
   @override
-  String get plannedCheckIn =>
-      'Tekan sekali sehari untuk memberitahu keluarga anda OK. Jika anda terlupa, mereka akan menerima peringatan untuk bertanya khabar.';
-
-  @override
-  String get plannedMedicine =>
-      'Lihat ubat hari ini, terima peringatan pada masa yang betul, dan tandakan setiap dos. Penjaga anda boleh melihat jika ada dos yang terlepas.';
-
-  @override
-  String get plannedSos =>
-      'Memberi amaran kepada penjaga anda dengan segera berserta lokasi anda, dan butang besar untuk menelefon mereka atau 999.';
-
-  @override
   String get plannedLearn =>
       'Pelajaran ringkas dan mudah tentang menggunakan telefon, WhatsApp dan perbankan dalam talian, serta mengenali penipuan.';
 
@@ -243,10 +231,6 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get reminders => 'Peringatan';
-
-  @override
-  String get plannedReminders =>
-      'Lihat semua peringatan hari ini di satu tempat: waktu makan ubat dan semakan harian \"Saya OK\".';
 
   @override
   String get welcomeLead => 'Selamat datang ke';
@@ -654,10 +638,6 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get seniorDetailPlanned =>
-      'Ubat, daftar masuk harian dan amaran SOS mereka akan dipaparkan di sini dalam Sprint 2.';
-
-  @override
   String removeLinkWith(String name) {
     return 'Buang pautan dengan $name';
   }
@@ -685,5 +665,597 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get needsAccountBody =>
-      'Memautkan ahli keluarga memerlukan akaun yang log masuk. Pratonton ini tidak disambungkan ke pelayan.';
+      'Ini memerlukan akaun yang telah log masuk. Pratonton ini tidak disambungkan ke pelayan, jadi ia tidak dapat menyimpan apa-apa.';
+
+  @override
+  String get save => 'Simpan';
+
+  @override
+  String get saving => 'Menyimpan…';
+
+  @override
+  String get saved => 'Disimpan.';
+
+  @override
+  String savedFamilySees(String names) {
+    return 'Disimpan. $names boleh melihatnya.';
+  }
+
+  @override
+  String get saveChanges => 'Simpan perubahan';
+
+  @override
+  String get change => 'Tukar';
+
+  @override
+  String get undo => 'Batal';
+
+  @override
+  String get optional => 'Anda boleh langkau bahagian ini.';
+
+  @override
+  String get today => 'Hari ini';
+
+  @override
+  String get loading => 'Memuatkan…';
+
+  @override
+  String get backToHome => 'Kembali ke laman utama';
+
+  @override
+  String get statusUnavailable =>
+      'Tidak dapat memuatkan berita hari ini. Buka untuk cuba lagi.';
+
+  @override
+  String get everyDay => 'Setiap hari';
+
+  @override
+  String get onlySomeDays => 'Pada hari tertentu sahaja';
+
+  @override
+  String checkInAsk(String names) {
+    return 'Tekan butang untuk memberitahu $names bahawa anda sihat hari ini.';
+  }
+
+  @override
+  String get checkInAskNoFamily =>
+      'Tekan butang sekali sehari untuk memberitahu anda sihat. Hubungkan ahli keluarga dalam Keluarga saya supaya ada yang boleh melihatnya.';
+
+  @override
+  String checkInThanks(String name) {
+    return 'Terima kasih, $name';
+  }
+
+  @override
+  String get checkInThanksPlain => 'Terima kasih';
+
+  @override
+  String checkInDoneFamily(String names) {
+    return '$names boleh melihat bahawa anda OK hari ini.';
+  }
+
+  @override
+  String get checkInDoneNoFamily =>
+      'Daftar masuk anda disimpan. Belum ada ahli keluarga yang dihubungkan untuk melihatnya.';
+
+  @override
+  String checkedInAt(String time) {
+    return 'Daftar masuk pada $time';
+  }
+
+  @override
+  String checkInDoneHint(String time) {
+    return 'Selesai pada $time. Terima kasih.';
+  }
+
+  @override
+  String get moodQuestion => 'Apa khabar anda hari ini?';
+
+  @override
+  String get moodVeryGood => 'Sangat baik';
+
+  @override
+  String get moodGood => 'Baik';
+
+  @override
+  String get moodOkay => 'Biasa sahaja';
+
+  @override
+  String get moodNotGood => 'Kurang baik';
+
+  @override
+  String get moodBad => 'Tidak baik';
+
+  @override
+  String get checkInNoteLabel =>
+      'Ada apa-apa untuk diberitahu kepada keluarga?';
+
+  @override
+  String get checkInNoteHint => 'Contoh: Lutut saya sakit sedikit hari ini';
+
+  @override
+  String get checkInSection => 'Daftar masuk harian';
+
+  @override
+  String checkInWaiting(String time) {
+    return 'Belum daftar masuk. Dijangka sebelum $time.';
+  }
+
+  @override
+  String checkInMissed(String time) {
+    return 'Terlepas daftar masuk hari ini (sebelum $time)';
+  }
+
+  @override
+  String checkInMissedHelp(String name) {
+    return 'Mungkin tiada apa-apa, tetapi elok untuk menelefon $name.';
+  }
+
+  @override
+  String get checkInNotShared => 'Daftar masuk tidak dikongsi dengan anda';
+
+  @override
+  String checkInDueBy(String time) {
+    return 'Dijangka setiap hari sebelum $time';
+  }
+
+  @override
+  String get changeCheckInTime => 'Tukar masa daftar masuk';
+
+  @override
+  String get checkInTimePickerTitle => 'Jangka daftar masuk sebelum';
+
+  @override
+  String moodToday(String mood) {
+    return 'Perasaan: $mood';
+  }
+
+  @override
+  String noteToday(String note) {
+    return 'Nota: $note';
+  }
+
+  @override
+  String notSharedAlerts(String name) {
+    return '$name belum menghidupkan amaran untuk anda, jadi daftar masuk dan amaran SOS tidak dipaparkan.';
+  }
+
+  @override
+  String notSharedHealth(String name) {
+    return '$name belum berkongsi maklumat kesihatan dengan anda, jadi ubat tidak dipaparkan.';
+  }
+
+  @override
+  String get myMedicines => 'Ubat-ubat saya';
+
+  @override
+  String theirMedicines(String name) {
+    return 'Ubat $name';
+  }
+
+  @override
+  String get medicineSection => 'Ubat';
+
+  @override
+  String get noMedicinesTitle => 'Belum ada ubat';
+
+  @override
+  String get noMedicinesBody =>
+      'Tambah ubat anda supaya Babushka boleh mengingatkan anda pada masa yang betul. Ahli keluarga juga boleh menambahnya untuk anda.';
+
+  @override
+  String noMedicinesTheirs(String name) {
+    return 'Belum ada ubat untuk $name. Anda boleh menambahnya di sini.';
+  }
+
+  @override
+  String get noDosesToday => 'Tiada ubat untuk diambil hari ini.';
+
+  @override
+  String get addMedicine => 'Tambah ubat';
+
+  @override
+  String get changeMedicine => 'Tukar ubat';
+
+  @override
+  String get changeMyMedicines => 'Tambah atau tukar ubat saya';
+
+  @override
+  String get manageMedicines => 'Tambah atau tukar ubat';
+
+  @override
+  String get iTookIt => 'Saya sudah makan';
+
+  @override
+  String doseTakenAt(String time) {
+    return 'Diambil pada $time';
+  }
+
+  @override
+  String get doseUpcoming => 'Belum masanya';
+
+  @override
+  String get doseLate => 'Belum diambil';
+
+  @override
+  String get doseMissed => 'Terlepas';
+
+  @override
+  String doseOpensAt(String time) {
+    return 'Anda boleh menandanya mulai $time';
+  }
+
+  @override
+  String doseOpenUntil(String time) {
+    return 'Anda boleh menandanya sehingga $time';
+  }
+
+  @override
+  String doseClosedAt(String time) {
+    return 'Sudah terlambat untuk menandanya. Masanya tamat pada $time';
+  }
+
+  @override
+  String pillOfColour(String colour) {
+    return 'Pil $colour';
+  }
+
+  @override
+  String get pillWhite => 'Putih';
+
+  @override
+  String get pillYellow => 'Kuning';
+
+  @override
+  String get pillOrange => 'Oren';
+
+  @override
+  String get pillPink => 'Merah jambu';
+
+  @override
+  String get pillRed => 'Merah';
+
+  @override
+  String get pillBlue => 'Biru';
+
+  @override
+  String get pillGreen => 'Hijau';
+
+  @override
+  String get pillBrown => 'Perang';
+
+  @override
+  String get pillPurple => 'Ungu';
+
+  @override
+  String get pillLookLabel => 'Yang mana paling serupa dengan pil anda?';
+
+  @override
+  String get pillLookHint =>
+      'Gambar hanya menunjukkan bentuk dan warna, bukan ubat anda yang sebenar.';
+
+  @override
+  String get pillLookNone => 'Tiada yang serupa';
+
+  @override
+  String get chosen => 'Dipilih';
+
+  @override
+  String get pillLookWhiteLong => 'Pil putih panjang';
+
+  @override
+  String get pillLookWhiteRound => 'Pil putih bulat';
+
+  @override
+  String get pillLookWhiteOval => 'Pil putih bujur';
+
+  @override
+  String get pillLookWhiteHexagon => 'Pil putih enam segi';
+
+  @override
+  String get pillLookYellowRound => 'Pil kuning bulat';
+
+  @override
+  String get pillLookYellowOval => 'Pil kuning bujur';
+
+  @override
+  String get pillLookPinkRound => 'Pil merah jambu bulat';
+
+  @override
+  String get pillLookRedRound => 'Pil merah bulat';
+
+  @override
+  String get pillLookOrangeRound => 'Pil oren bulat';
+
+  @override
+  String get pillLookBlueLong => 'Pil biru panjang';
+
+  @override
+  String get pillLookGreenLong => 'Pil hijau panjang';
+
+  @override
+  String get pillLookPurpleOval => 'Pil ungu bujur';
+
+  @override
+  String get pillLookBrownRound => 'Pil perang bulat';
+
+  @override
+  String get pillLookRedYellowCapsule => 'Kapsul merah dan kuning';
+
+  @override
+  String get medicineNameLabel => 'Nama ubat';
+
+  @override
+  String get medicineNameHint => 'Contoh: Metformin';
+
+  @override
+  String get medicineNameRequired => 'Sila tulis nama ubat.';
+
+  @override
+  String get medicineDoseLabel => 'Berapa banyak (boleh dilangkau)';
+
+  @override
+  String get medicineDoseHint => 'Contoh: 500 mg, atau 1 biji';
+
+  @override
+  String get medicineTimesLabel => 'Pukul berapa?';
+
+  @override
+  String get medicineTimesHint =>
+      'Telefon akan mengingatkan anda pada setiap masa ini.';
+
+  @override
+  String get medicineTimeRequired =>
+      'Sila tambah sekurang-kurangnya satu masa.';
+
+  @override
+  String get medicineDaysLabel => 'Hari apa?';
+
+  @override
+  String get medicineDaysRequired => 'Sila pilih sekurang-kurangnya satu hari.';
+
+  @override
+  String get medicineNotesLabel => 'Cara mengambilnya (boleh dilangkau)';
+
+  @override
+  String get medicineNotesHint => 'Contoh: Ambil selepas makan';
+
+  @override
+  String get medicineNotFound => 'Ubat ini telah dihentikan atau dibuang.';
+
+  @override
+  String get addTime => 'Tambah masa';
+
+  @override
+  String timeLabel(String time) {
+    return 'Masa: $time';
+  }
+
+  @override
+  String changeTime(String time) {
+    return 'Tukar $time';
+  }
+
+  @override
+  String removeTime(String time) {
+    return 'Buang $time';
+  }
+
+  @override
+  String get stopMedicine => 'Hentikan ubat ini';
+
+  @override
+  String get stopMedicineHint =>
+      'Sudah berhenti mengambilnya? Hentikan di sini. Dos yang lalu kekal dalam sejarah.';
+
+  @override
+  String stopMedicineTitle(String name) {
+    return 'Hentikan $name?';
+  }
+
+  @override
+  String get stopMedicineBody =>
+      'Tiada lagi peringatan untuknya. Dos yang lalu kekal dalam sejarah.';
+
+  @override
+  String get keepMedicine => 'Kekalkan';
+
+  @override
+  String adherenceWeek(int taken, int total) {
+    return '$taken daripada $total dos diambil dalam 7 hari lalu';
+  }
+
+  @override
+  String get adherenceNone => 'Belum ada dos untuk dikira minggu ini.';
+
+  @override
+  String get reminderChannel => 'Peringatan ubat';
+
+  @override
+  String get alertChannel => 'Amaran SOS';
+
+  @override
+  String get reminderTaken => 'Sudah makan';
+
+  @override
+  String get reminderSnooze => 'Ingatkan dalam 10 minit';
+
+  @override
+  String get reminderBodyDefault => 'Masa untuk makan ubat';
+
+  @override
+  String get reminderTimes => 'Bila telefon anda akan mengingatkan';
+
+  @override
+  String get remindersOnTitle => 'Peringatan dihidupkan';
+
+  @override
+  String get remindersOnBody =>
+      'Telefon anda akan berbunyi pada setiap masa ubat, walaupun Babushka ditutup.';
+
+  @override
+  String get remindersOffTitle => 'Peringatan dimatikan';
+
+  @override
+  String get remindersOffBody =>
+      'Hidupkan supaya telefon anda berbunyi apabila tiba masa makan ubat.';
+
+  @override
+  String get remindersWhy =>
+      'Babushka memerlukan kebenaran anda untuk berbunyi pada masa ubat. Telefon anda akan bertanya selepas ini. Tekan Benarkan.';
+
+  @override
+  String get remindersDenied =>
+      'Telefon anda tidak membenarkan peringatan. Anda boleh menghidupkannya dalam Tetapan telefon, di bawah Pemberitahuan, kemudian Babushka.';
+
+  @override
+  String get remindersWebTitle => 'Peringatan berbunyi pada aplikasi telefon';
+
+  @override
+  String get remindersWebBody =>
+      'Versi web Babushka ini tidak boleh berbunyi. Pasang Babushka pada telefon anda untuk menerima peringatan ubat.';
+
+  @override
+  String get turnOnReminders => 'Hidupkan peringatan';
+
+  @override
+  String get sendTestReminder => 'Hantar peringatan percubaan';
+
+  @override
+  String get testReminderTitle => 'Ini peringatan percubaan';
+
+  @override
+  String get testReminderBody =>
+      'Peringatan ubat anda akan kelihatan seperti ini.';
+
+  @override
+  String get testReminderSent => 'Dihantar. Lihat di bahagian atas skrin anda.';
+
+  @override
+  String sosCountdown(String names, int seconds) {
+    return 'Memberi amaran kepada $names dalam $seconds…';
+  }
+
+  @override
+  String sosCountdownNoFamily(int seconds) {
+    return 'Menghantar SOS anda dalam $seconds…';
+  }
+
+  @override
+  String get sosCancel => 'Batal, saya OK';
+
+  @override
+  String get sosSending => 'Menghantar amaran anda…';
+
+  @override
+  String get sosFailed =>
+      'Amaran anda tidak dapat dihantar. Cuba lagi, atau telefon 999 sekarang.';
+
+  @override
+  String get sosActiveTitle => 'SOS anda sedang aktif';
+
+  @override
+  String sosSentTo(String names) {
+    return '$names telah dimaklumkan';
+  }
+
+  @override
+  String get sosSentNoFamily => 'SOS anda telah disimpan';
+
+  @override
+  String sosSentAt(String time) {
+    return 'Dihantar pada $time.';
+  }
+
+  @override
+  String get sosSeenInApp =>
+      'Mereka melihatnya dalam aplikasi Babushka mereka. Telefon mereka atau 999 di bawah.';
+
+  @override
+  String get sosNoFamilyBody =>
+      'Belum ada ahli keluarga yang menerima amaran anda. Jika anda perlukan bantuan sekarang, telefon 999.';
+
+  @override
+  String get callEmergency => 'Telefon 999 (kecemasan)';
+
+  @override
+  String get sosImSafe => 'Saya sudah selamat';
+
+  @override
+  String get sosKeepOn => 'Kekalkan SOS';
+
+  @override
+  String get sosEndTitle => 'Adakah anda sudah selamat?';
+
+  @override
+  String get sosEndBody =>
+      'Ini menamatkan SOS dan memberitahu keluarga anda bahawa anda selamat.';
+
+  @override
+  String get sosEndedTitle => 'Syukur anda selamat';
+
+  @override
+  String sosEndedBody(String names) {
+    return 'SOS anda telah tamat. $names boleh melihat bahawa anda selamat.';
+  }
+
+  @override
+  String get sosEndedBodyNoFamily => 'SOS anda telah tamat.';
+
+  @override
+  String get sosOpenTitle => 'SOS anda sedang aktif';
+
+  @override
+  String get sosOpenHint =>
+      'Buka untuk minta bantuan atau memberitahu anda selamat';
+
+  @override
+  String sosAlertTitle(String name) {
+    return '$name menekan SOS';
+  }
+
+  @override
+  String sosAlertBody(String time) {
+    return 'Pada $time. Telefon sekarang untuk bertanya khabar.';
+  }
+
+  @override
+  String sosPressedAt(String time) {
+    return 'Menekan SOS pada $time';
+  }
+
+  @override
+  String get sosResolve => 'Tandakan sudah diuruskan';
+
+  @override
+  String sosResolveTitle(String name) {
+    return 'Adakah $name sudah dibantu?';
+  }
+
+  @override
+  String sosResolveBody(String name) {
+    return 'Ini menamatkan SOS untuk semua orang. Lakukan hanya selepas anda tahu $name selamat.';
+  }
+
+  @override
+  String get notSharedWithYou => 'Tidak dikongsi dengan anda';
+
+  @override
+  String dosesMissedToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dos tertinggal hari ini',
+      one: '1 dos tertinggal hari ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sharesNothing => 'Belum ada yang dikongsi';
+
+  @override
+  String sharesList(String list) {
+    return 'Dikongsi: $list';
+  }
 }

@@ -67,6 +67,20 @@ class AppTokens {
   static const iconSky = Color(0xFF1F5F8B);
   static const iconAmber = Color(0xFF8A5A00);
 
+  /// Pill swatches on the medicine screens. Always shown with the colour's
+  /// name, and with an [ink] outline so a white pill shows on white.
+  static const pillColours = {
+    'white': Color(0xFFFFFFFF),
+    'yellow': Color(0xFFF5D547),
+    'orange': Color(0xFFF08A24),
+    'pink': Color(0xFFF2A7C3),
+    'red': Color(0xFFC8342B),
+    'blue': Color(0xFF3B7DD8),
+    'green': Color(0xFF3E9B57),
+    'brown': Color(0xFF8B5A2B),
+    'purple': Color(0xFF9B82D1),
+  };
+
   // High-contrast palette
   static const hcPrimary = Color(0xFF00401F);
   static const hcSecondary = Color(0xFF2E2273);

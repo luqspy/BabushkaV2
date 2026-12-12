@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'health_models.dart';
 import 'models.dart';
 
 /// Everything the app asks of the server. Screens and the router depend on
@@ -56,6 +57,48 @@ abstract interface class Backend {
   /// Fires whenever one of the current user's links is added, changed or
   /// removed (Supabase Realtime), so screens refresh without polling.
   Stream<void> linkChanges();
+
+  // ---------------------------------------------------------- Sprint 2 --
+  // Health and safety. Who may read or change what is decided by row-level
+  // security (`can_access_senior`), so a caregiver only gets what the senior
+  // shares with them.
+
+  /// Medicines, recent doses and check-ins, the check-in time and any open
+  /// SOS for [seniorId], in one go.
+  Future<SeniorHealth> fetchSeniorHealth(
+    String seniorId, {
+    required DateTime since,
+  });
+
+  /// Adds a medicine, or changes one when [MedicineDraft.id] is set.
+  Future<void> saveMedicine(MedicineDraft draft);
+
+  /// Stops reminders for a medicine; its dose history is kept.
+  Future<void> stopMedicine(String medicineId);
+
+  /// Senior only: "I took it".
+  Future<void> logDose(String timeId, DateTime scheduledFor);
+
+  /// Senior only: the Undo button after "I took it".
+  Future<void> undoDose(String timeId, DateTime scheduledFor);
+
+  /// Senior only: "I'm OK today" for the senior's local [date].
+  Future<void> checkIn(DateTime date);
+
+  /// Senior only: the optional mood and note after checking in.
+  Future<void> updateCheckIn(DateTime date, {int? mood, String? note});
+
+  /// The time (minutes after midnight) by which [seniorId] should check in.
+  Future<void> setCheckInDueBy(String seniorId, int minutes);
+
+  /// Senior only. Returns the open SOS (an existing one if already open).
+  Future<String> raiseSos();
+
+  /// Ends an open SOS: the senior is safe, or a caregiver has dealt with it.
+  Future<void> resolveSos(String sosId);
+
+  /// Fires when anything in [fetchSeniorHealth] changes for [seniorId].
+  Stream<void> healthChanges(String seniorId);
 }
 
 /// Null in preview builds without server details (see `Env.hasBackend`);

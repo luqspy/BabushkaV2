@@ -362,24 +362,6 @@ abstract class AppLocalizations {
   /// **'What it will do'**
   String get whatItWillDo;
 
-  /// No description provided for @plannedCheckIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap once a day to tell your family you are OK. If you forget, they get a gentle reminder to check on you.'**
-  String get plannedCheckIn;
-
-  /// No description provided for @plannedMedicine.
-  ///
-  /// In en, this message translates to:
-  /// **'See today\'s medicines, get a reminder at the right time, and tick each dose. Your caregiver can see if a dose was missed.'**
-  String get plannedMedicine;
-
-  /// No description provided for @plannedSos.
-  ///
-  /// In en, this message translates to:
-  /// **'Alerts your caregivers straight away with your location, and gives you big buttons to call them or 999.'**
-  String get plannedSos;
-
   /// No description provided for @plannedLearn.
   ///
   /// In en, this message translates to:
@@ -523,12 +505,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders'**
   String get reminders;
-
-  /// No description provided for @plannedReminders.
-  ///
-  /// In en, this message translates to:
-  /// **'See today\'s reminders in one place: medicine times and your daily \"I\'m OK\" check-in.'**
-  String get plannedReminders;
 
   /// No description provided for @welcomeLead.
   ///
@@ -1226,12 +1202,6 @@ abstract class AppLocalizations {
   /// **'Call {name}'**
   String callPerson(String name);
 
-  /// No description provided for @seniorDetailPlanned.
-  ///
-  /// In en, this message translates to:
-  /// **'Their medicines, daily check-ins and SOS alerts will appear here in Sprint 2.'**
-  String get seniorDetailPlanned;
-
   /// No description provided for @removeLinkWith.
   ///
   /// In en, this message translates to:
@@ -1271,8 +1241,986 @@ abstract class AppLocalizations {
   /// No description provided for @needsAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'Linking family members needs a signed-in account. This preview is not connected to the server.'**
+  /// **'This needs a signed-in account. This preview is not connected to the server, so it cannot save anything.'**
   String get needsAccountBody;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get saving;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get saved;
+
+  /// No description provided for @savedFamilySees.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. {names} can see it.'**
+  String savedFamilySees(String names);
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'You can skip this.'**
+  String get optional;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loading;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get backToHome;
+
+  /// No description provided for @statusUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load today\'s news. Open to try again.'**
+  String get statusUnavailable;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get everyDay;
+
+  /// No description provided for @onlySomeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on some days'**
+  String get onlySomeDays;
+
+  /// No description provided for @checkInAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the button to let {names} know you are fine today.'**
+  String checkInAsk(String names);
+
+  /// No description provided for @checkInAskNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the button once a day to say you are fine. Link a family member in My family so someone can see it.'**
+  String get checkInAskNoFamily;
+
+  /// No description provided for @checkInThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you, {name}'**
+  String checkInThanks(String name);
+
+  /// No description provided for @checkInThanksPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you'**
+  String get checkInThanksPlain;
+
+  /// No description provided for @checkInDoneFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} can see that you are OK today.'**
+  String checkInDoneFamily(String names);
+
+  /// No description provided for @checkInDoneNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-in is saved. No family member is linked to see it yet.'**
+  String get checkInDoneNoFamily;
+
+  /// No description provided for @checkedInAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in at {time}'**
+  String checkedInAt(String time);
+
+  /// No description provided for @checkInDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Done at {time}. Thank you.'**
+  String checkInDoneHint(String time);
+
+  /// No description provided for @moodQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you feeling?'**
+  String get moodQuestion;
+
+  /// No description provided for @moodVeryGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get moodVeryGood;
+
+  /// No description provided for @moodGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get moodGood;
+
+  /// No description provided for @moodOkay.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get moodOkay;
+
+  /// No description provided for @moodNotGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Not so good'**
+  String get moodNotGood;
+
+  /// No description provided for @moodBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad'**
+  String get moodBad;
+
+  /// No description provided for @checkInNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything to tell your family?'**
+  String get checkInNoteLabel;
+
+  /// No description provided for @checkInNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: My knee hurts a little today'**
+  String get checkInNoteHint;
+
+  /// No description provided for @checkInSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check-in'**
+  String get checkInSection;
+
+  /// No description provided for @checkInWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked in yet. Expected by {time}.'**
+  String checkInWaiting(String time);
+
+  /// No description provided for @checkInMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed today\'s check-in (due by {time})'**
+  String checkInMissed(String time);
+
+  /// No description provided for @checkInMissedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'It may be nothing, but it is worth giving {name} a call.'**
+  String checkInMissedHelp(String name);
+
+  /// No description provided for @checkInNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins are not shared with you'**
+  String get checkInNotShared;
+
+  /// No description provided for @checkInDueBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected each day by {time}'**
+  String checkInDueBy(String time);
+
+  /// No description provided for @changeCheckInTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Change check-in time'**
+  String get changeCheckInTime;
+
+  /// No description provided for @checkInTimePickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expect the check-in by'**
+  String get checkInTimePickerTitle;
+
+  /// No description provided for @moodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling: {mood}'**
+  String moodToday(String mood);
+
+  /// No description provided for @noteToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String noteToday(String note);
+
+  /// No description provided for @notSharedAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has not turned on alerts for you, so check-ins and SOS alerts are not shown.'**
+  String notSharedAlerts(String name);
+
+  /// No description provided for @notSharedHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has not shared health with you, so medicines are not shown.'**
+  String notSharedHealth(String name);
+
+  /// No description provided for @myMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'My medicines'**
+  String get myMedicines;
+
+  /// No description provided for @theirMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s medicines'**
+  String theirMedicines(String name);
+
+  /// No description provided for @medicineSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get medicineSection;
+
+  /// No description provided for @noMedicinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicines yet'**
+  String get noMedicinesTitle;
+
+  /// No description provided for @noMedicinesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your medicines so Babushka can remind you at the right time. A family member can also add them for you.'**
+  String get noMedicinesBody;
+
+  /// No description provided for @noMedicinesTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicines added for {name} yet. You can add them here.'**
+  String noMedicinesTheirs(String name);
+
+  /// No description provided for @noDosesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicine to take today.'**
+  String get noDosesToday;
+
+  /// No description provided for @addMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a medicine'**
+  String get addMedicine;
+
+  /// No description provided for @changeMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Change medicine'**
+  String get changeMedicine;
+
+  /// No description provided for @changeMyMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or change my medicines'**
+  String get changeMyMedicines;
+
+  /// No description provided for @manageMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or change medicines'**
+  String get manageMedicines;
+
+  /// No description provided for @iTookIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I took it'**
+  String get iTookIt;
+
+  /// No description provided for @doseTakenAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken at {time}'**
+  String doseTakenAt(String time);
+
+  /// No description provided for @doseUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet time'**
+  String get doseUpcoming;
+
+  /// No description provided for @doseLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Not taken yet'**
+  String get doseLate;
+
+  /// No description provided for @doseMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get doseMissed;
+
+  /// No description provided for @doseOpensAt.
+  ///
+  /// In en, this message translates to:
+  /// **'You can mark it from {time}'**
+  String doseOpensAt(String time);
+
+  /// No description provided for @doseOpenUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'You can mark it until {time}'**
+  String doseOpenUntil(String time);
+
+  /// No description provided for @doseClosedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Too late to mark it. The time ended at {time}'**
+  String doseClosedAt(String time);
+
+  /// No description provided for @pillOfColour.
+  ///
+  /// In en, this message translates to:
+  /// **'{colour} pill'**
+  String pillOfColour(String colour);
+
+  /// No description provided for @pillWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get pillWhite;
+
+  /// No description provided for @pillYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get pillYellow;
+
+  /// No description provided for @pillOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get pillOrange;
+
+  /// No description provided for @pillPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get pillPink;
+
+  /// No description provided for @pillRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get pillRed;
+
+  /// No description provided for @pillBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get pillBlue;
+
+  /// No description provided for @pillGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get pillGreen;
+
+  /// No description provided for @pillBrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown'**
+  String get pillBrown;
+
+  /// No description provided for @pillPurple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get pillPurple;
+
+  /// No description provided for @pillLookLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Which looks most like your pill?'**
+  String get pillLookLabel;
+
+  /// No description provided for @pillLookHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The pictures show the shape and colour only, not your exact medicine.'**
+  String get pillLookHint;
+
+  /// No description provided for @pillLookNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None of these'**
+  String get pillLookNone;
+
+  /// No description provided for @chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen'**
+  String get chosen;
+
+  /// No description provided for @pillLookWhiteLong.
+  ///
+  /// In en, this message translates to:
+  /// **'White long pill'**
+  String get pillLookWhiteLong;
+
+  /// No description provided for @pillLookWhiteRound.
+  ///
+  /// In en, this message translates to:
+  /// **'White round pill'**
+  String get pillLookWhiteRound;
+
+  /// No description provided for @pillLookWhiteOval.
+  ///
+  /// In en, this message translates to:
+  /// **'White oval pill'**
+  String get pillLookWhiteOval;
+
+  /// No description provided for @pillLookWhiteHexagon.
+  ///
+  /// In en, this message translates to:
+  /// **'White six-sided pill'**
+  String get pillLookWhiteHexagon;
+
+  /// No description provided for @pillLookYellowRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow round pill'**
+  String get pillLookYellowRound;
+
+  /// No description provided for @pillLookYellowOval.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow oval pill'**
+  String get pillLookYellowOval;
+
+  /// No description provided for @pillLookPinkRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink round pill'**
+  String get pillLookPinkRound;
+
+  /// No description provided for @pillLookRedRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Red round pill'**
+  String get pillLookRedRound;
+
+  /// No description provided for @pillLookOrangeRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange round pill'**
+  String get pillLookOrangeRound;
+
+  /// No description provided for @pillLookBlueLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue long pill'**
+  String get pillLookBlueLong;
+
+  /// No description provided for @pillLookGreenLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Green long pill'**
+  String get pillLookGreenLong;
+
+  /// No description provided for @pillLookPurpleOval.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple oval pill'**
+  String get pillLookPurpleOval;
+
+  /// No description provided for @pillLookBrownRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown round pill'**
+  String get pillLookBrownRound;
+
+  /// No description provided for @pillLookRedYellowCapsule.
+  ///
+  /// In en, this message translates to:
+  /// **'Red and yellow capsule'**
+  String get pillLookRedYellowCapsule;
+
+  /// No description provided for @medicineNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine name'**
+  String get medicineNameLabel;
+
+  /// No description provided for @medicineNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Metformin'**
+  String get medicineNameHint;
+
+  /// No description provided for @medicineNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write the medicine\'s name.'**
+  String get medicineNameRequired;
+
+  /// No description provided for @medicineDoseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How much (you can skip this)'**
+  String get medicineDoseLabel;
+
+  /// No description provided for @medicineDoseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: 500 mg, or 1 tablet'**
+  String get medicineDoseHint;
+
+  /// No description provided for @medicineTimesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What time?'**
+  String get medicineTimesLabel;
+
+  /// No description provided for @medicineTimesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone reminds you at each time.'**
+  String get medicineTimesHint;
+
+  /// No description provided for @medicineTimeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least one time.'**
+  String get medicineTimeRequired;
+
+  /// No description provided for @medicineDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Which days?'**
+  String get medicineDaysLabel;
+
+  /// No description provided for @medicineDaysRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose at least one day.'**
+  String get medicineDaysRequired;
+
+  /// No description provided for @medicineNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How to take it (you can skip this)'**
+  String get medicineNotesLabel;
+
+  /// No description provided for @medicineNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Take with food'**
+  String get medicineNotesHint;
+
+  /// No description provided for @medicineNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This medicine has been stopped or removed.'**
+  String get medicineNotFound;
+
+  /// No description provided for @addTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a time'**
+  String get addTime;
+
+  /// No description provided for @timeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {time}'**
+  String timeLabel(String time);
+
+  /// No description provided for @changeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {time}'**
+  String changeTime(String time);
+
+  /// No description provided for @removeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {time}'**
+  String removeTime(String time);
+
+  /// No description provided for @stopMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this medicine'**
+  String get stopMedicine;
+
+  /// No description provided for @stopMedicineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped taking it? Stop it here. Past doses stay in the history.'**
+  String get stopMedicineHint;
+
+  /// No description provided for @stopMedicineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {name}?'**
+  String stopMedicineTitle(String name);
+
+  /// No description provided for @stopMedicineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'There will be no more reminders for it. Past doses stay in the history.'**
+  String get stopMedicineBody;
+
+  /// No description provided for @keepMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get keepMedicine;
+
+  /// No description provided for @adherenceWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{{taken} of 1 dose taken in the last 7 days} other{{taken} of {total} doses taken in the last 7 days}}'**
+  String adherenceWeek(int taken, int total);
+
+  /// No description provided for @adherenceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No doses to count yet this week.'**
+  String get adherenceNone;
+
+  /// No description provided for @reminderChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine reminders'**
+  String get reminderChannel;
+
+  /// No description provided for @alertChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS alerts'**
+  String get alertChannel;
+
+  /// No description provided for @reminderTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get reminderTaken;
+
+  /// No description provided for @reminderSnooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me in 10 min'**
+  String get reminderSnooze;
+
+  /// No description provided for @reminderBodyDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for your medicine'**
+  String get reminderBodyDefault;
+
+  /// No description provided for @reminderTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'When your phone will remind you'**
+  String get reminderTimes;
+
+  /// No description provided for @remindersOnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are on'**
+  String get remindersOnTitle;
+
+  /// No description provided for @remindersOnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone will ring at each medicine time, even when Babushka is closed.'**
+  String get remindersOnBody;
+
+  /// No description provided for @remindersOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are off'**
+  String get remindersOffTitle;
+
+  /// No description provided for @remindersOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn them on so your phone rings when it is time for your medicine.'**
+  String get remindersOffBody;
+
+  /// No description provided for @remindersWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Babushka needs your permission to ring at medicine times. Your phone will ask you next. Tap Allow.'**
+  String get remindersWhy;
+
+  /// No description provided for @remindersDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone did not allow reminders. You can turn them on in your phone\'s Settings, under Notifications, then Babushka.'**
+  String get remindersDenied;
+
+  /// No description provided for @remindersWebTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders ring on the phone app'**
+  String get remindersWebTitle;
+
+  /// No description provided for @remindersWebBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This web version of Babushka cannot ring. Install Babushka on your phone to get medicine reminders.'**
+  String get remindersWebBody;
+
+  /// No description provided for @turnOnReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on reminders'**
+  String get turnOnReminders;
+
+  /// No description provided for @sendTestReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test reminder'**
+  String get sendTestReminder;
+
+  /// No description provided for @testReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a test reminder'**
+  String get testReminderTitle;
+
+  /// No description provided for @testReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your medicine reminders will look like this.'**
+  String get testReminderBody;
+
+  /// No description provided for @testReminderSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. Look at the top of your screen.'**
+  String get testReminderSent;
+
+  /// No description provided for @sosCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerting {names} in {seconds}…'**
+  String sosCountdown(String names, int seconds);
+
+  /// No description provided for @sosCountdownNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your SOS in {seconds}…'**
+  String sosCountdownNoFamily(int seconds);
+
+  /// No description provided for @sosCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel, I\'m OK'**
+  String get sosCancel;
+
+  /// No description provided for @sosSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your alert…'**
+  String get sosSending;
+
+  /// No description provided for @sosFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your alert could not be sent. Try again, or call 999 now.'**
+  String get sosFailed;
+
+  /// No description provided for @sosActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your SOS is on'**
+  String get sosActiveTitle;
+
+  /// No description provided for @sosSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} has been alerted'**
+  String sosSentTo(String names);
+
+  /// No description provided for @sosSentNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Your SOS is saved'**
+  String get sosSentNoFamily;
+
+  /// No description provided for @sosSentAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent at {time}.'**
+  String sosSentAt(String time);
+
+  /// No description provided for @sosSeenInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'They see it in their Babushka app. Call them or 999 below.'**
+  String get sosSeenInApp;
+
+  /// No description provided for @sosNoFamilyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No family member gets your alerts yet. If you need help now, call 999.'**
+  String get sosNoFamilyBody;
+
+  /// No description provided for @callEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 999 (emergency)'**
+  String get callEmergency;
+
+  /// No description provided for @sosImSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m safe now'**
+  String get sosImSafe;
+
+  /// No description provided for @sosKeepOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep SOS on'**
+  String get sosKeepOn;
+
+  /// No description provided for @sosEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you safe now?'**
+  String get sosEndTitle;
+
+  /// No description provided for @sosEndBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This ends the SOS and tells your family you are safe.'**
+  String get sosEndBody;
+
+  /// No description provided for @sosEndedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Glad you are safe'**
+  String get sosEndedTitle;
+
+  /// No description provided for @sosEndedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your SOS has ended. {names} can see that you are safe.'**
+  String sosEndedBody(String names);
+
+  /// No description provided for @sosEndedBodyNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Your SOS has ended.'**
+  String get sosEndedBodyNoFamily;
+
+  /// No description provided for @sosOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your SOS is on'**
+  String get sosOpenTitle;
+
+  /// No description provided for @sosOpenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to call for help or to say you are safe'**
+  String get sosOpenHint;
+
+  /// No description provided for @sosAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} pressed SOS'**
+  String sosAlertTitle(String name);
+
+  /// No description provided for @sosAlertBody.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}. Call now to check on them.'**
+  String sosAlertBody(String time);
+
+  /// No description provided for @sosPressedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pressed SOS at {time}'**
+  String sosPressedAt(String time);
+
+  /// No description provided for @sosResolve.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as dealt with'**
+  String get sosResolve;
+
+  /// No description provided for @sosResolveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Has {name} been helped?'**
+  String sosResolveTitle(String name);
+
+  /// No description provided for @sosResolveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This ends the SOS for everyone. Only do this once you know {name} is safe.'**
+  String sosResolveBody(String name);
+
+  /// No description provided for @notSharedWithYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Not shared with you'**
+  String get notSharedWithYou;
+
+  /// No description provided for @dosesMissedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 dose missed today} other{{count} doses missed today}}'**
+  String dosesMissedToday(int count);
+
+  /// No description provided for @sharesNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing shared yet'**
+  String get sharesNothing;
+
+  /// No description provided for @sharesList.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares: {list}'**
+  String sharesList(String list);
 }
 
 class _AppLocalizationsDelegate

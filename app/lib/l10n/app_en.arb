@@ -51,9 +51,6 @@
     }
   },
   "whatItWillDo": "What it will do",
-  "plannedCheckIn": "Tap once a day to tell your family you are OK. If you forget, they get a gentle reminder to check on you.",
-  "plannedMedicine": "See today's medicines, get a reminder at the right time, and tick each dose. Your caregiver can see if a dose was missed.",
-  "plannedSos": "Alerts your caregivers straight away with your location, and gives you big buttons to call them or 999.",
   "plannedLearn": "Short, simple lessons on using your phone, WhatsApp and online banking, and on spotting scams.",
   "plannedScamCheck": "Paste a message you are unsure about. Babushka explains whether it looks like a scam and what to do next.",
   "plannedCompanion": "A friendly AI to chat with when you feel lonely. It does not give medical advice.",
@@ -78,7 +75,6 @@
   "standardColours": "Standard colours",
   "standardColoursHint": "Softer colours and lighter borders",
   "reminders": "Reminders",
-  "plannedReminders": "See today's reminders in one place: medicine times and your daily \"I'm OK\" check-in.",
   "welcomeLead": "Welcome to",
   "navHome": "Home",
   "navMedicine": "Medicine",
@@ -289,7 +285,6 @@
       }
     }
   },
-  "seniorDetailPlanned": "Their medicines, daily check-ins and SOS alerts will appear here in Sprint 2.",
   "removeLinkWith": "Remove link with {name}",
   "@removeLinkWith": {
     "placeholders": {
@@ -324,5 +319,428 @@
     }
   },
   "needsAccountTitle": "Needs an account",
-  "needsAccountBody": "Linking family members needs a signed-in account. This preview is not connected to the server."
+  "needsAccountBody": "This needs a signed-in account. This preview is not connected to the server, so it cannot save anything.",
+  "save": "Save",
+  "saving": "Saving…",
+  "saved": "Saved.",
+  "savedFamilySees": "Saved. {names} can see it.",
+  "@savedFamilySees": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "saveChanges": "Save changes",
+  "change": "Change",
+  "undo": "Undo",
+  "optional": "You can skip this.",
+  "today": "Today",
+  "loading": "Loading…",
+  "backToHome": "Back to home",
+  "statusUnavailable": "Couldn't load today's news. Open to try again.",
+  "everyDay": "Every day",
+  "onlySomeDays": "Only on some days",
+  "checkInAsk": "Tap the button to let {names} know you are fine today.",
+  "@checkInAsk": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInAskNoFamily": "Tap the button once a day to say you are fine. Link a family member in My family so someone can see it.",
+  "checkInThanks": "Thank you, {name}",
+  "@checkInThanks": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInThanksPlain": "Thank you",
+  "checkInDoneFamily": "{names} can see that you are OK today.",
+  "@checkInDoneFamily": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInDoneNoFamily": "Your check-in is saved. No family member is linked to see it yet.",
+  "checkedInAt": "Checked in at {time}",
+  "@checkedInAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInDoneHint": "Done at {time}. Thank you.",
+  "@checkInDoneHint": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moodQuestion": "How are you feeling?",
+  "moodVeryGood": "Very good",
+  "moodGood": "Good",
+  "moodOkay": "Okay",
+  "moodNotGood": "Not so good",
+  "moodBad": "Bad",
+  "checkInNoteLabel": "Anything to tell your family?",
+  "checkInNoteHint": "For example: My knee hurts a little today",
+  "checkInSection": "Daily check-in",
+  "checkInWaiting": "Not checked in yet. Expected by {time}.",
+  "@checkInWaiting": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInMissed": "Missed today's check-in (due by {time})",
+  "@checkInMissed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInMissedHelp": "It may be nothing, but it is worth giving {name} a call.",
+  "@checkInMissedHelp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInNotShared": "Check-ins are not shared with you",
+  "checkInDueBy": "Expected each day by {time}",
+  "@checkInDueBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "changeCheckInTime": "Change check-in time",
+  "checkInTimePickerTitle": "Expect the check-in by",
+  "moodToday": "Feeling: {mood}",
+  "@moodToday": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "noteToday": "Note: {note}",
+  "@noteToday": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "notSharedAlerts": "{name} has not turned on alerts for you, so check-ins and SOS alerts are not shown.",
+  "@notSharedAlerts": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notSharedHealth": "{name} has not shared health with you, so medicines are not shown.",
+  "@notSharedHealth": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "myMedicines": "My medicines",
+  "theirMedicines": "{name}'s medicines",
+  "@theirMedicines": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medicineSection": "Medicines",
+  "noMedicinesTitle": "No medicines yet",
+  "noMedicinesBody": "Add your medicines so Babushka can remind you at the right time. A family member can also add them for you.",
+  "noMedicinesTheirs": "No medicines added for {name} yet. You can add them here.",
+  "@noMedicinesTheirs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noDosesToday": "No medicine to take today.",
+  "addMedicine": "Add a medicine",
+  "changeMedicine": "Change medicine",
+  "changeMyMedicines": "Add or change my medicines",
+  "manageMedicines": "Add or change medicines",
+  "iTookIt": "I took it",
+  "doseTakenAt": "Taken at {time}",
+  "@doseTakenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "doseUpcoming": "Not yet time",
+  "doseLate": "Not taken yet",
+  "doseMissed": "Missed",
+  "doseOpensAt": "You can mark it from {time}",
+  "@doseOpensAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "doseOpenUntil": "You can mark it until {time}",
+  "@doseOpenUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "doseClosedAt": "Too late to mark it. The time ended at {time}",
+  "@doseClosedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pillOfColour": "{colour} pill",
+  "@pillOfColour": {
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "pillWhite": "White",
+  "pillYellow": "Yellow",
+  "pillOrange": "Orange",
+  "pillPink": "Pink",
+  "pillRed": "Red",
+  "pillBlue": "Blue",
+  "pillGreen": "Green",
+  "pillBrown": "Brown",
+  "pillPurple": "Purple",
+  "pillLookLabel": "Which looks most like your pill?",
+  "pillLookHint": "The pictures show the shape and colour only, not your exact medicine.",
+  "pillLookNone": "None of these",
+  "chosen": "Chosen",
+  "pillLookWhiteLong": "White long pill",
+  "pillLookWhiteRound": "White round pill",
+  "pillLookWhiteOval": "White oval pill",
+  "pillLookWhiteHexagon": "White six-sided pill",
+  "pillLookYellowRound": "Yellow round pill",
+  "pillLookYellowOval": "Yellow oval pill",
+  "pillLookPinkRound": "Pink round pill",
+  "pillLookRedRound": "Red round pill",
+  "pillLookOrangeRound": "Orange round pill",
+  "pillLookBlueLong": "Blue long pill",
+  "pillLookGreenLong": "Green long pill",
+  "pillLookPurpleOval": "Purple oval pill",
+  "pillLookBrownRound": "Brown round pill",
+  "pillLookRedYellowCapsule": "Red and yellow capsule",
+  "medicineNameLabel": "Medicine name",
+  "medicineNameHint": "For example: Metformin",
+  "medicineNameRequired": "Please write the medicine's name.",
+  "medicineDoseLabel": "How much (you can skip this)",
+  "medicineDoseHint": "For example: 500 mg, or 1 tablet",
+  "medicineTimesLabel": "What time?",
+  "medicineTimesHint": "The phone reminds you at each time.",
+  "medicineTimeRequired": "Please add at least one time.",
+  "medicineDaysLabel": "Which days?",
+  "medicineDaysRequired": "Please choose at least one day.",
+  "medicineNotesLabel": "How to take it (you can skip this)",
+  "medicineNotesHint": "For example: Take with food",
+  "medicineNotFound": "This medicine has been stopped or removed.",
+  "addTime": "Add a time",
+  "timeLabel": "Time: {time}",
+  "@timeLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "changeTime": "Change {time}",
+  "@changeTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "removeTime": "Remove {time}",
+  "@removeTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stopMedicine": "Stop this medicine",
+  "stopMedicineHint": "Stopped taking it? Stop it here. Past doses stay in the history.",
+  "stopMedicineTitle": "Stop {name}?",
+  "@stopMedicineTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stopMedicineBody": "There will be no more reminders for it. Past doses stay in the history.",
+  "keepMedicine": "Keep it",
+  "adherenceWeek": "{total, plural, =1{{taken} of 1 dose taken in the last 7 days} other{{taken} of {total} doses taken in the last 7 days}}",
+  "@adherenceWeek": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adherenceNone": "No doses to count yet this week.",
+  "reminderChannel": "Medicine reminders",
+  "alertChannel": "SOS alerts",
+  "reminderTaken": "Taken",
+  "reminderSnooze": "Remind me in 10 min",
+  "reminderBodyDefault": "Time for your medicine",
+  "reminderTimes": "When your phone will remind you",
+  "remindersOnTitle": "Reminders are on",
+  "remindersOnBody": "Your phone will ring at each medicine time, even when Babushka is closed.",
+  "remindersOffTitle": "Reminders are off",
+  "remindersOffBody": "Turn them on so your phone rings when it is time for your medicine.",
+  "remindersWhy": "Babushka needs your permission to ring at medicine times. Your phone will ask you next. Tap Allow.",
+  "remindersDenied": "Your phone did not allow reminders. You can turn them on in your phone's Settings, under Notifications, then Babushka.",
+  "remindersWebTitle": "Reminders ring on the phone app",
+  "remindersWebBody": "This web version of Babushka cannot ring. Install Babushka on your phone to get medicine reminders.",
+  "turnOnReminders": "Turn on reminders",
+  "sendTestReminder": "Send a test reminder",
+  "testReminderTitle": "This is a test reminder",
+  "testReminderBody": "Your medicine reminders will look like this.",
+  "testReminderSent": "Sent. Look at the top of your screen.",
+  "sosCountdown": "Alerting {names} in {seconds}…",
+  "@sosCountdown": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sosCountdownNoFamily": "Sending your SOS in {seconds}…",
+  "@sosCountdownNoFamily": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sosCancel": "Cancel, I'm OK",
+  "sosSending": "Sending your alert…",
+  "sosFailed": "Your alert could not be sent. Try again, or call 999 now.",
+  "sosActiveTitle": "Your SOS is on",
+  "sosSentTo": "{names} has been alerted",
+  "@sosSentTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "sosSentNoFamily": "Your SOS is saved",
+  "sosSentAt": "Sent at {time}.",
+  "@sosSentAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sosSeenInApp": "They see it in their Babushka app. Call them or 999 below.",
+  "sosNoFamilyBody": "No family member gets your alerts yet. If you need help now, call 999.",
+  "callEmergency": "Call 999 (emergency)",
+  "sosImSafe": "I'm safe now",
+  "sosKeepOn": "Keep SOS on",
+  "sosEndTitle": "Are you safe now?",
+  "sosEndBody": "This ends the SOS and tells your family you are safe.",
+  "sosEndedTitle": "Glad you are safe",
+  "sosEndedBody": "Your SOS has ended. {names} can see that you are safe.",
+  "@sosEndedBody": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "sosEndedBodyNoFamily": "Your SOS has ended.",
+  "sosOpenTitle": "Your SOS is on",
+  "sosOpenHint": "Open to call for help or to say you are safe",
+  "sosAlertTitle": "{name} pressed SOS",
+  "@sosAlertTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sosAlertBody": "At {time}. Call now to check on them.",
+  "@sosAlertBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sosPressedAt": "Pressed SOS at {time}",
+  "@sosPressedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sosResolve": "Mark as dealt with",
+  "sosResolveTitle": "Has {name} been helped?",
+  "@sosResolveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sosResolveBody": "This ends the SOS for everyone. Only do this once you know {name} is safe.",
+  "@sosResolveBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notSharedWithYou": "Not shared with you",
+  "dosesMissedToday": "{count, plural, =1{1 dose missed today} other{{count} doses missed today}}",
+  "@dosesMissedToday": {"placeholders": {"count": {"type": "int"}}},
+  "sharesNothing": "Nothing shared yet",
+  "sharesList": "Shares: {list}",
+  "@sharesList": {"placeholders": {"list": {"type": "String"}}}
 }

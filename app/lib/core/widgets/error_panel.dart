@@ -43,3 +43,9 @@ String backendErrorText(
   BackendError.offline => l10n.errOffline,
   BackendError.unknown => l10n.errUnknown,
 };
+
+/// Plain-language text for any error a provider may hold.
+String errorText(AppLocalizations l10n, Object? error) =>
+    error is BackendException
+    ? backendErrorText(l10n, error.error)
+    : l10n.errUnknown;
