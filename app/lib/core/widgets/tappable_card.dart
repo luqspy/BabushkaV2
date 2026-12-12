@@ -179,6 +179,7 @@ class ActionCard extends StatelessWidget {
     required this.onTap,
     this.tone = BadgeTone.neutral,
     this.description,
+    this.status,
     this.topLine,
     this.leading,
     this.fillColor,
@@ -199,6 +200,11 @@ class ActionCard extends StatelessWidget {
   final Widget? leading;
   final String title;
   final String? description;
+
+  /// A status line under the title (icon + words, e.g. "⚠ Missed today's
+  /// check-in"), for a card that sums up a section. Give a [semanticLabel]
+  /// that includes it.
+  final Widget? status;
   final VoidCallback onTap;
 
   /// See [TappableCard.fillColor]. Text and badge switch to white.
@@ -270,6 +276,7 @@ class ActionCard extends StatelessWidget {
                   ),
                 ),
               Text(title, style: text.titleLarge?.copyWith(color: onFill)),
+              if (status != null) ...[const SizedBox(height: 4), status!],
               if (description != null) ...[
                 const SizedBox(height: 4),
                 Text(
