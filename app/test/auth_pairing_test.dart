@@ -411,6 +411,8 @@ void main() {
       final c = await pumpApp(tester, backend: backend, now: now);
       await tapText(tester, 'Siti');
       expect(find.text('Call Siti'), findsOneWidget);
+      // Unlinking sits with what Siti shares.
+      await tapText(tester, 'What Siti shares with you');
 
       await tapText(tester, 'Remove link with Siti');
       expect(find.text('Remove the link with Siti?'), findsOneWidget);

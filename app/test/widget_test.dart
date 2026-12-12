@@ -76,10 +76,10 @@ void main() {
       await tester.tap(find.text('Back').first);
       await tester.pumpAndSettle();
 
+      // Reminders are real since Sprint 2; this preview has no server.
       await tester.tap(find.text('Reminders'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('medicine times'), findsOneWidget);
-      expect(find.textContaining('planned for Sprint 2'), findsOneWidget);
+      expect(find.text('Needs an account'), findsOneWidget);
     });
 
     testWidgets('the check-in card shows today on a calendar leaf', (
@@ -237,7 +237,8 @@ void main() {
       await gesture.up();
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('Alerts your caregivers'), findsOneWidget);
+      // SOS is real since Sprint 2; this preview has no server to alert.
+      expect(find.text('Needs an account'), findsOneWidget);
     });
   });
 
@@ -357,10 +358,12 @@ void main() {
     '/senior',
     '/caregiver',
     '/settings',
-    '/planned/sos',
+    '/senior/sos',
+    '/senior/medicine',
+    '/senior/check-in',
     '/caregiver/link',
     '/senior/family',
-    '/planned/reminders',
+    '/senior/reminders',
   ];
   for (final size in [const Size(360, 640), const Size(412, 915)]) {
     for (final textSize in TextSize.values) {

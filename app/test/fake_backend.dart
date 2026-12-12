@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:babushka/core/backend/backend.dart';
+import 'package:babushka/core/backend/health_models.dart';
 import 'package:babushka/core/backend/models.dart';
 import 'package:babushka/core/models/user_role.dart';
 
@@ -272,6 +273,257 @@ class FakeBackend implements Backend {
 
   @override
   Stream<void> linkChanges() => _linkEvents.stream;
+
+  // ---------------------------------------------------------- Sprint 2 --
+  // Same rules as the database: a caregiver sees health only with health
+  // access, check-ins and SOS only with alerts access; only the senior logs
+  // doses, checks in and raises SOS; one open SOS at a time.
+
+  final medicines = <Medicine>[];
+  final doseLogs = <String, List<DoseLog>>{};
+  final checkIns = <String, List<CheckIn>>{};
+  final dueBy = <String, int>{};
+  final sosEvents = <SosEvent>[];
+  final _healthEvents = StreamController<void>.broadcast();
+
+  /// Medicines added with [addMedicine] start existing from this time.
+  DateTime medicinesSince = DateTime(2026);
+
+  bool _can(String seniorId, String kind) {
+    if (currentUserId == seniorId) return true;
+    final link = links
+        .where((l) => l.seniorId == seniorId && l.caregiverId == currentUserId)
+        .firstOrNull;
+    if (link == null) return false;
+    return kind == 'health' ? link.canViewHealth : link.canReceiveAlerts;
+  }
+
+  void _changed() => _healthEvents.add(null);
+
+  /// Test setup: a medicine already on the list.
+  Medicine addMedicine(
+    FakeUser senior,
+    String name, {
+    String? dosage,
+    PillColour? colour,
+    PillLook? look,
+    String? instructions,
+    List<int> times = const [8 * 60],
+    Set<int> days = everyDay,
+  }) {
+    final m = Medicine(
+      id: 'med-${_nextId++}',
+      seniorId: senior.id,
+      name: name,
+      dosage: dosage,
+      colour: colour ?? look?.colour,
+      look: look,
+      instructions: instructions,
+      times: [
+        for (final t in times)
+          MedicineTime(
+            id: 'time-${_nextId++}',
+            minutes: t,
+            days: days,
+            createdAt: medicinesSince,
+          ),
+      ],
+    );
+    medicines.add(m);
+    _changed();
+    return m;
+  }
+
+  /// Another phone (the senior's) does something.
+  void fromElsewhere(void Function() change) {
+    change();
+    _changed();
+  }
+
+  @override
+  Future<SeniorHealth> fetchSeniorHealth(
+    String seniorId, {
+    required DateTime since,
+  }) async {
+    _maybeFail();
+    final health = _can(seniorId, 'health');
+    final alerts = _can(seniorId, 'alerts');
+    return SeniorHealth(
+      medicines: health
+          ? [
+              for (final m in medicines)
+                if (m.seniorId == seniorId && m.isActive) m,
+            ]
+          : const [],
+      doseLogs: health ? [...?doseLogs[seniorId]] : const [],
+      checkIns: alerts ? [...?checkIns[seniorId]] : const [],
+      checkInDueBy: dueBy[seniorId] ?? SeniorHealth.defaultDueBy,
+      openSos: alerts
+          ? sosEvents
+                .where((e) => e.seniorId == seniorId && e.isOpen)
+                .firstOrNull
+          : null,
+    );
+  }
+
+  @override
+  Future<void> saveMedicine(MedicineDraft draft) async {
+    _maybeFail();
+    if (!_can(draft.seniorId, 'health')) {
+      throw const BackendException(BackendError.unknown);
+    }
+    final old = medicines.where((m) => m.id == draft.id).firstOrNull;
+    final times = [
+      for (final t in draft.timesInMinutes.toSet().toList()..sort())
+        old?.times
+                .where(
+                  (o) =>
+                      o.minutes == t &&
+                      o.days.length == draft.days.length &&
+                      o.days.containsAll(draft.days),
+                )
+                .firstOrNull ??
+            MedicineTime(
+              id: 'time-${_nextId++}',
+              minutes: t,
+              days: draft.days,
+              createdAt: _now(),
+            ),
+    ];
+    final m = Medicine(
+      id: old?.id ?? 'med-${_nextId++}',
+      seniorId: draft.seniorId,
+      name: draft.name,
+      dosage: draft.dosage?.isEmpty ?? true ? null : draft.dosage,
+      instructions: draft.instructions?.isEmpty ?? true
+          ? null
+          : draft.instructions,
+      colour: draft.colour,
+      look: draft.look,
+      times: times,
+    );
+    if (old != null) medicines.remove(old);
+    medicines.add(m);
+    _changed();
+  }
+
+  @override
+  Future<void> stopMedicine(String medicineId) async {
+    _maybeFail();
+    final i = medicines.indexWhere((m) => m.id == medicineId);
+    final m = medicines[i];
+    medicines[i] = Medicine(
+      id: m.id,
+      seniorId: m.seniorId,
+      name: m.name,
+      dosage: m.dosage,
+      colour: m.colour,
+      look: m.look,
+      instructions: m.instructions,
+      times: m.times,
+      isActive: false,
+    );
+    _changed();
+  }
+
+  @override
+  Future<void> logDose(String timeId, DateTime scheduledFor) async {
+    _maybeFail();
+    final logs = doseLogs.putIfAbsent(currentUserId!, () => []);
+    logs.removeWhere(
+      (l) => l.timeId == timeId && l.scheduledFor == scheduledFor,
+    );
+    logs.add(
+      DoseLog(timeId: timeId, scheduledFor: scheduledFor, loggedAt: _now()),
+    );
+    _changed();
+  }
+
+  @override
+  Future<void> undoDose(String timeId, DateTime scheduledFor) async {
+    _maybeFail();
+    doseLogs[currentUserId!]?.removeWhere(
+      (l) => l.timeId == timeId && l.scheduledFor == scheduledFor,
+    );
+    _changed();
+  }
+
+  @override
+  Future<void> checkIn(DateTime date) async {
+    _maybeFail();
+    if (me.role != UserRole.senior) {
+      throw const BackendException(BackendError.unknown);
+    }
+    final day = DateTime(date.year, date.month, date.day);
+    final list = checkIns.putIfAbsent(me.id, () => []);
+    if (list.every((c) => c.date != day)) {
+      list.add(CheckIn(date: day, createdAt: _now()));
+    }
+    _changed();
+  }
+
+  @override
+  Future<void> updateCheckIn(DateTime date, {int? mood, String? note}) async {
+    _maybeFail();
+    final day = DateTime(date.year, date.month, date.day);
+    final list = checkIns[me.id]!;
+    final i = list.indexWhere((c) => c.date == day);
+    list[i] = CheckIn(
+      date: day,
+      createdAt: list[i].createdAt,
+      mood: mood,
+      note: note,
+    );
+    _changed();
+  }
+
+  @override
+  Future<void> setCheckInDueBy(String seniorId, int minutes) async {
+    _maybeFail();
+    if (!_can(seniorId, 'alerts')) {
+      throw const BackendException(BackendError.unknown);
+    }
+    dueBy[seniorId] = minutes;
+    _changed();
+  }
+
+  @override
+  Future<String> raiseSos() async {
+    _maybeFail();
+    final open = sosEvents
+        .where((e) => e.seniorId == me.id && e.isOpen)
+        .firstOrNull;
+    if (open != null) return open.id;
+    final sos = SosEvent(
+      id: 'sos-${_nextId++}',
+      seniorId: me.id,
+      createdAt: _now(),
+    );
+    sosEvents.add(sos);
+    _changed();
+    return sos.id;
+  }
+
+  @override
+  Future<void> resolveSos(String sosId) async {
+    _maybeFail();
+    final i = sosEvents.indexWhere((e) => e.id == sosId);
+    final e = sosEvents[i];
+    if (!e.isOpen || !_can(e.seniorId, 'alerts')) {
+      throw const BackendException(BackendError.unknown);
+    }
+    sosEvents[i] = SosEvent(
+      id: e.id,
+      seniorId: e.seniorId,
+      createdAt: e.createdAt,
+      status: SosStatus.resolved,
+      resolvedAt: _now(),
+    );
+    _changed();
+  }
+
+  @override
+  Stream<void> healthChanges(String seniorId) => _healthEvents.stream;
 }
 
 class FakeUser {
