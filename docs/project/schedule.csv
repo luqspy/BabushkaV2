@@ -19,6 +19,15 @@ S1-T05,1,Senior family code and permissions,Luqmaan,2026-12-09,2026-12-09,done,S
 S1-T06,1,Caregiver linking and QR scan,Luqmaan,2026-12-09,2026-12-09,done,S1-T05
 S1-T07,1,Sprint 1 widget and database tests,Luqmaan,2026-12-09,2026-12-09,done,S1-T06
 S1-T08,1,Sprint 1 report and setup guide,Luqmaan,2026-12-09,2026-12-09,done,S1-T07
+S2-T01,2,Health and safety migration,Luqmaan,2026-12-10,2026-12-10,done,S1-T08
+S2-T02,2,Health data layer and reminder service,Luqmaan,2026-12-10,2026-12-10,done,S2-T01
+S2-T03,2,I'm OK daily check-in,Luqmaan,2026-12-10,2026-12-10,done,S2-T02
+S2-T04,2,Medicines dose check-in and reminders screens,Luqmaan,2026-12-10,2026-12-10,done,S2-T02
+S2-T05,2,SOS countdown alert and call buttons,Luqmaan,2026-12-10,2026-12-10,done,S2-T02
+S2-T06,2,Caregiver health view and SOS alerts,Luqmaan,2026-12-10,2026-12-10,done,S2-T03;S2-T04;S2-T05
+S2-T07,2,Senior home and routes for Sprint 2,Luqmaan,2026-12-10,2026-12-10,done,S2-T06
+S2-T08,2,Sprint 2 widget and database tests,Luqmaan,2026-12-10,2026-12-10,done,S2-T07
+S2-T09,2,Sprint 2 report and setup guide,Luqmaan,2026-12-10,2026-12-10,done,S2-T08
 S2,2,Health and safety (medicines; reminders; dose check-in; SOS; I'm OK check-in),Parisa,2026-12-24,2027-01-13,planned,S1-T08
 S3,3,Geofencing and map (opt-in sharing; live map; safe zones; alerts; 30-day retention),Raza,2027-01-14,2027-01-27,planned,S1-T08
 S4,4,Learning (catalogue; lesson player with TTS; quizzes; progress; seeded courses),Leena,2027-01-28,2027-02-10,planned,S1-T08

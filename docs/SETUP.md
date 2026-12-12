@@ -102,6 +102,20 @@ numbers (`auth.sms.test_otp` in `supabase/config.jsonc`). The code is always
 After changing `supabase/config.jsonc`, restart the stack
 (`npx supabase stop` then `npx supabase start`).
 
+### Trying Sprint 2 (health and safety)
+
+- Sign in as Mak Siti: **I'm OK today**, **My medicine** (Metformin at 8 AM and 8 PM,
+  Amlodipine at 8 AM), **Reminders**, and hold **SOS** for 2 seconds (then Cancel within
+  10 seconds, or let it send).
+- Sign in as Aminah on another device or browser profile to see the check-in, doses and
+  SOS arrive live, and to change the check-in time or mark an SOS as dealt with.
+- The demo medicines count from the moment the database was reset, so doses earlier
+  that day are not listed.
+- Medicine reminders ring only in the **phone** app (Android / iOS). The first time, the
+  Reminders screen asks for permission. The web build says it cannot ring.
+- No push service (FCM) is connected: caregivers see alerts in the app while it is open.
+- To start again from clean demo data: `npx supabase db reset`.
+
 ## Project layout
 
 ```
