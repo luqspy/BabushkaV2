@@ -12,6 +12,9 @@ import '../../core/widgets/service_tile.dart';
 import '../../core/widgets/sos_button.dart';
 import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../health/health_format.dart';
+import '../health/health_logic.dart';
+import '../health/health_providers.dart';
 import '../planned/planned_feature.dart';
 import 'senior_nav_bar.dart';
 
@@ -30,34 +33,44 @@ class SeniorHomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final today = ref.watch(clockProvider)();
     final locale = Localizations.localeOf(context).toLanguageTag();
-    void open(PlannedFeature f) => context.push(f.path);
+    void open(String path) => context.push(path);
+    final health = watchMyHealth(ref)?.value;
+    final checkIn = health == null ? null : checkInToday(health, today);
+    final openSos = health?.openSos;
 
     final entries = [
       (
-        PlannedFeature.medicine,
+        '/senior/medicine',
         Illustration.medicine,
         l10n.tileMedicine,
         l10n.tileMedicineHint,
+        Icons.medication_rounded,
       ),
       (
-        PlannedFeature.learn,
+        PlannedFeature.learn.path,
         Illustration.learn,
         l10n.tileLearn,
         l10n.tileLearnHint,
+        PlannedFeature.learn.icon,
       ),
       (
-        PlannedFeature.familyChat,
+        PlannedFeature.familyChat.path,
         Illustration.familyChat,
         l10n.tileChat,
         l10n.tileChatHint,
+        PlannedFeature.familyChat.icon,
       ),
       (
-        PlannedFeature.companion,
+        PlannedFeature.companion.path,
         Illustration.aiFriend,
         l10n.tileCompanion,
         l10n.tileCompanionHint,
+        PlannedFeature.companion.icon,
       ),
     ];
+    final checkInHint = checkIn?.state == CheckInState.done
+        ? l10n.checkInDoneHint(clockText(context, checkIn!.checkIn!.createdAt))
+        : l10n.tileImOkHint;
 
     return AppPage(
       band: true,
@@ -65,33 +78,43 @@ class SeniorHomeScreen extends ConsumerWidget {
       title: l10n.seniorSubtitle,
       actions: [
         (
-          icon: PlannedFeature.reminders.icon,
+          icon: Icons.notifications_rounded,
           label: l10n.reminders,
-          onPressed: () => open(PlannedFeature.reminders),
+          onPressed: () => open('/senior/reminders'),
         ),
       ],
-      bottom: SosButton(
-        onTriggered: () => context.push(PlannedFeature.sos.path),
-      ),
+      bottom: SosButton(onTriggered: () => context.push('/senior/sos')),
       bottomBar: SeniorNavBar(
-        onMedicine: () => open(PlannedFeature.medicine),
-        onAiFriend: () => open(PlannedFeature.companion),
+        onMedicine: () => open('/senior/medicine'),
+        onAiFriend: () => open(PlannedFeature.companion.path),
       ),
       children: [
+        if (openSos != null) ...[
+          ActionCard(
+            icon: Icons.emergency_rounded,
+            fillColor: Theme.of(context).colorScheme.error,
+            title: l10n.sosOpenTitle,
+            description: l10n.sosOpenHint,
+            onTap: () => open('/senior/sos'),
+          ),
+          const SizedBox(height: AppTokens.gap),
+        ],
         ActionCard(
-          icon: PlannedFeature.checkIn.icon,
+          icon: checkIn?.state == CheckInState.done
+              ? Icons.check_circle_rounded
+              : Icons.check_circle_outline_rounded,
           leading: CalendarLeaf(date: today),
           // The leaf shows the date; the line above the title names the day.
           topLine: DateFormat.EEEE(locale).format(today),
           semanticLabel: [
             DateFormat('EEEE, d MMMM', locale).format(today),
             l10n.tileImOk,
-            l10n.tileImOkHint,
+            checkInHint,
           ].join('. '),
           title: l10n.tileImOk,
-          description: l10n.tileImOkHint,
+          description: checkInHint,
           fillColor: BabushkaColors.of(context).success,
-          onTap: () => open(PlannedFeature.checkIn),
+          onTap: () => open('/senior/check-in'),
         ),
         const SizedBox(height: AppTokens.gap),
         // Grab-style service tiles: 2 per row, 1 per row (as wide cards)
@@ -103,13 +126,13 @@ class SeniorHomeScreen extends ConsumerWidget {
             if (!twoColumns) {
               return Column(
                 children: [
-                  for (final (feature, art, title, hint) in entries) ...[
+                  for (final (path, art, title, hint, icon) in entries) ...[
                     ActionCard(
-                      icon: feature.icon,
+                      icon: icon,
                       leading: IllustrationTile(art),
                       title: title,
                       description: hint,
-                      onTap: () => open(feature),
+                      onTap: () => open(path),
                     ),
                     const SizedBox(height: AppTokens.gap),
                   ],
@@ -160,7 +183,7 @@ class SeniorHomeScreen extends ConsumerWidget {
           ),
           title: l10n.tileScamCheck,
           description: l10n.tileScamCheckHint,
-          onTap: () => open(PlannedFeature.scamCheck),
+          onTap: () => open(PlannedFeature.scamCheck.path),
         ),
       ],
     );

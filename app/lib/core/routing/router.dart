@@ -8,15 +8,21 @@ import '../../features/auth/consent_screen.dart';
 import '../../features/auth/needs_account_screen.dart';
 import '../../features/auth/starting_screen.dart';
 import '../../features/caregiver/caregiver_home_screen.dart';
+import '../../features/checkin/checkin_screen.dart';
 import '../../features/family/caregiver_link_screen.dart';
 import '../../features/family/caregiver_senior_screen.dart';
 import '../../features/family/link_permissions_screen.dart';
 import '../../features/family/scan_code_screen.dart';
 import '../../features/family/senior_family_screen.dart';
+import '../../features/medicine/medicine_form_screen.dart';
+import '../../features/medicine/medicine_list_screen.dart';
+import '../../features/medicine/medicine_today_screen.dart';
 import '../../features/planned/planned_feature.dart';
 import '../../features/planned/planned_feature_screen.dart';
+import '../../features/reminders/reminders_screen.dart';
 import '../../features/senior/senior_home_screen.dart';
 import '../../features/settings/settings_screen.dart';
+import '../../features/sos/sos_screen.dart';
 import '../../features/welcome/welcome_screen.dart';
 import '../backend/backend.dart';
 import '../backend/models.dart';
@@ -78,6 +84,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     ..onDispose(refresh.dispose);
 
   final hasBackend = ref.read(backendProvider) != null;
+  String myId() => ref.read(backendProvider)?.currentUserId ?? '';
   GoRoute needsAccount(String path, GoRouterWidgetBuilder builder) => GoRoute(
     path: path,
     builder: hasBackend ? builder : (_, _) => const NeedsAccountScreen(),
@@ -111,6 +118,28 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const SeniorHomeScreen(),
         routes: [
           needsAccount('family', (_, _) => const SeniorFamilyScreen()),
+          needsAccount('check-in', (_, _) => const CheckInScreen()),
+          needsAccount('sos', (_, _) => const SosScreen()),
+          needsAccount('reminders', (_, _) => const RemindersScreen()),
+          needsAccount('medicine', (_, _) => const MedicineTodayScreen()),
+          needsAccount(
+            'medicine/list',
+            (_, _) => MedicineListScreen(
+              seniorId: myId(),
+              basePath: '/senior/medicine',
+            ),
+          ),
+          needsAccount(
+            'medicine/add',
+            (_, _) => MedicineFormScreen(seniorId: myId()),
+          ),
+          needsAccount(
+            'medicine/:medicineId',
+            (_, state) => MedicineFormScreen(
+              seniorId: myId(),
+              medicineId: state.pathParameters['medicineId'],
+            ),
+          ),
           GoRoute(
             path: 'family/:caregiverId',
             builder: (_, state) => LinkPermissionsScreen(
@@ -130,6 +159,49 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, state) => CaregiverSeniorScreen(
               seniorId: state.pathParameters['seniorId']!,
             ),
+            routes: [
+              GoRoute(
+                path: 'checkin',
+                builder: (_, state) => CaregiverCheckInScreen(
+                  seniorId: state.pathParameters['seniorId']!,
+                ),
+              ),
+              GoRoute(
+                path: 'medicine',
+                builder: (_, state) => CaregiverMedicineScreen(
+                  seniorId: state.pathParameters['seniorId']!,
+                ),
+              ),
+              GoRoute(
+                path: 'sharing',
+                builder: (_, state) => CaregiverSharingScreen(
+                  seniorId: state.pathParameters['seniorId']!,
+                ),
+              ),
+              GoRoute(
+                path: 'medicines',
+                builder: (_, state) => MedicineListScreen(
+                  seniorId: state.pathParameters['seniorId']!,
+                  basePath:
+                      '/caregiver/senior/${state.pathParameters['seniorId']}'
+                      '/medicines',
+                  forCaregiver: true,
+                ),
+              ),
+              GoRoute(
+                path: 'medicines/add',
+                builder: (_, state) => MedicineFormScreen(
+                  seniorId: state.pathParameters['seniorId']!,
+                ),
+              ),
+              GoRoute(
+                path: 'medicines/:medicineId',
+                builder: (_, state) => MedicineFormScreen(
+                  seniorId: state.pathParameters['seniorId']!,
+                  medicineId: state.pathParameters['medicineId'],
+                ),
+              ),
+            ],
           ),
         ],
       ),
