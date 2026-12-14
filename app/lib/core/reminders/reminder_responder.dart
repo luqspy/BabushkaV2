@@ -105,6 +105,8 @@ class _ReminderResponderState extends ConsumerState<ReminderResponder> {
         router.go('/senior/medicine');
       case 'sos':
         router.go('/caregiver/senior/${tap.payload['seniorId']}');
+      case 'zone':
+        router.go('/caregiver/senior/${tap.payload['seniorId']}/map');
       default:
         break;
     }

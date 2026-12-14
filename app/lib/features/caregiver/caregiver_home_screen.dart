@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
-import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/backend/backend.dart';
 import '../../core/backend/health_models.dart';
@@ -18,6 +18,9 @@ import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../health/health_format.dart';
 import '../health/health_providers.dart';
+import '../location/location_format.dart';
+import '../location/location_logic.dart';
+import '../location/location_providers.dart';
 import 'senior_status.dart';
 
 /// Caregiver home: the people you look after. Until someone is linked it
@@ -32,6 +35,7 @@ class CaregiverHomeScreen extends ConsumerWidget {
     final links = ref.watch(linksProvider);
     for (final link in links.value ?? const <Link>[]) {
       _alertOnNewSos(context, ref, link);
+      _alertOnZoneEvent(context, ref, link);
     }
 
     return switch (links) {
@@ -39,6 +43,7 @@ class CaregiverHomeScreen extends ConsumerWidget {
         title: l10n.caregiverGreeting,
         children: [
           for (final link in value) _SosBanner(link: link),
+          for (final link in value) _AwayBanner(link: link),
           for (final link in value) ...[
             _SeniorCard(link: link),
             const SizedBox(height: AppTokens.gap),
@@ -99,6 +104,129 @@ void _alertOnNewSos(BuildContext context, WidgetRef ref, Link link) {
   });
 }
 
+/// While the app is open, arriving at or leaving a safe place also shows a
+/// notification (with the app closed this needs push notifications, like
+/// the SOS). Only events that arrive after the screen opened, so reopening
+/// the app does not repeat old ones.
+void _alertOnZoneEvent(BuildContext context, WidgetRef ref, Link link) {
+  if (!link.canViewLocation) return;
+  ref.listen(seniorLocationProvider(link.seniorId), (before, after) {
+    final was = before?.value;
+    final now = after.value;
+    if (was == null || now == null) return;
+    final seen = was.events.firstOrNull?.id ?? 0;
+    final event = now.events.firstOrNull;
+    if (event == null || event.id <= seen) return;
+    final zone = now.zone(event.zoneId);
+    if (zone == null) return;
+    final l10n = AppLocalizations.of(context);
+    if (!event.entered) HapticFeedback.heavyImpact();
+    ref
+        .read(remindersProvider)
+        .showNow(
+          title: zoneEventText(
+            context,
+            name: link.otherName,
+            zone: zone.name,
+            event: event,
+            now: ref.read(clockProvider)(),
+          ),
+          body: event.entered ? l10n.zoneArrivedHint : l10n.zoneLeftHint,
+          payload: {'kind': 'zone', 'seniorId': link.seniorId},
+          labels: ref.read(reminderLabelsProvider),
+        );
+  });
+}
+
+/// "Mak Siti left Home at 3:10 PM", with Call and See on map. It stays until
+/// they arrive at a safe place (never on a timer).
+class _AwayBanner extends ConsumerWidget {
+  const _AwayBanner({required this.link});
+
+  final Link link;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final location = link.canViewLocation
+        ? ref.watch(seniorLocationProvider(link.seniorId)).value
+        : null;
+    final away = location == null ? null : awayFrom(location);
+    if (away == null) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final colors = BabushkaColors.of(context);
+    final now = ref.watch(clockProvider)();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppTokens.gap),
+      child: Semantics(
+        liveRegion: true,
+        container: true,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.badgeBackgrounds[BadgeTone.amber],
+            borderRadius: BorderRadius.circular(AppTokens.radius),
+            border: Border.all(color: colors.interactiveBorder),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(AppTokens.cardPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.directions_walk_rounded,
+                      color: colors.badgeIcons[BadgeTone.amber],
+                      size: AppTokens.iconSize,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        zoneEventText(
+                          context,
+                          name: link.otherName,
+                          zone: location!.zone(away.zoneId)!.name,
+                          event: away,
+                          now: now,
+                        ),
+                        style: text.titleLarge,
+                      ),
+                    ),
+                  ],
+                ),
+                if (location.lastPing case final ping?) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    lastSeenText(context, ping, now),
+                    style: text.bodyMedium,
+                  ),
+                ],
+                const SizedBox(height: AppTokens.gap),
+                FilledButton.icon(
+                  onPressed: () =>
+                      context.push('/caregiver/senior/${link.seniorId}/map'),
+                  icon: const Icon(Icons.map_rounded),
+                  label: Text(l10n.seeOnMap),
+                ),
+                if (link.otherPhone != null) ...[
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: () =>
+                        launchUrl(Uri(scheme: 'tel', path: link.otherPhone)),
+                    icon: const Icon(Icons.call_rounded),
+                    label: Text(l10n.callPerson(link.otherName)),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A red banner at the top for each senior with an open SOS.
 class _SosBanner extends ConsumerWidget {
   const _SosBanner({required this.link});
@@ -141,8 +269,21 @@ class _SeniorCard extends ConsumerWidget {
     final health = ref.watch(seniorHealthProvider(link.seniorId));
     final now = ref.watch(clockProvider)();
     final SeniorHealth? data = health.value;
+    final location = link.canViewLocation
+        ? ref.watch(seniorLocationProvider(link.seniorId)).value
+        : null;
+    final away = location == null ? null : awayFrom(location);
+    // An SOS first, then having left a safe place, then the check-in.
     final status = data == null
         ? (health.hasError ? l10n.statusUnavailable : l10n.loading)
+        : data.openSos == null && away != null
+        ? zoneEventText(
+            context,
+            name: link.otherName,
+            zone: location!.zone(away.zoneId)!.name,
+            event: away,
+            now: now,
+          )
         : seniorTodayStatus(context, link: link, health: data, now: now).text;
     return ActionCard(
       icon: Icons.person_rounded,

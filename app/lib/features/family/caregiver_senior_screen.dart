@@ -17,6 +17,8 @@ import '../caregiver/senior_status.dart';
 import '../health/health_format.dart';
 import '../health/health_logic.dart';
 import '../health/health_providers.dart';
+import '../location/location_providers.dart';
+import '../location/location_section.dart';
 import 'remove_link_dialog.dart';
 
 /// Finds the caregiver's link to [seniorId] and builds [page] with it, or a
@@ -57,8 +59,8 @@ SeniorHealth _withoutSos(SeniorHealth health) => health.openSos == null
       );
 
 /// Caregiver: one linked senior, as a short summary. A Call button and an
-/// open SOS stay on top; then one card per section (check-in, medicines,
-/// what they share), each with its status in words, opening
+/// open SOS stay on top; then one card per section (check-in, location,
+/// medicines, what they share), each with its status in words, opening
 /// that section on its own page. Nothing urgent is hidden: the status line
 /// says it before anyone taps.
 class CaregiverSeniorScreen extends ConsumerWidget {
@@ -115,6 +117,25 @@ class _Summary extends ConsumerWidget {
           )
         : notShared;
 
+    final StatusLabel where;
+    if (!link.canViewLocation) {
+      where = notShared;
+    } else {
+      where = switch (ref.watch(seniorLocationProvider(link.seniorId))) {
+        AsyncValue(:final value?) => whereStatus(
+          context,
+          link: link,
+          location: value,
+          now: now,
+        ),
+        AsyncValue(hasError: true) => muted(
+          Icons.error_outline_rounded,
+          l10n.statusUnavailable,
+        ),
+        _ => muted(Icons.hourglass_empty_rounded, l10n.loading),
+      };
+    }
+
     final medicines = link.canViewHealth
         ? fromHealth((h) {
             if (h.medicines.isEmpty) {
@@ -147,6 +168,7 @@ class _Summary extends ConsumerWidget {
 
     final shared = [
       if (link.canViewHealth) l10n.permHealth,
+      if (link.canViewLocation) l10n.permLocation,
       if (link.canReceiveAlerts) l10n.permAlerts,
     ];
     final sharing = muted(
@@ -195,6 +217,13 @@ class _Summary extends ConsumerWidget {
           l10n.checkInSection,
           checkIn,
           'checkin',
+        ),
+        section(
+          Icons.place_rounded,
+          BadgeTone.teal,
+          l10n.locationTitle,
+          where,
+          'map',
         ),
         section(
           Icons.medication_rounded,
@@ -458,7 +487,12 @@ class _SosCardState extends ConsumerState<_SosCard> {
               ),
               const SizedBox(height: 8),
               Text(
-                l10n.sosAlertBody(clockText(context, widget.sos.createdAt)),
+                [
+                  l10n.sosAlertBody(clockText(context, widget.sos.createdAt)),
+                  widget.sos.location == null
+                      ? l10n.sosNoLocationForCaregiver
+                      : l10n.sosHasLocation,
+                ].join('\n'),
                 style: text.bodyLarge?.copyWith(color: scheme.onError),
               ),
               const SizedBox(height: AppTokens.gap),
@@ -473,6 +507,32 @@ class _SosCardState extends ConsumerState<_SosCard> {
                   ),
                   icon: const Icon(Icons.call_rounded),
                   label: Text(l10n.callPerson(name)),
+                ),
+                const SizedBox(height: 12),
+              ],
+              // The SOS position goes to everyone alerted (the senior's
+              // screen says so). Without location access there is no live
+              // map, so it opens in Google Maps instead.
+              if (widget.sos.location case final at?) ...[
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: scheme.error,
+                    foregroundColor: scheme.onError,
+                    side: BorderSide(color: scheme.onError, width: 2),
+                  ),
+                  onPressed: () => widget.link.canViewLocation
+                      ? context.push(
+                          '/caregiver/senior/${widget.link.seniorId}/map',
+                        )
+                      : launchUrl(
+                          Uri.https('www.google.com', '/maps/search/', {
+                            'api': '1',
+                            'query': '${at.latitude},${at.longitude}',
+                          }),
+                          mode: LaunchMode.externalApplication,
+                        ),
+                  icon: const Icon(Icons.map_rounded),
+                  label: Text(l10n.seeOnMap),
                 ),
                 const SizedBox(height: 12),
               ],
