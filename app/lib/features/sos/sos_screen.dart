@@ -7,7 +7,9 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/backend/backend.dart';
+import '../../core/backend/location_models.dart';
 import '../../core/backend/models.dart';
+import '../../core/location/location_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
@@ -48,6 +50,14 @@ class _SosScreenState extends ConsumerState<SosScreen> {
   BackendError? _error;
   bool _ending = false;
 
+  /// The phone's position, found during the countdown. Only when the phone
+  /// already allows location: an emergency is no time for a permission
+  /// prompt.
+  Future<LocationFix?>? _fix;
+
+  /// Whether the open SOS carries a position (said on screen, never assumed).
+  bool _located = false;
+
   @override
   void initState() {
     super.initState();
@@ -72,6 +82,7 @@ class _SosScreenState extends ConsumerState<SosScreen> {
         setState(() {
           _sosId = open.id;
           _sentAt = open.createdAt;
+          _located = open.location != null;
           _phase = _Phase.active;
         });
         return;
@@ -81,6 +92,7 @@ class _SosScreenState extends ConsumerState<SosScreen> {
       // the open one if there is.
     }
     if (!mounted) return;
+    _fix = _locate();
     setState(() => _phase = _Phase.countdown);
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (_left <= 1) {
@@ -98,20 +110,41 @@ class _SosScreenState extends ConsumerState<SosScreen> {
     context.go('/senior');
   }
 
+  Future<LocationFix?> _locate() async {
+    final service = ref.read(locationServiceProvider);
+    try {
+      if (await service.access() != LocationAccess.allowed) return null;
+      return await service.current(timeLimit: const Duration(seconds: 9));
+    } on Object {
+      return null;
+    }
+  }
+
   Future<void> _send() async {
     setState(() {
       _phase = _Phase.sending;
       _error = null;
     });
     final backend = ref.read(backendProvider)!;
+    LocationFix? fix;
     try {
-      final id = await backend.raiseSos();
+      // Never hold up the alert for the position: at most 2 more seconds.
+      fix = await _fix?.timeout(
+        const Duration(seconds: 2),
+        onTimeout: () => null,
+      );
+    } on Object {
+      fix = null;
+    }
+    try {
+      final id = await backend.raiseSos(at: fix);
       HapticFeedback.heavyImpact();
       ref.invalidate(seniorHealthProvider(backend.currentUserId!));
       if (!mounted) return;
       setState(() {
         _sosId = id;
         _sentAt = DateTime.now();
+        _located = fix != null;
         _phase = _Phase.active;
       });
     } on BackendException catch (e) {
@@ -213,6 +246,8 @@ class _SosScreenState extends ConsumerState<SosScreen> {
                 if (_sentAt != null)
                   l10n.sosSentAt(clockText(context, _sentAt!)),
                 alerted.isEmpty ? l10n.sosNoFamilyBody : l10n.sosSeenInApp,
+                if (alerted.isNotEmpty)
+                  _located ? l10n.sosLocationSent : l10n.sosLocationNotSent,
               ].join('\n'),
             ),
           ),
