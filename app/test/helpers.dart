@@ -6,9 +6,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:babushka/app.dart';
 import 'package:babushka/core/backend/backend.dart';
 import 'package:babushka/core/clock.dart';
+import 'package:babushka/core/location/location_service.dart';
 import 'package:babushka/core/reminders/reminders.dart';
 import 'package:babushka/core/settings/settings_controller.dart';
 
+import 'fake_location.dart';
 import 'fake_reminders.dart';
 
 /// Pumps the full app with in-memory preferences on a phone-sized screen.
@@ -20,6 +22,7 @@ Future<ProviderContainer> pumpApp(
   Backend? backend,
   TextSize? textSize,
   Reminders? reminders,
+  LocationService? location,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
@@ -37,6 +40,8 @@ Future<ProviderContainer> pumpApp(
       if (backend != null) backendProvider.overrideWithValue(backend),
       // Never the real plugin: tests have no phone to ring.
       remindersProvider.overrideWithValue(reminders ?? FakeReminders()),
+      // Nor the real GPS.
+      locationServiceProvider.overrideWithValue(location ?? FakeLocation()),
     ],
   );
   addTearDown(container.dispose);

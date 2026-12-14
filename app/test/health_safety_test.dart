@@ -558,8 +558,8 @@ void main() {
       f.backend.signInAs(f.aminah);
       final c = await pumpApp(tester, backend: f.backend, now: nineAm);
       await go(tester, c, '/caregiver/senior/${f.siti.id}');
-      // Check-in and medicines.
-      expect(find.text('Not shared with you'), findsNWidgets(2));
+      // Check-in, medicines and location (not shared in this family).
+      expect(find.text('Not shared with you'), findsNWidgets(3));
       expect(find.text('Metformin'), findsNothing);
       await go(tester, c, '/caregiver/senior/${f.siti.id}/medicine');
       expect(

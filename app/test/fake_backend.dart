@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:babushka/core/backend/backend.dart';
 import 'package:babushka/core/backend/health_models.dart';
+import 'package:babushka/core/backend/location_models.dart';
 import 'package:babushka/core/backend/models.dart';
 import 'package:babushka/core/models/user_role.dart';
+import 'package:babushka/features/location/location_logic.dart';
 
 /// In-memory [Backend] for widget tests. It follows the same rules as the
 /// database (only seniors make codes, only caregivers redeem them, codes
@@ -295,7 +297,11 @@ class FakeBackend implements Backend {
         .where((l) => l.seniorId == seniorId && l.caregiverId == currentUserId)
         .firstOrNull;
     if (link == null) return false;
-    return kind == 'health' ? link.canViewHealth : link.canReceiveAlerts;
+    return switch (kind) {
+      'health' => link.canViewHealth,
+      'location' => link.canViewLocation,
+      _ => link.canReceiveAlerts,
+    };
   }
 
   void _changed() => _healthEvents.add(null);
@@ -488,16 +494,27 @@ class FakeBackend implements Backend {
   }
 
   @override
-  Future<String> raiseSos() async {
+  Future<String> raiseSos({LocationFix? at}) async {
     _maybeFail();
-    final open = sosEvents
-        .where((e) => e.seniorId == me.id && e.isOpen)
-        .firstOrNull;
-    if (open != null) return open.id;
+    final i = sosEvents.indexWhere((e) => e.seniorId == me.id && e.isOpen);
+    if (i >= 0) {
+      final open = sosEvents[i];
+      if (open.location == null && at != null) {
+        sosEvents[i] = SosEvent(
+          id: open.id,
+          seniorId: open.seniorId,
+          createdAt: open.createdAt,
+          location: at.point,
+        );
+        _changed();
+      }
+      return open.id;
+    }
     final sos = SosEvent(
       id: 'sos-${_nextId++}',
       seniorId: me.id,
       createdAt: _now(),
+      location: at?.point,
     );
     sosEvents.add(sos);
     _changed();
@@ -518,12 +535,185 @@ class FakeBackend implements Backend {
       createdAt: e.createdAt,
       status: SosStatus.resolved,
       resolvedAt: _now(),
+      location: e.location,
     );
     _changed();
   }
 
   @override
   Stream<void> healthChanges(String seniorId) => _healthEvents.stream;
+
+  // ---------------------------------------------------------- Sprint 3 --
+  // Same rules as 20261211000008_location_sharing.sql: positions only while
+  // someone may see them, zone events worked out here from the positions
+  // (with the same edge margin), and nothing without location access.
+
+  final pings = <LocationPing>[];
+  final zones = <SafeZone>[];
+  final zoneInside = <String, bool>{};
+  final zoneEvents = <ZoneEvent>[];
+  final _locationEvents = StreamController<void>.broadcast();
+  var _nextEventId = 1;
+
+  void _locationChanged() => _locationEvents.add(null);
+
+  bool _shared(String seniorId) =>
+      links.any((l) => l.seniorId == seniorId && l.canViewLocation);
+
+  /// Test setup: a safe zone already saved.
+  SafeZone addZone(
+    FakeUser senior,
+    String name,
+    GeoPoint center, {
+    int radiusM = 200,
+    List<GeoPoint>? boundary,
+  }) {
+    final shape = boundary == null ? null : boundaryShape(boundary);
+    final z = SafeZone(
+      id: 'zone-${_nextId++}',
+      seniorId: senior.id,
+      name: name,
+      center: shape?.center ?? center,
+      radiusM: shape?.radiusM ?? radiusM,
+      boundary: boundary,
+    );
+    zones.add(z);
+    _locationChanged();
+    return z;
+  }
+
+  /// Test setup: [senior]'s phone sends a position from somewhere else.
+  void pingFrom(
+    FakeUser senior,
+    GeoPoint at, {
+    double? accuracyM,
+    int? battery,
+  }) {
+    _record(senior.id, LocationFix(at, accuracyM: accuracyM), battery);
+  }
+
+  void _record(String seniorId, LocationFix fix, int? battery) {
+    final ping = LocationPing(
+      point: fix.point,
+      recordedAt: _now(),
+      accuracyM: fix.accuracyM,
+      batteryPct: battery,
+    );
+    pings.add(ping);
+    final accuracy = fix.accuracyM;
+    if (accuracy == null || accuracy <= 250) {
+      final margin = (accuracy ?? 25).clamp(25, 100);
+      for (final z in zones.where((z) => z.seniorId == seniorId)) {
+        final bool inside;
+        if (z.boundary case final corners?) {
+          final at = boundaryPosition(corners, fix.point);
+          if (!at.inside && at.edgeM <= margin) continue;
+          inside = at.inside;
+        } else {
+          final d = distanceM(z.center, fix.point);
+          if (d <= z.radiusM) {
+            inside = true;
+          } else if (d > z.radiusM + margin) {
+            inside = false;
+          } else {
+            continue;
+          }
+        }
+        final before = zoneInside[z.id];
+        zoneInside[z.id] = inside;
+        if (before != null && before != inside) {
+          zoneEvents.insert(
+            0,
+            ZoneEvent(
+              id: _nextEventId++,
+              zoneId: z.id,
+              entered: inside,
+              occurredAt: ping.recordedAt,
+            ),
+          );
+        }
+      }
+    }
+    _locationChanged();
+  }
+
+  @override
+  Future<SeniorLocation> fetchSeniorLocation(
+    String seniorId, {
+    required DateTime since,
+  }) async {
+    _maybeFail();
+    if (!_can(seniorId, 'location')) return const SeniorLocation();
+    final mine = zones.where((z) => z.seniorId == seniorId).toList();
+    return SeniorLocation(
+      // Every ping in the fake belongs to a senior with zones or the test's
+      // one senior, so the newest is theirs.
+      lastPing: pings.lastOrNull,
+      zones: mine,
+      inside: {for (final z in mine) z.id: ?zoneInside[z.id]},
+      events: [
+        for (final e in zoneEvents)
+          if (mine.any((z) => z.id == e.zoneId) &&
+              !e.occurredAt.isBefore(since))
+            e,
+      ],
+    );
+  }
+
+  /// Every position sent with [reportLocation], for assertions.
+  final reported = <LocationFix>[];
+
+  @override
+  Future<void> reportLocation(LocationFix fix, {int? batteryPct}) async {
+    _maybeFail();
+    if (me.role != UserRole.senior || !_shared(me.id)) {
+      throw const BackendException(BackendError.unknown, '42501');
+    }
+    reported.add(fix);
+    _record(me.id, fix, batteryPct);
+  }
+
+  @override
+  Future<void> saveZone(ZoneDraft draft) async {
+    _maybeFail();
+    if (!_can(draft.seniorId, 'location')) {
+      throw const BackendException(BackendError.unknown, '42501');
+    }
+    // Like the database: a drawn shape must be usable, and its middle and
+    // size come from its corners.
+    final corners = draft.boundary;
+    if (corners != null && boundaryProblem(corners) != null) {
+      throw const BackendException(BackendError.unknown, '22023');
+    }
+    final shape = corners == null ? null : boundaryShape(corners);
+    final zone = SafeZone(
+      id: draft.id ?? 'zone-${_nextId++}',
+      seniorId: draft.seniorId,
+      name: draft.name,
+      center: shape?.center ?? draft.center,
+      radiusM: shape?.radiusM ?? draft.radiusM,
+      boundary: corners,
+    );
+    final i = zones.indexWhere((z) => z.id == draft.id);
+    if (i >= 0) {
+      zones[i] = zone;
+      zoneInside.remove(zone.id);
+    } else {
+      zones.add(zone);
+    }
+    _locationChanged();
+  }
+
+  @override
+  Future<void> deleteZone(String zoneId) async {
+    _maybeFail();
+    zones.removeWhere((z) => z.id == zoneId);
+    zoneInside.remove(zoneId);
+    _locationChanged();
+  }
+
+  @override
+  Stream<void> locationChanges(String seniorId) => _locationEvents.stream;
 }
 
 class FakeUser {
