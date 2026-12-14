@@ -50,6 +50,34 @@ Paste the `PUBLISHABLE_KEY` from `npx supabase status` into `env/local.json`.
 > Android emulator: use `http://10.0.2.2:54321` as `SUPABASE_URL` (the emulator's
 > alias for your PC). A physical phone needs your PC's LAN IP.
 
+### Google Maps key (optional, Sprint 3)
+
+The web key was added and tested on 11 December (web map drawn, tap-to-place works).
+Android and iOS keys are still to be created. Without a key the app works fully, but map areas show "No map in this version" and
+everything is described in words instead. To draw real maps:
+
+1. In the [Google Cloud console](https://console.cloud.google.com/), create a project and
+   add a billing account (Google asks for one even for free use).
+2. Enable **Maps SDK for Android**, **Maps SDK for iOS** and **Maps JavaScript API**.
+3. Create an API key and **restrict** it:
+   - APIs: only the three above.
+   - Android apps: package `my.usm.babushka.babushka` plus your debug keystore's SHA-1
+     (`keytool -list -v -keystore $env:USERPROFILE\.android\debug.keystore -alias androiddebugkey -storepass android`).
+   - iOS apps: bundle ID `my.usm.babushka.babushka`.
+   - Websites: `http://localhost:8088/*` (and the demo site's address, if any).
+   One key with all three restrictions is not allowed; create one key per platform if needed
+   and use the matching one in each build.
+4. Put the key in `env/local.json` as `"MAPS_API_KEY"` (Android and web read it from there).
+5. For iOS, also create `ios/Flutter/MapsKey.xcconfig` (git-ignored) containing
+   `MAPS_API_KEY = your-key`.
+
+The phone's own position comes from its GPS (`geolocator`), which costs nothing; the
+paid Geolocation API is not used. Map loads in the Android and iOS apps are not charged;
+the web map counts against Google's monthly free allowance, which a class demo stays
+well inside. Check the current Google Maps Platform pricing before going public.
+Typing an address to find a place uses the phone's own geocoder (free) and so works in
+the phone app only.
+
 ## 3. Run
 
 ```powershell
@@ -115,6 +143,36 @@ After changing `supabase/config.jsonc`, restart the stack
   Reminders screen asks for permission. The web build says it cannot ring.
 - No push service (FCM) is connected: caregivers see alerts in the app while it is open.
 - To start again from clean demo data: `npx supabase db reset`.
+
+### Trying Sprint 3 (location and safe places)
+
+- The demo data already has Mak Siti sharing her location with Aminah, and two safe
+  places: **Home** (200 m) and **Klinik Kesihatan** (150 m).
+- Sign in as Mak Siti and open **My location**: it says who can see her, asks the phone
+  for permission only after explaining why, and can **Stop sharing with everyone**.
+  While shared, the phone app sends a position when she moves about 50 m (and at least
+  every 15 minutes); Android shows a "Babushka is sharing your location" notification.
+- Sign in as Aminah: Mak Siti's page shows where she is ("At Home", "Last seen 5 minutes
+  ago. Battery 64%"), **See on map** and **Safe places**. Leaving or arriving at a safe
+  place shows an alert on Aminah's home screen while her app is open.
+- Without a phone, simulate Mak Siti walking with SQL in Supabase Studio's SQL editor
+  (http://127.0.0.1:54323). Run the block once per position, changing the latitude:
+  **5.3560** (at Home), then **5.3695** (1.5 km north: "Mak Siti left Home"), then
+  **5.3562** (back: "arrived at Home"). The first position only records where she is.
+
+  ```sql
+  set role authenticated;
+  select set_config('request.jwt.claims',
+    '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', false);
+  insert into location_pings (senior_id, latitude, longitude, accuracy_m, battery_pct)
+    values ('11111111-1111-4111-8111-111111111111', 5.3560, 100.3010, 15, 64);
+  reset role;
+  ```
+
+- Hold SOS as Mak Siti with location allowed: the alert carries her position and Aminah
+  gets a **See on map** button. SOS never asks for permission in an emergency.
+- Positions and arrive/leave history older than 30 days are deleted every night
+  (`purge-old-location-data`, pg_cron).
 
 ## Project layout
 

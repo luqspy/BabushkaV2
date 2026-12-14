@@ -27,6 +27,8 @@ Assumptions, to adjust once the course deadlines are confirmed:
 - Sprint 2 was built on 10 December, ahead of its planned 24 December – 13 January slot
   (tasks `S2-T01` … `S2-T09` in `schedule.csv`). The later dates are left as planned
   (a buffer) until the team agrees to move them.
+- Sprint 3 was built on 11 December, ahead of its planned 14–27 January slot
+  (tasks `S3-T01` … `S3-T09`); its planned dates are also left as a buffer.
 - Sprints 3, 4 and 6 only depend on Sprint 1, so with the team working in parallel they can
   overlap; the dates below are the sequential worst case.
 
@@ -35,7 +37,7 @@ Assumptions, to adjust once the course deadlines are confirmed:
 | 0 | Foundation | Luqmaan | 9 Dec 2026 | 9 Dec 2026 (done) |
 | 1 | Auth & Pairing | Luqmaan | 9 Dec 2026 | 9 Dec 2026 (done, ahead of the plan) |
 | 2 | Health & Safety | Parisa | 24 Dec 2026 | 13 Jan 2027 (built 10 Dec 2026) |
-| 3 | Geofencing & Map | Raza | 14 Jan 2027 | 27 Jan 2027 |
+| 3 | Geofencing & Map | Raza | 14 Jan 2027 | 27 Jan 2027 (built 11 Dec 2026) |
 | 4 | Learning | Leena | 28 Jan 2027 | 10 Feb 2027 |
 | 5 | AI | Numaan | 11 Feb 2027 | 24 Feb 2027 |
 | 6 | Messaging | Numaan | 25 Feb 2027 | 10 Mar 2027 |
