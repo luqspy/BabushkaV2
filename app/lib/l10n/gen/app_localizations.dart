@@ -2198,6 +2198,720 @@ abstract class AppLocalizations {
   /// **'This ends the SOS for everyone. Only do this once you know {name} is safe.'**
   String sosResolveBody(String name);
 
+  /// No description provided for @myLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get myLocation;
+
+  /// No description provided for @locationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationTitle;
+
+  /// No description provided for @onlyYouSeeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see where you are'**
+  String get onlyYouSeeLocation;
+
+  /// No description provided for @onlyYouSeeLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family cannot see your location. If you like, you can share it with them below.'**
+  String get onlyYouSeeLocationBody;
+
+  /// No description provided for @familySeesLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} can see where you are'**
+  String familySeesLocation(String names);
+
+  /// No description provided for @familySeesLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They are told when you arrive at or leave a safe place, and they can see you on a map. You can stop this at any time.'**
+  String get familySeesLocationBody;
+
+  /// No description provided for @chooseWhoSees.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who can see it'**
+  String get chooseWhoSees;
+
+  /// No description provided for @changeWhoSees.
+  ///
+  /// In en, this message translates to:
+  /// **'Change who can see it'**
+  String get changeWhoSees;
+
+  /// No description provided for @stopSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing with everyone'**
+  String get stopSharing;
+
+  /// No description provided for @stopSharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing your location?'**
+  String get stopSharingTitle;
+
+  /// No description provided for @stopSharingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} will no longer see where you are, and will not be told when you arrive at or leave a safe place.'**
+  String stopSharingBody(String names);
+
+  /// No description provided for @sharingOnWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is on. Finding your location…'**
+  String get sharingOnWaiting;
+
+  /// No description provided for @sharingOnSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is on. Last sent {ago}.'**
+  String sharingOnSent(String ago);
+
+  /// No description provided for @sharingBackgroundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'While sharing, your phone shows a small notice at the top saying so.'**
+  String get sharingBackgroundNote;
+
+  /// No description provided for @sharingBrowserNote.
+  ///
+  /// In en, this message translates to:
+  /// **'In a web browser, your location is only sent while this page is open.'**
+  String get sharingBrowserNote;
+
+  /// No description provided for @phoneNotSharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone is not sharing yet'**
+  String get phoneNotSharingTitle;
+
+  /// No description provided for @phoneNotSharingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You turned on Location for {name}, but this phone has not let Babushka use your location yet.'**
+  String phoneNotSharingBody(String name);
+
+  /// No description provided for @allowLocationWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone will ask if Babushka may use your location. Babushka uses it only to show your family where you are, and to add it to an SOS.'**
+  String get allowLocationWhy;
+
+  /// No description provided for @allowLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get allowLocation;
+
+  /// No description provided for @locationBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is turned off for Babushka in your phone\'s settings. Open the settings, choose Location, then Allow.'**
+  String get locationBlocked;
+
+  /// No description provided for @locationServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s location (GPS) is switched off. Turn it on in your phone\'s settings.'**
+  String get locationServiceOff;
+
+  /// No description provided for @openPhoneSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone settings'**
+  String get openPhoneSettings;
+
+  /// No description provided for @safePlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe places'**
+  String get safePlaces;
+
+  /// No description provided for @safePlacesSeniorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family is told when you arrive at or leave these places.'**
+  String get safePlacesSeniorHint;
+
+  /// No description provided for @noSafePlacesSenior.
+  ///
+  /// In en, this message translates to:
+  /// **'No safe places yet. Your family can add them, such as your home or clinic.'**
+  String get noSafePlacesSenior;
+
+  /// No description provided for @sosSendsLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'When you press SOS, your location is sent with the alert, if your phone allows it.'**
+  String get sosSendsLocation;
+
+  /// No description provided for @sharingNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Babushka is sharing your location'**
+  String get sharingNoticeTitle;
+
+  /// No description provided for @sharingNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} can see where you are. To stop, open My location.'**
+  String sharingNoticeBody(String names);
+
+  /// No description provided for @locationNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} does not share their location with you.'**
+  String locationNotShared(String name);
+
+  /// No description provided for @noLocationYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No location yet'**
+  String get noLocationYet;
+
+  /// No description provided for @noLocationYetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s phone has not sent a location yet. It sends one while Babushka is open and the phone allows location.'**
+  String noLocationYetBody(String name);
+
+  /// No description provided for @atZone.
+  ///
+  /// In en, this message translates to:
+  /// **'At {zone}'**
+  String atZone(String zone);
+
+  /// No description provided for @distanceFromZone.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} from {zone}'**
+  String distanceFromZone(String distance, String zone);
+
+  /// No description provided for @locationReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Location received'**
+  String get locationReceived;
+
+  /// No description provided for @lastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen {ago}.'**
+  String lastSeen(String ago);
+
+  /// No description provided for @batteryLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery {pct}%.'**
+  String batteryLevel(int pct);
+
+  /// No description provided for @accurateTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Accurate to about {distance}.'**
+  String accurateTo(String distance);
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get justNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 minute ago} other{{minutes} minutes ago}}'**
+  String minutesAgo(int minutes);
+
+  /// No description provided for @todayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'today at {time}'**
+  String todayAt(String time);
+
+  /// No description provided for @yesterdayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday at {time}'**
+  String yesterdayAt(String time);
+
+  /// No description provided for @dayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} at {time}'**
+  String dayAt(String day, String time);
+
+  /// No description provided for @metres.
+  ///
+  /// In en, this message translates to:
+  /// **'{metres} m'**
+  String metres(int metres);
+
+  /// No description provided for @kilometres.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String kilometres(String km);
+
+  /// No description provided for @zoneSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small ({size})'**
+  String zoneSmall(String size);
+
+  /// No description provided for @zoneMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium ({size})'**
+  String zoneMedium(String size);
+
+  /// No description provided for @zoneLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large ({size})'**
+  String zoneLarge(String size);
+
+  /// No description provided for @zoneOwnShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Own shape'**
+  String get zoneOwnShape;
+
+  /// No description provided for @zoneShapeCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'A circle around one spot'**
+  String get zoneShapeCircle;
+
+  /// No description provided for @zoneShapeDrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw my own shape'**
+  String get zoneShapeDrawn;
+
+  /// No description provided for @zoneShapeDrawnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a place that isn\'t round, like a housing area or a park.'**
+  String get zoneShapeDrawnHint;
+
+  /// No description provided for @drawShapeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map at each corner of the place, going around it in order. Use {min} to {max} corners.'**
+  String drawShapeHint(int min, int max);
+
+  /// No description provided for @noCornersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No corners yet.'**
+  String get noCornersYet;
+
+  /// No description provided for @cornersSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 corner so far} other{{count} corners so far}}'**
+  String cornersSoFar(int count);
+
+  /// No description provided for @undoLastCorner.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last corner'**
+  String get undoLastCorner;
+
+  /// No description provided for @startAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get startAgain;
+
+  /// No description provided for @moveMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To draw somewhere else, move the map or use the buttons below.'**
+  String get moveMapHint;
+
+  /// No description provided for @tooManyCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s the most corners a place can have ({max}). Undo one to move it.'**
+  String tooManyCorners(int max);
+
+  /// No description provided for @cornersNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap at least {min} corners on the map.'**
+  String cornersNeeded(int min);
+
+  /// No description provided for @cornersCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Two sides cross. Undo the last corner, or start again and tap the corners in order around the place.'**
+  String get cornersCrossing;
+
+  /// No description provided for @shapeTooThin.
+  ///
+  /// In en, this message translates to:
+  /// **'This shape is too thin. Make it at least about 50 m wide, so the phone\'s location can tell inside from outside.'**
+  String get shapeTooThin;
+
+  /// No description provided for @shapeTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'This shape is too big. Keep every corner within 5 km of its middle.'**
+  String get shapeTooBig;
+
+  /// No description provided for @drawnShapeNeedsMap.
+  ///
+  /// In en, this message translates to:
+  /// **'This place has its own shape, drawn on a map. The map isn\'t available here, so the shape stays as it is. You can still change the name or remove it.'**
+  String get drawnShapeNeedsMap;
+
+  /// No description provided for @zoneArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} arrived at {zone} {when}'**
+  String zoneArrived(String name, String zone, String when);
+
+  /// No description provided for @zoneLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left {zone} {when}'**
+  String zoneLeft(String name, String zone, String when);
+
+  /// No description provided for @zoneArrivedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see them on the map.'**
+  String get zoneArrivedHint;
+
+  /// No description provided for @zoneLeftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see where they are now, or call them.'**
+  String get zoneLeftHint;
+
+  /// No description provided for @seeOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'See on map'**
+  String get seeOnMap;
+
+  /// No description provided for @safePlacesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Add safe places} =1{Safe places (1)} other{Safe places ({count})}}'**
+  String safePlacesCount(int count);
+
+  /// No description provided for @whereIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is {name}?'**
+  String whereIs(String name);
+
+  /// No description provided for @mapNotSetUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No map in this version'**
+  String get mapNotSetUpTitle;
+
+  /// No description provided for @mapNotSetUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This copy of Babushka was built without a Google Maps key, so no map is drawn. Where they are is written below.'**
+  String get mapNotSetUpBody;
+
+  /// No description provided for @sosSentFromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS sent at {time} from the red pin'**
+  String sosSentFromHere(String time);
+
+  /// No description provided for @getDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Get directions'**
+  String get getDirections;
+
+  /// No description provided for @noSafePlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'No safe places for {name} yet. Add their home, clinic or mosque, and you will be told when they arrive or leave.'**
+  String noSafePlaces(String name);
+
+  /// No description provided for @noSafePlacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No safe places yet'**
+  String get noSafePlacesTitle;
+
+  /// No description provided for @changeSafePlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Change safe places'**
+  String get changeSafePlaces;
+
+  /// No description provided for @recentMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get recentMovements;
+
+  /// No description provided for @noRecentMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'No arrivals or departures in the last 7 days.'**
+  String get noRecentMovements;
+
+  /// No description provided for @locationKeptFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations are deleted after 30 days.'**
+  String get locationKeptFor;
+
+  /// No description provided for @hereNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Here now'**
+  String get hereNow;
+
+  /// No description provided for @notHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Not here'**
+  String get notHere;
+
+  /// No description provided for @notKnownYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known yet'**
+  String get notKnownYet;
+
+  /// No description provided for @safePlacesFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s safe places'**
+  String safePlacesFor(String name);
+
+  /// No description provided for @safePlacesCaregiverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You are told when {name} arrives at or leaves one of these places.'**
+  String safePlacesCaregiverHint(String name);
+
+  /// No description provided for @addSafePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a safe place'**
+  String get addSafePlace;
+
+  /// No description provided for @changeSafePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Change safe place'**
+  String get changeSafePlace;
+
+  /// No description provided for @zoneNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the place'**
+  String get zoneNameLabel;
+
+  /// No description provided for @zoneNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Home'**
+  String get zoneNameHint;
+
+  /// No description provided for @zoneNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please give the place a name.'**
+  String get zoneNameRequired;
+
+  /// No description provided for @zonePlaceRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose where the place is, using one of the buttons above.'**
+  String get zonePlaceRequired;
+
+  /// No description provided for @whereIsIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it?'**
+  String get whereIsIt;
+
+  /// No description provided for @noPlaceChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet.'**
+  String get noPlaceChosen;
+
+  /// No description provided for @placeSavedBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it was saved'**
+  String get placeSavedBefore;
+
+  /// No description provided for @placeFromMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you tapped on the map'**
+  String get placeFromMap;
+
+  /// No description provided for @placeFromMyPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are now'**
+  String get placeFromMyPosition;
+
+  /// No description provided for @placeFromSenior.
+  ///
+  /// In en, this message translates to:
+  /// **'Where {name} was last seen'**
+  String placeFromSenior(String name);
+
+  /// No description provided for @useSeniorPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Use where {name} is'**
+  String useSeniorPosition(String name);
+
+  /// No description provided for @useMyPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Use where I am now'**
+  String get useMyPosition;
+
+  /// No description provided for @cannotUseMyPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone has not allowed Babushka to use your location. Use another way below.'**
+  String get cannotUseMyPosition;
+
+  /// No description provided for @cannotFindMyPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find where you are. Try again outside, or use another way.'**
+  String get cannotFindMyPosition;
+
+  /// No description provided for @addressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type an address'**
+  String get addressLabel;
+
+  /// No description provided for @addressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: 12 Jalan Masjid, Gelugor'**
+  String get addressHint;
+
+  /// No description provided for @findAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Find this address'**
+  String get findAddress;
+
+  /// No description provided for @addressNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No place found for that address. Check the spelling, or add the town.'**
+  String get addressNotFound;
+
+  /// No description provided for @useThisAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Use: {label}'**
+  String useThisAddress(String label);
+
+  /// No description provided for @addressSearchPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Typing an address works in the phone app. Here, use a position or tap the map.'**
+  String get addressSearchPhoneOnly;
+
+  /// No description provided for @addressSearchPhoneOnlyNoMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Typing an address works in the phone app. Here, use where they are or where you are.'**
+  String get addressSearchPhoneOnlyNoMap;
+
+  /// No description provided for @zoneOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'{zone}, {size}, shown on the map'**
+  String zoneOnMap(String zone, String size);
+
+  /// No description provided for @howBig.
+  ///
+  /// In en, this message translates to:
+  /// **'How big is it?'**
+  String get howBig;
+
+  /// No description provided for @howBigHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a size that covers the whole place, so {name} moving around inside it is not reported.'**
+  String howBigHint(String name);
+
+  /// No description provided for @removeZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this place'**
+  String get removeZone;
+
+  /// No description provided for @removeZoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {zone} from {name}\'s safe places?'**
+  String removeZoneTitle(String zone, String name);
+
+  /// No description provided for @removeZoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer be told when {name} arrives at or leaves it.'**
+  String removeZoneBody(String name);
+
+  /// No description provided for @zoneGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This safe place has been removed.'**
+  String get zoneGone;
+
+  /// No description provided for @sosLocationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location was sent with the alert.'**
+  String get sosLocationSent;
+
+  /// No description provided for @sosLocationNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location was not sent: this phone does not allow it.'**
+  String get sosLocationNotSent;
+
+  /// No description provided for @sosHasLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Their location was sent with the alert.'**
+  String get sosHasLocation;
+
+  /// No description provided for @sosNoLocationForCaregiver.
+  ///
+  /// In en, this message translates to:
+  /// **'No location came with this alert.'**
+  String get sosNoLocationForCaregiver;
+
   /// No description provided for @notSharedWithYou.
   ///
   /// In en, this message translates to:

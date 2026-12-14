@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import '../models/user_role.dart';
 import 'backend.dart';
 import 'health_models.dart';
+import 'location_models.dart';
 import 'models.dart';
 
 /// [Backend] on Supabase. Access rules live in the database (row-level
@@ -322,9 +323,19 @@ class SupabaseBackend implements Backend {
               id: sos.first['id'] as String,
               seniorId: sos.first['senior_id'] as String,
               createdAt: _instant(sos.first['created_at']),
+              location: _point(sos.first),
             ),
     );
   });
+
+  /// The latitude/longitude columns of [row], or null when not set.
+  static GeoPoint? _point(Map<String, dynamic> row) {
+    final lat = row['latitude'] as num?;
+    final lng = row['longitude'] as num?;
+    return lat == null || lng == null
+        ? null
+        : GeoPoint(lat.toDouble(), lng.toDouble());
+  }
 
   @override
   Future<void> saveMedicine(MedicineDraft draft) => _guard(
@@ -405,8 +416,20 @@ class SupabaseBackend implements Backend {
   );
 
   @override
-  Future<String> raiseSos() =>
-      _guard(() async => await _client.rpc('raise_sos') as String);
+  Future<String> raiseSos({LocationFix? at}) => _guard(
+    () async =>
+        await _client.rpc(
+              'raise_sos',
+              params: {
+                if (at != null) ...{
+                  'p_latitude': at.point.latitude,
+                  'p_longitude': at.point.longitude,
+                  'p_accuracy': at.accuracyM,
+                },
+              },
+            )
+            as String,
+  );
 
   @override
   Future<void> resolveSos(String sosId) => _guard(
@@ -455,7 +478,157 @@ class SupabaseBackend implements Backend {
     return controller.stream;
   }
 
+  /// A stream that fires on any change to [tables] rows of [seniorId].
+  Stream<void> _changes(String name, String seniorId, List<String> tables) {
+    late final sb.RealtimeChannel channel;
+    final controller = StreamController<void>(
+      onCancel: () => _client.removeChannel(channel),
+    );
+    channel = _client.channel('$name:${_channelCount++}');
+    for (final table in tables) {
+      channel.onPostgresChanges(
+        event: sb.PostgresChangeEvent.all,
+        schema: 'public',
+        table: table,
+        filter: sb.PostgresChangeFilter(
+          type: sb.PostgresChangeFilterType.eq,
+          column: 'senior_id',
+          value: seniorId,
+        ),
+        callback: (_) => controller.add(null),
+      );
+    }
+    channel.subscribe();
+    return controller.stream;
+  }
+
   static var _channelCount = 0;
+
+  // ---------------------------------------------------------- Sprint 3 --
+
+  @override
+  Future<SeniorLocation> fetchSeniorLocation(
+    String seniorId, {
+    required DateTime since,
+  }) => _guard(() async {
+    final results = await Future.wait([
+      _client
+          .from('location_pings')
+          .select()
+          .eq('senior_id', seniorId)
+          .order('recorded_at', ascending: false)
+          // Same time (one transaction): the later row is the newer one.
+          .order('id', ascending: false)
+          .limit(1),
+      _client
+          .from('geofences')
+          .select()
+          .eq('senior_id', seniorId)
+          .eq('is_active', true)
+          .order('created_at'),
+      _client
+          .from('geofence_states')
+          .select('geofence_id, inside')
+          .eq('senior_id', seniorId),
+      _client
+          .from('geofence_events')
+          .select()
+          .eq('senior_id', seniorId)
+          .gte('occurred_at', since.toUtc().toIso8601String())
+          .order('occurred_at', ascending: false)
+          // One ping can leave one place and enter another at the same time.
+          .order('id', ascending: false)
+          .limit(100),
+    ]);
+    final [pings, zones, states, events] = results;
+    final ping = pings.firstOrNull;
+    return SeniorLocation(
+      lastPing: ping == null
+          ? null
+          : LocationPing(
+              point: _point(ping)!,
+              recordedAt: _instant(ping['recorded_at']),
+              accuracyM: (ping['accuracy_m'] as num?)?.toDouble(),
+              batteryPct: ping['battery_pct'] as int?,
+            ),
+      zones: [
+        for (final z in zones)
+          SafeZone(
+            id: z['id'] as String,
+            seniorId: z['senior_id'] as String,
+            name: z['name'] as String,
+            center: _point(z)!,
+            radiusM: z['radius_m'] as int,
+            boundary: switch (z['boundary']) {
+              final List<dynamic> corners => [
+                for (final c in corners)
+                  GeoPoint(
+                    ((c as List)[0] as num).toDouble(),
+                    (c[1] as num).toDouble(),
+                  ),
+              ],
+              _ => null,
+            },
+          ),
+      ],
+      inside: {
+        for (final st in states)
+          st['geofence_id'] as String: st['inside'] as bool,
+      },
+      events: [
+        for (final e in events)
+          ZoneEvent(
+            id: e['id'] as int,
+            zoneId: e['geofence_id'] as String,
+            entered: e['event'] == 'enter',
+            occurredAt: _instant(e['occurred_at']),
+          ),
+      ],
+    );
+  });
+
+  @override
+  Future<void> reportLocation(LocationFix fix, {int? batteryPct}) => _guard(
+    () => _client.from('location_pings').insert({
+      'senior_id': _client.auth.currentUser!.id,
+      'latitude': fix.point.latitude,
+      'longitude': fix.point.longitude,
+      'accuracy_m': ?fix.accuracyM,
+      'battery_pct': ?batteryPct,
+    }),
+  );
+
+  @override
+  Future<void> saveZone(ZoneDraft draft) => _guard(() async {
+    final row = {
+      'senior_id': draft.seniorId,
+      'name': draft.name,
+      'latitude': draft.center.latitude,
+      'longitude': draft.center.longitude,
+      'radius_m': draft.radiusM,
+      'boundary': draft.boundary == null
+          ? null
+          : [
+              for (final c in draft.boundary!) [c.latitude, c.longitude],
+            ],
+    };
+    if (draft.id == null) {
+      await _client.from('geofences').insert(row);
+    } else {
+      await _client.from('geofences').update(row).eq('id', draft.id!);
+    }
+  });
+
+  @override
+  Future<void> deleteZone(String zoneId) =>
+      _guard(() => _client.from('geofences').delete().eq('id', zoneId));
+
+  @override
+  Stream<void> locationChanges(String seniorId) => _changes(
+    'location:$seniorId',
+    seniorId,
+    const ['location_pings', 'geofences', 'geofence_states', 'geofence_events'],
+  );
 
   /// Runs [call] and rethrows any failure as a [BackendException].
   Future<T> _guard<T>(Future<T> Function() call) async {

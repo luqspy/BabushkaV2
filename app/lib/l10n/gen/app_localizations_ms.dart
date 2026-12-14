@@ -1238,6 +1238,490 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String get myLocation => 'Lokasi saya';
+
+  @override
+  String get locationTitle => 'Lokasi';
+
+  @override
+  String get onlyYouSeeLocation =>
+      'Hanya anda boleh melihat di mana anda berada';
+
+  @override
+  String get onlyYouSeeLocationBody =>
+      'Keluarga anda tidak dapat melihat lokasi anda. Jika mahu, anda boleh berkongsi dengan mereka di bawah.';
+
+  @override
+  String familySeesLocation(String names) {
+    return '$names boleh melihat di mana anda berada';
+  }
+
+  @override
+  String get familySeesLocationBody =>
+      'Mereka dimaklumkan apabila anda tiba di atau meninggalkan tempat selamat, dan boleh melihat anda pada peta. Anda boleh hentikan bila-bila masa.';
+
+  @override
+  String get chooseWhoSees => 'Pilih siapa boleh melihatnya';
+
+  @override
+  String get changeWhoSees => 'Tukar siapa boleh melihatnya';
+
+  @override
+  String get stopSharing => 'Berhenti berkongsi dengan semua';
+
+  @override
+  String get stopSharingTitle => 'Berhenti berkongsi lokasi anda?';
+
+  @override
+  String stopSharingBody(String names) {
+    return '$names tidak lagi dapat melihat di mana anda berada, dan tidak akan dimaklumkan apabila anda tiba di atau meninggalkan tempat selamat.';
+  }
+
+  @override
+  String get sharingOnWaiting => 'Perkongsian dihidupkan. Mencari lokasi anda…';
+
+  @override
+  String sharingOnSent(String ago) {
+    return 'Perkongsian dihidupkan. Kali terakhir dihantar $ago.';
+  }
+
+  @override
+  String get sharingBackgroundNote =>
+      'Semasa berkongsi, telefon anda menunjukkan notis kecil di bahagian atas.';
+
+  @override
+  String get sharingBrowserNote =>
+      'Dalam pelayar web, lokasi anda hanya dihantar semasa halaman ini dibuka.';
+
+  @override
+  String get phoneNotSharingTitle => 'Telefon anda belum berkongsi lagi';
+
+  @override
+  String phoneNotSharingBody(String name) {
+    return 'Anda menghidupkan Lokasi untuk $name, tetapi telefon ini belum membenarkan Babushka menggunakan lokasi anda.';
+  }
+
+  @override
+  String get allowLocationWhy =>
+      'Telefon anda akan bertanya sama ada Babushka boleh menggunakan lokasi anda. Babushka menggunakannya hanya untuk menunjukkan kepada keluarga di mana anda berada, dan untuk menambahnya pada SOS.';
+
+  @override
+  String get allowLocation => 'Benarkan lokasi';
+
+  @override
+  String get locationBlocked =>
+      'Lokasi dimatikan untuk Babushka dalam tetapan telefon. Buka tetapan, pilih Lokasi, kemudian Benarkan.';
+
+  @override
+  String get locationServiceOff =>
+      'Lokasi (GPS) telefon anda dimatikan. Hidupkannya dalam tetapan telefon.';
+
+  @override
+  String get openPhoneSettings => 'Buka tetapan telefon';
+
+  @override
+  String get safePlaces => 'Tempat selamat';
+
+  @override
+  String get safePlacesSeniorHint =>
+      'Keluarga anda dimaklumkan apabila anda tiba di atau meninggalkan tempat-tempat ini.';
+
+  @override
+  String get noSafePlacesSenior =>
+      'Belum ada tempat selamat. Keluarga anda boleh menambahnya, seperti rumah atau klinik anda.';
+
+  @override
+  String get sosSendsLocation =>
+      'Apabila anda menekan SOS, lokasi anda dihantar bersama amaran, jika telefon anda membenarkannya.';
+
+  @override
+  String get sharingNoticeTitle => 'Babushka sedang berkongsi lokasi anda';
+
+  @override
+  String sharingNoticeBody(String names) {
+    return '$names boleh melihat di mana anda berada. Untuk berhenti, buka Lokasi saya.';
+  }
+
+  @override
+  String locationNotShared(String name) {
+    return '$name tidak berkongsi lokasi dengan anda.';
+  }
+
+  @override
+  String get noLocationYet => 'Belum ada lokasi';
+
+  @override
+  String noLocationYetBody(String name) {
+    return 'Telefon $name belum menghantar lokasi. Ia menghantar lokasi semasa Babushka dibuka dan telefon membenarkan lokasi.';
+  }
+
+  @override
+  String atZone(String zone) {
+    return 'Di $zone';
+  }
+
+  @override
+  String distanceFromZone(String distance, String zone) {
+    return '$distance dari $zone';
+  }
+
+  @override
+  String get locationReceived => 'Lokasi diterima';
+
+  @override
+  String lastSeen(String ago) {
+    return 'Kali terakhir dilihat $ago.';
+  }
+
+  @override
+  String batteryLevel(int pct) {
+    return 'Bateri $pct%.';
+  }
+
+  @override
+  String accurateTo(String distance) {
+    return 'Tepat kira-kira $distance.';
+  }
+
+  @override
+  String get justNow => 'sebentar tadi';
+
+  @override
+  String minutesAgo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minit lalu',
+      one: '1 minit lalu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayAt(String time) {
+    return 'hari ini pada $time';
+  }
+
+  @override
+  String yesterdayAt(String time) {
+    return 'semalam pada $time';
+  }
+
+  @override
+  String dayAt(String day, String time) {
+    return '$day pada $time';
+  }
+
+  @override
+  String metres(int metres) {
+    return '$metres m';
+  }
+
+  @override
+  String kilometres(String km) {
+    return '$km km';
+  }
+
+  @override
+  String zoneSmall(String size) {
+    return 'Kecil ($size)';
+  }
+
+  @override
+  String zoneMedium(String size) {
+    return 'Sederhana ($size)';
+  }
+
+  @override
+  String zoneLarge(String size) {
+    return 'Besar ($size)';
+  }
+
+  @override
+  String get zoneOwnShape => 'Bentuk sendiri';
+
+  @override
+  String get zoneShapeCircle => 'Bulatan di sekeliling satu tempat';
+
+  @override
+  String get zoneShapeDrawn => 'Lukis bentuk sendiri';
+
+  @override
+  String get zoneShapeDrawnHint =>
+      'Untuk tempat yang tidak bulat, seperti kawasan perumahan atau taman.';
+
+  @override
+  String drawShapeHint(int min, int max) {
+    return 'Ketik peta di setiap bucu tempat itu, mengikut urutan di sekelilingnya. Gunakan $min hingga $max bucu.';
+  }
+
+  @override
+  String get noCornersYet => 'Belum ada bucu.';
+
+  @override
+  String cornersSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bucu setakat ini',
+      one: '1 bucu setakat ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get undoLastCorner => 'Buat asal bucu terakhir';
+
+  @override
+  String get startAgain => 'Mula semula';
+
+  @override
+  String get moveMapHint =>
+      'Untuk melukis di tempat lain, alihkan peta atau gunakan butang di bawah.';
+
+  @override
+  String tooManyCorners(int max) {
+    return 'Itu bilangan bucu paling banyak bagi satu tempat ($max). Buat asal satu untuk mengalihkannya.';
+  }
+
+  @override
+  String cornersNeeded(int min) {
+    return 'Ketik sekurang-kurangnya $min bucu pada peta.';
+  }
+
+  @override
+  String get cornersCrossing =>
+      'Dua sisi bersilang. Buat asal bucu terakhir, atau mula semula dan ketik bucu mengikut urutan di sekeliling tempat itu.';
+
+  @override
+  String get shapeTooThin =>
+      'Bentuk ini terlalu nipis. Jadikan lebarnya sekurang-kurangnya kira-kira 50 m, supaya lokasi telefon dapat membezakan di dalam dan di luar.';
+
+  @override
+  String get shapeTooBig =>
+      'Bentuk ini terlalu besar. Pastikan setiap bucu dalam lingkungan 5 km dari tengahnya.';
+
+  @override
+  String get drawnShapeNeedsMap =>
+      'Tempat ini mempunyai bentuk sendiri yang dilukis pada peta. Peta tidak tersedia di sini, jadi bentuknya kekal. Anda masih boleh menukar nama atau membuangnya.';
+
+  @override
+  String zoneArrived(String name, String zone, String when) {
+    return '$name tiba di $zone $when';
+  }
+
+  @override
+  String zoneLeft(String name, String zone, String when) {
+    return '$name meninggalkan $zone $when';
+  }
+
+  @override
+  String get zoneArrivedHint => 'Ketik untuk melihatnya pada peta.';
+
+  @override
+  String get zoneLeftHint =>
+      'Ketik untuk melihat di mana mereka sekarang, atau hubungi mereka.';
+
+  @override
+  String get seeOnMap => 'Lihat pada peta';
+
+  @override
+  String safePlacesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tempat selamat ($count)',
+      one: 'Tempat selamat (1)',
+      zero: 'Tambah tempat selamat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whereIs(String name) {
+    return 'Di mana $name?';
+  }
+
+  @override
+  String get mapNotSetUpTitle => 'Tiada peta dalam versi ini';
+
+  @override
+  String get mapNotSetUpBody =>
+      'Salinan Babushka ini dibina tanpa kunci Google Maps, jadi peta tidak dipaparkan. Lokasi mereka ditulis di bawah.';
+
+  @override
+  String sosSentFromHere(String time) {
+    return 'SOS dihantar pada $time dari pin merah';
+  }
+
+  @override
+  String get getDirections => 'Dapatkan arah';
+
+  @override
+  String noSafePlaces(String name) {
+    return 'Belum ada tempat selamat untuk $name. Tambah rumah, klinik atau masjid mereka, dan anda akan dimaklumkan apabila mereka tiba atau pergi.';
+  }
+
+  @override
+  String get noSafePlacesTitle => 'Belum ada tempat selamat';
+
+  @override
+  String get changeSafePlaces => 'Tukar tempat selamat';
+
+  @override
+  String get recentMovements => '7 hari lalu';
+
+  @override
+  String get noRecentMovements =>
+      'Tiada ketibaan atau pemergian dalam 7 hari lalu.';
+
+  @override
+  String get locationKeptFor => 'Lokasi dipadam selepas 30 hari.';
+
+  @override
+  String get hereNow => 'Di sini sekarang';
+
+  @override
+  String get notHere => 'Tiada di sini';
+
+  @override
+  String get notKnownYet => 'Belum diketahui';
+
+  @override
+  String safePlacesFor(String name) {
+    return 'Tempat selamat $name';
+  }
+
+  @override
+  String safePlacesCaregiverHint(String name) {
+    return 'Anda dimaklumkan apabila $name tiba di atau meninggalkan salah satu tempat ini.';
+  }
+
+  @override
+  String get addSafePlace => 'Tambah tempat selamat';
+
+  @override
+  String get changeSafePlace => 'Tukar tempat selamat';
+
+  @override
+  String get zoneNameLabel => 'Nama tempat';
+
+  @override
+  String get zoneNameHint => 'Contohnya: Rumah';
+
+  @override
+  String get zoneNameRequired => 'Sila beri nama tempat ini.';
+
+  @override
+  String get zonePlaceRequired =>
+      'Sila pilih di mana tempat itu, menggunakan salah satu butang di atas.';
+
+  @override
+  String get whereIsIt => 'Di mana tempatnya?';
+
+  @override
+  String get noPlaceChosen => 'Belum dipilih.';
+
+  @override
+  String get placeSavedBefore => 'Lokasi yang disimpan';
+
+  @override
+  String get placeFromMap => 'Tempat yang anda ketik pada peta';
+
+  @override
+  String get placeFromMyPosition => 'Tempat anda berada sekarang';
+
+  @override
+  String placeFromSenior(String name) {
+    return 'Tempat $name kali terakhir dilihat';
+  }
+
+  @override
+  String useSeniorPosition(String name) {
+    return 'Guna tempat $name berada';
+  }
+
+  @override
+  String get useMyPosition => 'Guna tempat saya sekarang';
+
+  @override
+  String get cannotUseMyPosition =>
+      'Telefon anda belum membenarkan Babushka menggunakan lokasi anda. Gunakan cara lain di bawah.';
+
+  @override
+  String get cannotFindMyPosition =>
+      'Tidak dapat mencari lokasi anda. Cuba lagi di luar, atau gunakan cara lain.';
+
+  @override
+  String get addressLabel => 'Atau taip alamat';
+
+  @override
+  String get addressHint => 'Contohnya: 12 Jalan Masjid, Gelugor';
+
+  @override
+  String get findAddress => 'Cari alamat ini';
+
+  @override
+  String get addressNotFound =>
+      'Tiada tempat ditemui untuk alamat itu. Semak ejaan, atau tambah nama bandar.';
+
+  @override
+  String useThisAddress(String label) {
+    return 'Guna: $label';
+  }
+
+  @override
+  String get addressSearchPhoneOnly =>
+      'Menaip alamat berfungsi dalam aplikasi telefon. Di sini, gunakan lokasi atau ketik peta.';
+
+  @override
+  String get addressSearchPhoneOnlyNoMap =>
+      'Menaip alamat berfungsi dalam aplikasi telefon. Di sini, gunakan lokasi mereka atau lokasi anda.';
+
+  @override
+  String zoneOnMap(String zone, String size) {
+    return '$zone, $size, ditunjukkan pada peta';
+  }
+
+  @override
+  String get howBig => 'Berapa besar?';
+
+  @override
+  String howBigHint(String name) {
+    return 'Pilih saiz yang meliputi seluruh tempat, supaya pergerakan $name di dalamnya tidak dilaporkan.';
+  }
+
+  @override
+  String get removeZone => 'Buang tempat ini';
+
+  @override
+  String removeZoneTitle(String zone, String name) {
+    return 'Buang $zone daripada tempat selamat $name?';
+  }
+
+  @override
+  String removeZoneBody(String name) {
+    return 'Anda tidak lagi akan dimaklumkan apabila $name tiba di atau meninggalkannya.';
+  }
+
+  @override
+  String get zoneGone => 'Tempat selamat ini telah dibuang.';
+
+  @override
+  String get sosLocationSent => 'Lokasi anda dihantar bersama amaran.';
+
+  @override
+  String get sosLocationNotSent =>
+      'Lokasi anda tidak dihantar: telefon ini tidak membenarkannya.';
+
+  @override
+  String get sosHasLocation => 'Lokasi mereka dihantar bersama amaran.';
+
+  @override
+  String get sosNoLocationForCaregiver =>
+      'Tiada lokasi dihantar bersama amaran ini.';
+
+  @override
   String get notSharedWithYou => 'Tidak dikongsi dengan anda';
 
   @override

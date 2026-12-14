@@ -1237,6 +1237,487 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get myLocation => 'My location';
+
+  @override
+  String get locationTitle => 'Location';
+
+  @override
+  String get onlyYouSeeLocation => 'Only you can see where you are';
+
+  @override
+  String get onlyYouSeeLocationBody =>
+      'Your family cannot see your location. If you like, you can share it with them below.';
+
+  @override
+  String familySeesLocation(String names) {
+    return '$names can see where you are';
+  }
+
+  @override
+  String get familySeesLocationBody =>
+      'They are told when you arrive at or leave a safe place, and they can see you on a map. You can stop this at any time.';
+
+  @override
+  String get chooseWhoSees => 'Choose who can see it';
+
+  @override
+  String get changeWhoSees => 'Change who can see it';
+
+  @override
+  String get stopSharing => 'Stop sharing with everyone';
+
+  @override
+  String get stopSharingTitle => 'Stop sharing your location?';
+
+  @override
+  String stopSharingBody(String names) {
+    return '$names will no longer see where you are, and will not be told when you arrive at or leave a safe place.';
+  }
+
+  @override
+  String get sharingOnWaiting => 'Sharing is on. Finding your location…';
+
+  @override
+  String sharingOnSent(String ago) {
+    return 'Sharing is on. Last sent $ago.';
+  }
+
+  @override
+  String get sharingBackgroundNote =>
+      'While sharing, your phone shows a small notice at the top saying so.';
+
+  @override
+  String get sharingBrowserNote =>
+      'In a web browser, your location is only sent while this page is open.';
+
+  @override
+  String get phoneNotSharingTitle => 'Your phone is not sharing yet';
+
+  @override
+  String phoneNotSharingBody(String name) {
+    return 'You turned on Location for $name, but this phone has not let Babushka use your location yet.';
+  }
+
+  @override
+  String get allowLocationWhy =>
+      'Your phone will ask if Babushka may use your location. Babushka uses it only to show your family where you are, and to add it to an SOS.';
+
+  @override
+  String get allowLocation => 'Allow location';
+
+  @override
+  String get locationBlocked =>
+      'Location is turned off for Babushka in your phone\'s settings. Open the settings, choose Location, then Allow.';
+
+  @override
+  String get locationServiceOff =>
+      'Your phone\'s location (GPS) is switched off. Turn it on in your phone\'s settings.';
+
+  @override
+  String get openPhoneSettings => 'Open phone settings';
+
+  @override
+  String get safePlaces => 'Safe places';
+
+  @override
+  String get safePlacesSeniorHint =>
+      'Your family is told when you arrive at or leave these places.';
+
+  @override
+  String get noSafePlacesSenior =>
+      'No safe places yet. Your family can add them, such as your home or clinic.';
+
+  @override
+  String get sosSendsLocation =>
+      'When you press SOS, your location is sent with the alert, if your phone allows it.';
+
+  @override
+  String get sharingNoticeTitle => 'Babushka is sharing your location';
+
+  @override
+  String sharingNoticeBody(String names) {
+    return '$names can see where you are. To stop, open My location.';
+  }
+
+  @override
+  String locationNotShared(String name) {
+    return '$name does not share their location with you.';
+  }
+
+  @override
+  String get noLocationYet => 'No location yet';
+
+  @override
+  String noLocationYetBody(String name) {
+    return '$name\'s phone has not sent a location yet. It sends one while Babushka is open and the phone allows location.';
+  }
+
+  @override
+  String atZone(String zone) {
+    return 'At $zone';
+  }
+
+  @override
+  String distanceFromZone(String distance, String zone) {
+    return '$distance from $zone';
+  }
+
+  @override
+  String get locationReceived => 'Location received';
+
+  @override
+  String lastSeen(String ago) {
+    return 'Last seen $ago.';
+  }
+
+  @override
+  String batteryLevel(int pct) {
+    return 'Battery $pct%.';
+  }
+
+  @override
+  String accurateTo(String distance) {
+    return 'Accurate to about $distance.';
+  }
+
+  @override
+  String get justNow => 'just now';
+
+  @override
+  String minutesAgo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayAt(String time) {
+    return 'today at $time';
+  }
+
+  @override
+  String yesterdayAt(String time) {
+    return 'yesterday at $time';
+  }
+
+  @override
+  String dayAt(String day, String time) {
+    return '$day at $time';
+  }
+
+  @override
+  String metres(int metres) {
+    return '$metres m';
+  }
+
+  @override
+  String kilometres(String km) {
+    return '$km km';
+  }
+
+  @override
+  String zoneSmall(String size) {
+    return 'Small ($size)';
+  }
+
+  @override
+  String zoneMedium(String size) {
+    return 'Medium ($size)';
+  }
+
+  @override
+  String zoneLarge(String size) {
+    return 'Large ($size)';
+  }
+
+  @override
+  String get zoneOwnShape => 'Own shape';
+
+  @override
+  String get zoneShapeCircle => 'A circle around one spot';
+
+  @override
+  String get zoneShapeDrawn => 'Draw my own shape';
+
+  @override
+  String get zoneShapeDrawnHint =>
+      'For a place that isn\'t round, like a housing area or a park.';
+
+  @override
+  String drawShapeHint(int min, int max) {
+    return 'Tap the map at each corner of the place, going around it in order. Use $min to $max corners.';
+  }
+
+  @override
+  String get noCornersYet => 'No corners yet.';
+
+  @override
+  String cornersSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count corners so far',
+      one: '1 corner so far',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get undoLastCorner => 'Undo last corner';
+
+  @override
+  String get startAgain => 'Start again';
+
+  @override
+  String get moveMapHint =>
+      'To draw somewhere else, move the map or use the buttons below.';
+
+  @override
+  String tooManyCorners(int max) {
+    return 'That\'s the most corners a place can have ($max). Undo one to move it.';
+  }
+
+  @override
+  String cornersNeeded(int min) {
+    return 'Tap at least $min corners on the map.';
+  }
+
+  @override
+  String get cornersCrossing =>
+      'Two sides cross. Undo the last corner, or start again and tap the corners in order around the place.';
+
+  @override
+  String get shapeTooThin =>
+      'This shape is too thin. Make it at least about 50 m wide, so the phone\'s location can tell inside from outside.';
+
+  @override
+  String get shapeTooBig =>
+      'This shape is too big. Keep every corner within 5 km of its middle.';
+
+  @override
+  String get drawnShapeNeedsMap =>
+      'This place has its own shape, drawn on a map. The map isn\'t available here, so the shape stays as it is. You can still change the name or remove it.';
+
+  @override
+  String zoneArrived(String name, String zone, String when) {
+    return '$name arrived at $zone $when';
+  }
+
+  @override
+  String zoneLeft(String name, String zone, String when) {
+    return '$name left $zone $when';
+  }
+
+  @override
+  String get zoneArrivedHint => 'Tap to see them on the map.';
+
+  @override
+  String get zoneLeftHint => 'Tap to see where they are now, or call them.';
+
+  @override
+  String get seeOnMap => 'See on map';
+
+  @override
+  String safePlacesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Safe places ($count)',
+      one: 'Safe places (1)',
+      zero: 'Add safe places',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whereIs(String name) {
+    return 'Where is $name?';
+  }
+
+  @override
+  String get mapNotSetUpTitle => 'No map in this version';
+
+  @override
+  String get mapNotSetUpBody =>
+      'This copy of Babushka was built without a Google Maps key, so no map is drawn. Where they are is written below.';
+
+  @override
+  String sosSentFromHere(String time) {
+    return 'SOS sent at $time from the red pin';
+  }
+
+  @override
+  String get getDirections => 'Get directions';
+
+  @override
+  String noSafePlaces(String name) {
+    return 'No safe places for $name yet. Add their home, clinic or mosque, and you will be told when they arrive or leave.';
+  }
+
+  @override
+  String get noSafePlacesTitle => 'No safe places yet';
+
+  @override
+  String get changeSafePlaces => 'Change safe places';
+
+  @override
+  String get recentMovements => 'Last 7 days';
+
+  @override
+  String get noRecentMovements =>
+      'No arrivals or departures in the last 7 days.';
+
+  @override
+  String get locationKeptFor => 'Locations are deleted after 30 days.';
+
+  @override
+  String get hereNow => 'Here now';
+
+  @override
+  String get notHere => 'Not here';
+
+  @override
+  String get notKnownYet => 'Not known yet';
+
+  @override
+  String safePlacesFor(String name) {
+    return '$name\'s safe places';
+  }
+
+  @override
+  String safePlacesCaregiverHint(String name) {
+    return 'You are told when $name arrives at or leaves one of these places.';
+  }
+
+  @override
+  String get addSafePlace => 'Add a safe place';
+
+  @override
+  String get changeSafePlace => 'Change safe place';
+
+  @override
+  String get zoneNameLabel => 'Name of the place';
+
+  @override
+  String get zoneNameHint => 'For example: Home';
+
+  @override
+  String get zoneNameRequired => 'Please give the place a name.';
+
+  @override
+  String get zonePlaceRequired =>
+      'Please choose where the place is, using one of the buttons above.';
+
+  @override
+  String get whereIsIt => 'Where is it?';
+
+  @override
+  String get noPlaceChosen => 'Not chosen yet.';
+
+  @override
+  String get placeSavedBefore => 'Where it was saved';
+
+  @override
+  String get placeFromMap => 'Where you tapped on the map';
+
+  @override
+  String get placeFromMyPosition => 'Where you are now';
+
+  @override
+  String placeFromSenior(String name) {
+    return 'Where $name was last seen';
+  }
+
+  @override
+  String useSeniorPosition(String name) {
+    return 'Use where $name is';
+  }
+
+  @override
+  String get useMyPosition => 'Use where I am now';
+
+  @override
+  String get cannotUseMyPosition =>
+      'Your phone has not allowed Babushka to use your location. Use another way below.';
+
+  @override
+  String get cannotFindMyPosition =>
+      'Could not find where you are. Try again outside, or use another way.';
+
+  @override
+  String get addressLabel => 'Or type an address';
+
+  @override
+  String get addressHint => 'For example: 12 Jalan Masjid, Gelugor';
+
+  @override
+  String get findAddress => 'Find this address';
+
+  @override
+  String get addressNotFound =>
+      'No place found for that address. Check the spelling, or add the town.';
+
+  @override
+  String useThisAddress(String label) {
+    return 'Use: $label';
+  }
+
+  @override
+  String get addressSearchPhoneOnly =>
+      'Typing an address works in the phone app. Here, use a position or tap the map.';
+
+  @override
+  String get addressSearchPhoneOnlyNoMap =>
+      'Typing an address works in the phone app. Here, use where they are or where you are.';
+
+  @override
+  String zoneOnMap(String zone, String size) {
+    return '$zone, $size, shown on the map';
+  }
+
+  @override
+  String get howBig => 'How big is it?';
+
+  @override
+  String howBigHint(String name) {
+    return 'Pick a size that covers the whole place, so $name moving around inside it is not reported.';
+  }
+
+  @override
+  String get removeZone => 'Remove this place';
+
+  @override
+  String removeZoneTitle(String zone, String name) {
+    return 'Remove $zone from $name\'s safe places?';
+  }
+
+  @override
+  String removeZoneBody(String name) {
+    return 'You will no longer be told when $name arrives at or leaves it.';
+  }
+
+  @override
+  String get zoneGone => 'This safe place has been removed.';
+
+  @override
+  String get sosLocationSent => 'Your location was sent with the alert.';
+
+  @override
+  String get sosLocationNotSent =>
+      'Your location was not sent: this phone does not allow it.';
+
+  @override
+  String get sosHasLocation => 'Their location was sent with the alert.';
+
+  @override
+  String get sosNoLocationForCaregiver => 'No location came with this alert.';
+
+  @override
   String get notSharedWithYou => 'Not shared with you';
 
   @override

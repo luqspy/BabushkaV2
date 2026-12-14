@@ -15,6 +15,11 @@ class Env {
   /// in supabase/seed.sql can sign in. The sign-in screens then say so.
   static const smsIsDemo = bool.fromEnvironment('SMS_DEMO');
 
+  /// Google Maps key (free tier: Maps SDK for Android/iOS and the Maps
+  /// JavaScript API). Without it the app still works and says the map is not
+  /// set up; places and times are shown in words instead.
+  static const mapsApiKey = String.fromEnvironment('MAPS_API_KEY');
+
   /// True when the app was built with backend credentials.
   static bool get hasBackend =>
       supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;

@@ -4,6 +4,16 @@
 <dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Babushka uses the camera only to scan a family member's QR code when you link accounts.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Babushka shares your location only with the family members you choose, and adds it to an SOS alert.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>So your family is told when you arrive home or leave a safe place, even when Babushka is in the background. You can stop sharing at any time in My location.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+	<key>MapsApiKey</key>
+	<string>$(MAPS_API_KEY)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

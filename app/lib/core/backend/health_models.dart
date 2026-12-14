@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'location_models.dart';
+
 /// Pill colours a senior can pick to recognise a medicine. Stored by [name]
 /// in `medications.colour`; the screens always show the word as well as the
 /// dot, so colour is never the only clue.
@@ -196,6 +198,7 @@ class SosEvent {
     required this.createdAt,
     this.status = SosStatus.active,
     this.resolvedAt,
+    this.location,
   });
 
   final String id;
@@ -203,6 +206,9 @@ class SosEvent {
   final DateTime createdAt;
   final SosStatus status;
   final DateTime? resolvedAt;
+
+  /// Where the phone was, when it already allowed location (Sprint 3).
+  final GeoPoint? location;
 
   bool get isOpen => status == SosStatus.active;
 }

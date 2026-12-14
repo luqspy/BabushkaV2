@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'health_models.dart';
+import 'location_models.dart';
 import 'models.dart';
 
 /// Everything the app asks of the server. Screens and the router depend on
@@ -92,13 +93,37 @@ abstract interface class Backend {
   Future<void> setCheckInDueBy(String seniorId, int minutes);
 
   /// Senior only. Returns the open SOS (an existing one if already open).
-  Future<String> raiseSos();
+  /// [at] is the phone's position, when the phone already allows location.
+  Future<String> raiseSos({LocationFix? at});
 
   /// Ends an open SOS: the senior is safe, or a caregiver has dealt with it.
   Future<void> resolveSos(String sosId);
 
   /// Fires when anything in [fetchSeniorHealth] changes for [seniorId].
   Stream<void> healthChanges(String seniorId);
+
+  // ---------------------------------------------------------- Sprint 3 --
+  // Location and safe zones. Caregivers only get these when the senior has
+  // turned Location on for them (row-level security: 'location').
+
+  /// The last position, the safe zones, which zones the senior is in now and
+  /// the zone events since [since].
+  Future<SeniorLocation> fetchSeniorLocation(
+    String seniorId, {
+    required DateTime since,
+  });
+
+  /// Senior only: sends the phone's position. Refused by the server unless
+  /// at least one family member may see it.
+  Future<void> reportLocation(LocationFix fix, {int? batteryPct});
+
+  /// Adds a safe zone, or changes one when [ZoneDraft.id] is set.
+  Future<void> saveZone(ZoneDraft draft);
+
+  Future<void> deleteZone(String zoneId);
+
+  /// Fires when anything in [fetchSeniorLocation] changes for [seniorId].
+  Stream<void> locationChanges(String seniorId);
 }
 
 /// Null in preview builds without server details (see `Env.hasBackend`);

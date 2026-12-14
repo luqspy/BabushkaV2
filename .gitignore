@@ -1,6 +1,7 @@
 # Secrets / per-developer config
 app/env/*.json
 !app/env/example.json
+app/ios/Flutter/MapsKey.xcconfig
 .env
 .env.*
 supabase/.env
