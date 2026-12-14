@@ -4,9 +4,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/backend/backend.dart';
 import '../../core/backend/models.dart';
+import '../../core/location/location_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
+import '../../core/widgets/info_panel.dart';
+import '../location/location_providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'remove_link_dialog.dart';
 
@@ -113,6 +116,27 @@ class _LinkPermissionsScreenState extends ConsumerState<LinkPermissionsScreen> {
               ? null
               : (v) => _save(saved, link.copyWith(canViewLocation: v)),
         ),
+        // On for this person, but the phone itself does not allow it yet:
+        // say so here, where it was switched on, instead of failing quietly.
+        if (link.canViewLocation &&
+            switch (ref.watch(locationAccessProvider).value) {
+              null || LocationAccess.allowed => false,
+              _ => true,
+            }) ...[
+          const SizedBox(height: 12),
+          InfoPanel(
+            icon: Icons.info_outline_rounded,
+            tone: BadgeTone.amber,
+            title: l10n.phoneNotSharingTitle,
+            body: l10n.phoneNotSharingBody(link.otherName),
+          ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: () => context.push('/senior/location'),
+            icon: const Icon(Icons.location_on_rounded),
+            label: Text(l10n.allowLocation),
+          ),
+        ],
         const SizedBox(height: AppTokens.gap),
         _PermissionCard(
           title: l10n.permAlerts,
