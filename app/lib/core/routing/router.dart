@@ -14,6 +14,10 @@ import '../../features/family/caregiver_senior_screen.dart';
 import '../../features/family/link_permissions_screen.dart';
 import '../../features/family/scan_code_screen.dart';
 import '../../features/family/senior_family_screen.dart';
+import '../../features/location/my_location_screen.dart';
+import '../../features/location/senior_map_screen.dart';
+import '../../features/location/zone_form_screen.dart';
+import '../../features/location/zone_list_screen.dart';
 import '../../features/medicine/medicine_form_screen.dart';
 import '../../features/medicine/medicine_list_screen.dart';
 import '../../features/medicine/medicine_today_screen.dart';
@@ -121,6 +125,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           needsAccount('check-in', (_, _) => const CheckInScreen()),
           needsAccount('sos', (_, _) => const SosScreen()),
           needsAccount('reminders', (_, _) => const RemindersScreen()),
+          needsAccount('location', (_, _) => const MyLocationScreen()),
           needsAccount('medicine', (_, _) => const MedicineTodayScreen()),
           needsAccount(
             'medicine/list',
@@ -199,6 +204,29 @@ final routerProvider = Provider<GoRouter>((ref) {
                 builder: (_, state) => MedicineFormScreen(
                   seniorId: state.pathParameters['seniorId']!,
                   medicineId: state.pathParameters['medicineId'],
+                ),
+              ),
+              GoRoute(
+                path: 'map',
+                builder: (_, state) => SeniorMapScreen(
+                  seniorId: state.pathParameters['seniorId']!,
+                ),
+              ),
+              GoRoute(
+                path: 'zones',
+                builder: (_, state) =>
+                    ZoneListScreen(seniorId: state.pathParameters['seniorId']!),
+              ),
+              GoRoute(
+                path: 'zones/add',
+                builder: (_, state) =>
+                    ZoneFormScreen(seniorId: state.pathParameters['seniorId']!),
+              ),
+              GoRoute(
+                path: 'zones/:zoneId',
+                builder: (_, state) => ZoneFormScreen(
+                  seniorId: state.pathParameters['seniorId']!,
+                  zoneId: state.pathParameters['zoneId'],
                 ),
               ),
             ],

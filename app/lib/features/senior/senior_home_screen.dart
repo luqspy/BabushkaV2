@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/backend/backend.dart';
 import '../../core/clock.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
@@ -15,6 +16,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../health/health_format.dart';
 import '../health/health_logic.dart';
 import '../health/health_providers.dart';
+import '../location/location_logic.dart';
 import '../planned/planned_feature.dart';
 import 'senior_nav_bar.dart';
 
@@ -37,6 +39,9 @@ class SeniorHomeScreen extends ConsumerWidget {
     final health = watchMyHealth(ref)?.value;
     final checkIn = health == null ? null : checkInToday(health, today);
     final openSos = health?.openSos;
+    // Who can see where the senior is: always on the home screen, so
+    // location is never shared without the senior seeing it (skill §10).
+    final sharing = sharingWith(ref.watch(linksProvider).value ?? const []);
 
     final entries = [
       (
@@ -171,6 +176,19 @@ class SeniorHomeScreen extends ConsumerWidget {
           title: l10n.myFamily,
           description: l10n.myFamilyHint,
           onTap: () => context.push('/senior/family'),
+        ),
+        const SizedBox(height: AppTokens.gap),
+        ActionCard(
+          icon: sharing.isEmpty
+              ? Icons.location_off_rounded
+              : Icons.location_on_rounded,
+          title: l10n.myLocation,
+          description: sharing.isEmpty
+              ? l10n.onlyYouSeeLocation
+              : l10n.familySeesLocation(
+                  sharing.map((l) => l.otherName).join(', '),
+                ),
+          onTap: () => open('/senior/location'),
         ),
         const SizedBox(height: AppTokens.gap),
         // A wider gap: the scam checker is a different kind of task.
