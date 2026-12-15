@@ -174,6 +174,24 @@ After changing `supabase/config.jsonc`, restart the stack
 - Positions and arrive/leave history older than 30 days are deleted every night
   (`purge-old-location-data`, pg_cron).
 
+### Trying Sprint 4 (learning)
+
+- Sign in as Mak Siti and tap **Learn**: six courses, **My badges**, and (after the first
+  lesson) **Carry on learning**.
+- Open a course, start a lesson, then **Answer 2 questions**. Try a wrong answer first:
+  it explains why and lets you try again. Only first answers count towards the score.
+- **Read it to me** uses the phone's text-to-speech. A Bahasa Melayu voice may need to be
+  downloaded in the phone's settings (Settings → Text-to-speech); without one the app
+  says so. Some browsers have no voices.
+- Course content is in `supabase/seeds/learning.sql` (loaded by `npx supabase db reset`).
+- To clear Mak Siti's progress and badges, run in Supabase Studio's SQL editor:
+
+  ```sql
+  delete from lesson_progress where user_id = '11111111-1111-4111-8111-111111111111';
+  delete from enrollments     where user_id = '11111111-1111-4111-8111-111111111111';
+  delete from user_badges     where user_id = '11111111-1111-4111-8111-111111111111';
+  ```
+
 ## Project layout
 
 ```

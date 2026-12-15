@@ -50,7 +50,7 @@ Each sprint ends with a deliverables report and a stop for review.
 | 1 | **Auth & Pairing** | Sign-up/in (email + phone OTP), role onboarding, caregiver↔senior pairing by 6-digit code/QR, PDPA consent screens |
 | 2 | **Health & Safety** | Medications + schedules, local reminders, dose check-in, caregiver adherence view, SOS (hold-to-trigger, cancel window, push + call buttons), daily "I'm OK" check-in with missed-check-in alert |
 | 3 | **Geofencing & Map** | Opt-in location sharing, live caregiver map, safe zones, enter/exit detection, alerts, 30-day retention |
-| 4 | **Learning** | Course catalogue, large-text lesson player with TTS, quizzes, progress, badges, seeded courses (Device Basics, Scam Safety, WhatsApp, Online Banking) |
+| 4 | **Learning** | Course catalogue, large-text lesson player with TTS, quizzes, progress, badges, seeded courses (Device Basics, Scam Safety, WhatsApp, Online Banking, plus Booking a Ride and Groceries Online from the proposal's everyday needs) |
 | 5 | **AI** | Emotional-support companion, "Is this a scam?" checker, course helper; guardrails (no medical advice, distress → Befrienders hotline + caregiver alert), rate limits |
 | 6 | **Messaging** | Family 1:1 chat, interest channels, realtime, unread badges, report/block, moderation queue |
 | 7 | **Admin Web** | Dashboard analytics, user management, course CMS, moderation tools, audit log viewer |

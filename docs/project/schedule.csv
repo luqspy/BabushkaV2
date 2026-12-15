@@ -37,9 +37,18 @@ S3-T06,3,SOS with location,Luqmaan,2026-12-11,2026-12-11,done,S3-T02
 S3-T07,3,Routes and senior home for Sprint 3,Luqmaan,2026-12-11,2026-12-11,done,S3-T03;S3-T05;S3-T06
 S3-T08,3,Sprint 3 widget and database tests,Luqmaan,2026-12-11,2026-12-11,done,S3-T07
 S3-T09,3,Sprint 3 report and setup guide,Luqmaan,2026-12-11,2026-12-11,done,S3-T08
+S4-T01,4,Learning migration and course content,Luqmaan,2026-12-13,2026-12-13,done,S3-T09
+S4-T02,4,Learning data layer and read-aloud service,Luqmaan,2026-12-13,2026-12-13,done,S4-T01
+S4-T03,4,Course catalogue and course page,Luqmaan,2026-12-13,2026-12-13,done,S4-T02
+S4-T04,4,Lesson player with read aloud,Luqmaan,2026-12-13,2026-12-13,done,S4-T02
+S4-T05,4,Quizzes and lesson results,Luqmaan,2026-12-13,2026-12-13,done,S4-T04
+S4-T06,4,Badges screen,Luqmaan,2026-12-13,2026-12-13,done,S4-T05
+S4-T07,4,Routes and senior home for Sprint 4,Luqmaan,2026-12-13,2026-12-13,done,S4-T03;S4-T06
+S4-T08,4,Sprint 4 widget and database tests,Luqmaan,2026-12-13,2026-12-13,done,S4-T07
+S4-T09,4,Sprint 4 report and setup guide,Luqmaan,2026-12-13,2026-12-13,done,S4-T08
 S2,2,Health and safety (medicines; reminders; dose check-in; SOS; I'm OK check-in),Parisa,2026-12-24,2027-01-13,planned,S1-T08
 S3,3,Geofencing and map (opt-in sharing; live map; safe zones; alerts; 30-day retention),Raza,2027-01-14,2027-01-27,planned,S1-T08
-S4,4,Learning (catalogue; lesson player with TTS; quizzes; progress; seeded courses),Leena,2027-01-28,2027-02-10,planned,S1-T08
+S4,4,Learning (catalogue; lesson player with TTS; quizzes; progress; badges; seeded courses),Leena,2027-01-28,2027-02-10,planned,S1-T08
 S5,5,AI (companion; scam checker; course helper; guardrails; rate limits),Numaan,2027-02-11,2027-02-24,planned,S4
 S6,6,Messaging (family chat; channels; realtime; report and block; moderation queue),Numaan,2027-02-25,2027-03-10,planned,S1-T08
 S7,7,Admin web (analytics; user management; course CMS; moderation; audit log),Luqmaan,2027-03-11,2027-03-24,planned,S4;S6
