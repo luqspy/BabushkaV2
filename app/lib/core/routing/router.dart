@@ -14,6 +14,11 @@ import '../../features/family/caregiver_senior_screen.dart';
 import '../../features/family/link_permissions_screen.dart';
 import '../../features/family/scan_code_screen.dart';
 import '../../features/family/senior_family_screen.dart';
+import '../../features/learn/badges_screen.dart';
+import '../../features/learn/course_screen.dart';
+import '../../features/learn/learn_screen.dart';
+import '../../features/learn/lesson_screen.dart';
+import '../../features/learn/quiz_screen.dart';
 import '../../features/location/my_location_screen.dart';
 import '../../features/location/senior_map_screen.dart';
 import '../../features/location/zone_form_screen.dart';
@@ -89,9 +94,14 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   final hasBackend = ref.read(backendProvider) != null;
   String myId() => ref.read(backendProvider)?.currentUserId ?? '';
-  GoRoute needsAccount(String path, GoRouterWidgetBuilder builder) => GoRoute(
+  GoRoute needsAccount(
+    String path,
+    GoRouterWidgetBuilder builder, {
+    List<RouteBase> routes = const [],
+  }) => GoRoute(
     path: path,
     builder: hasBackend ? builder : (_, _) => const NeedsAccountScreen(),
+    routes: routes,
   );
 
   final router = GoRouter(
@@ -126,6 +136,37 @@ final routerProvider = Provider<GoRouter>((ref) {
           needsAccount('sos', (_, _) => const SosScreen()),
           needsAccount('reminders', (_, _) => const RemindersScreen()),
           needsAccount('location', (_, _) => const MyLocationScreen()),
+          // Learning: catalogue, badges, a course, a lesson, its questions.
+          needsAccount(
+            'learn',
+            (_, _) => const LearnScreen(),
+            routes: [
+              needsAccount('badges', (_, _) => const BadgesScreen()),
+              needsAccount(
+                ':courseId',
+                (_, state) =>
+                    CourseScreen(courseId: state.pathParameters['courseId']!),
+                routes: [
+                  needsAccount(
+                    ':lessonId',
+                    (_, state) => LessonScreen(
+                      courseId: state.pathParameters['courseId']!,
+                      lessonId: state.pathParameters['lessonId']!,
+                    ),
+                    routes: [
+                      needsAccount(
+                        'quiz',
+                        (_, state) => QuizScreen(
+                          courseId: state.pathParameters['courseId']!,
+                          lessonId: state.pathParameters['lessonId']!,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
           needsAccount('medicine', (_, _) => const MedicineTodayScreen()),
           needsAccount(
             'medicine/list',

@@ -52,11 +52,11 @@ class SeniorHomeScreen extends ConsumerWidget {
         Icons.medication_rounded,
       ),
       (
-        PlannedFeature.learn.path,
+        '/senior/learn',
         Illustration.learn,
         l10n.tileLearn,
         l10n.tileLearnHint,
-        PlannedFeature.learn.icon,
+        Icons.menu_book_rounded,
       ),
       (
         PlannedFeature.familyChat.path,
