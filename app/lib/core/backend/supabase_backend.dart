@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import '../models/user_role.dart';
 import 'backend.dart';
 import 'health_models.dart';
+import 'learning_models.dart';
 import 'location_models.dart';
 import 'models.dart';
 
@@ -629,6 +630,130 @@ class SupabaseBackend implements Backend {
     seniorId,
     const ['location_pings', 'geofences', 'geofence_states', 'geofence_events'],
   );
+
+  // ---------------------------------------------------------- Sprint 4 --
+
+  @override
+  Future<Learning> fetchLearning() => _guard(() async {
+    final me = currentUserId!;
+    final results = await Future.wait([
+      // Row-level security returns only published courses to seniors.
+      _client
+          .from('courses')
+          .select(
+            'id, estimated_minutes, icon, title, summary, sort_order, '
+            'lessons(id, position, title, body, '
+            'quiz_questions(id, position, prompt, options, correct_index, '
+            'explanation))',
+          )
+          .eq('is_published', true)
+          .order('sort_order', ascending: true),
+      _client
+          .from('lesson_progress')
+          .select('lesson_id, completed_at, quiz_score')
+          .eq('user_id', me),
+      _client
+          .from('enrollments')
+          .select('course_id, completed_at')
+          .eq('user_id', me)
+          .not('completed_at', 'is', null),
+      _client.from('badges').select().order('sort_order', ascending: true),
+      _client
+          .from('user_badges')
+          .select('badge_slug, earned_at')
+          .eq('user_id', me),
+    ]);
+    final [courses, progress, enrollments, badges, earned] = results;
+    final earnedAt = {
+      for (final e in earned)
+        e['badge_slug'] as String: _instant(e['earned_at']),
+    };
+    int byPosition(Map<String, dynamic> a, Map<String, dynamic> b) =>
+        (a['position'] as int).compareTo(b['position'] as int);
+
+    return Learning(
+      courses: [
+        for (final c in courses)
+          Course(
+            id: c['id'] as String,
+            minutes: c['estimated_minutes'] as int,
+            icon: c['icon'] as String,
+            title: LocalText.fromJson(c['title']),
+            summary: LocalText.fromJson(c['summary']),
+            lessons: [
+              for (final l in [
+                ...(c['lessons'] as List).cast<Map<String, dynamic>>(),
+              ]..sort(byPosition))
+                Lesson(
+                  id: l['id'] as String,
+                  courseId: c['id'] as String,
+                  position: l['position'] as int,
+                  title: LocalText.fromJson(l['title']),
+                  body: LocalText.fromJson(l['body']),
+                  questions: [
+                    for (final q in [
+                      ...(l['quiz_questions'] as List)
+                          .cast<Map<String, dynamic>>(),
+                    ]..sort(byPosition))
+                      QuizQuestion(
+                        id: q['id'] as String,
+                        prompt: LocalText.fromJson(q['prompt']),
+                        options: [
+                          for (final o in q['options'] as List)
+                            LocalText.fromJson(o),
+                        ],
+                        correctIndex: q['correct_index'] as int,
+                        explanation: q['explanation'] == null
+                            ? null
+                            : LocalText.fromJson(q['explanation']),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+      ],
+      done: {
+        for (final p in progress)
+          p['lesson_id'] as String: LessonDone(
+            completedAt: _instant(p['completed_at']),
+            score: p['quiz_score'] as int?,
+          ),
+      },
+      finishedCourses: {
+        for (final e in enrollments)
+          e['course_id'] as String: _instant(e['completed_at']),
+      },
+      badges: [
+        for (final b in badges)
+          LearningBadge(
+            slug: b['slug'] as String,
+            kind: switch (b['kind'] as String) {
+              'first_lesson' => BadgeKind.firstLesson,
+              'course' => BadgeKind.course,
+              'perfect_quiz' => BadgeKind.perfectQuiz,
+              _ => BadgeKind.allCourses,
+            },
+            icon: b['icon'] as String,
+            title: LocalText.fromJson(b['title']),
+            description: LocalText.fromJson(b['description']),
+            courseId: b['course_id'] as String?,
+            earnedAt: earnedAt[b['slug']],
+          ),
+      ],
+    );
+  });
+
+  @override
+  Future<LessonResult> completeLesson(
+    String lessonId,
+    List<int> firstAnswers,
+  ) => _guard(() async {
+    final json = await _client.rpc<Map<String, dynamic>>(
+      'complete_lesson',
+      params: {'p_lesson': lessonId, 'p_first_answers': firstAnswers},
+    );
+    return LessonResult.fromJson(json);
+  });
 
   /// Runs [call] and rethrows any failure as a [BackendException].
   Future<T> _guard<T>(Future<T> Function() call) async {

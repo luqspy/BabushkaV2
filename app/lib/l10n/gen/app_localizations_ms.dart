@@ -150,10 +150,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get whatItWillDo => 'Apa fungsinya';
 
   @override
-  String get plannedLearn =>
-      'Pelajaran ringkas dan mudah tentang menggunakan telefon, WhatsApp dan perbankan dalam talian, serta mengenali penipuan.';
-
-  @override
   String get plannedScamCheck =>
       'Tampal mesej yang anda ragui. Babushka menerangkan sama ada ia kelihatan seperti penipuan dan apa yang perlu dibuat.';
 
@@ -1742,4 +1738,182 @@ class AppLocalizationsMs extends AppLocalizations {
   String sharesList(String list) {
     return 'Dikongsi: $list';
   }
+
+  @override
+  String get learnIntro =>
+      'Pelajaran pendek yang boleh dibaca atau didengar. Ambil masa anda: anda boleh berhenti dan sambung bila-bila masa.';
+
+  @override
+  String get continueLearning => 'Sambung belajar';
+
+  @override
+  String continueNext(String lesson) {
+    return 'Seterusnya: $lesson';
+  }
+
+  @override
+  String get myBadges => 'Lencana saya';
+
+  @override
+  String badgesCount(int earned, int total) {
+    return '$earned daripada $total diperoleh';
+  }
+
+  @override
+  String get coursesHeading => 'Kursus';
+
+  @override
+  String courseNotStarted(int minutes) {
+    return 'Belum mula · kira-kira $minutes minit';
+  }
+
+  @override
+  String lessonsDone(int done, int total) {
+    return '$done daripada $total pelajaran selesai';
+  }
+
+  @override
+  String get courseFinished => 'Selesai';
+
+  @override
+  String get noCourses =>
+      'Belum ada kursus. Kursus baharu akan dipaparkan di sini.';
+
+  @override
+  String get courseLead => 'Kursus';
+
+  @override
+  String get startCourse => 'Mulakan pelajaran pertama';
+
+  @override
+  String continueWith(String lesson) {
+    return 'Sambung: $lesson';
+  }
+
+  @override
+  String get readAgain => 'Baca semula dari awal';
+
+  @override
+  String get lessonsHeading => 'Pelajaran';
+
+  @override
+  String get lessonDone => 'Selesai';
+
+  @override
+  String lessonDoneScore(int right, int total) {
+    return 'Selesai · $right daripada $total betul kali pertama';
+  }
+
+  @override
+  String get lessonUpNext => 'Seterusnya';
+
+  @override
+  String get lessonNotYet => 'Belum dibaca';
+
+  @override
+  String get lessonGone => 'Pelajaran ini tidak lagi tersedia.';
+
+  @override
+  String lessonOf(int number, int total) {
+    return 'Pelajaran $number daripada $total';
+  }
+
+  @override
+  String get readAloud => 'Bacakan untuk saya';
+
+  @override
+  String get stopReading => 'Berhenti membaca';
+
+  @override
+  String get noVoice =>
+      'Telefon ini tidak dapat membaca dengan kuat dalam Bahasa Melayu. Anda boleh menambah suara dalam Tetapan telefon, di bawah Teks-ke-pertuturan.';
+
+  @override
+  String answerQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Jawab $count soalan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finishLesson => 'Saya sudah habis pelajaran ini';
+
+  @override
+  String questionOf(int number, int total) {
+    return 'Soalan $number daripada $total';
+  }
+
+  @override
+  String get quizRight => 'Betul';
+
+  @override
+  String get quizWrong => 'Belum tepat. Baca ini, kemudian cuba jawapan lain.';
+
+  @override
+  String get quizNotThis => 'Bukan yang ini';
+
+  @override
+  String get quizRightAnswer => 'Jawapan betul';
+
+  @override
+  String get nextQuestion => 'Soalan seterusnya';
+
+  @override
+  String get finishQuiz => 'Habiskan pelajaran';
+
+  @override
+  String get lessonFinished => 'Pelajaran selesai';
+
+  @override
+  String resultRight(int right, int total) {
+    return 'Anda menjawab $right daripada $total dengan betul pada cubaan pertama.';
+  }
+
+  @override
+  String get resultAllRight =>
+      'Semua jawapan betul pada cubaan pertama. Syabas.';
+
+  @override
+  String get resultNoQuiz => 'Syabas. Kemajuan anda telah disimpan.';
+
+  @override
+  String courseFinishedNote(String course) {
+    return 'Anda telah menamatkan $course.';
+  }
+
+  @override
+  String newBadge(String badge) {
+    return 'Lencana baharu: $badge';
+  }
+
+  @override
+  String get nextLesson => 'Pelajaran seterusnya';
+
+  @override
+  String get backToCourse => 'Kembali ke kursus';
+
+  @override
+  String get backToCourses => 'Kembali ke semua kursus';
+
+  @override
+  String get badgesIntro =>
+      'Anda memperoleh lencana untuk pelajaran pertama, untuk setiap kursus yang ditamatkan, dan untuk markah penuh.';
+
+  @override
+  String get badgesEarned => 'Diperoleh';
+
+  @override
+  String get badgesToEarn => 'Belum diperoleh';
+
+  @override
+  String badgeEarnedOn(String date) {
+    return 'Diperoleh pada $date';
+  }
+
+  @override
+  String get noBadgesYet =>
+      'Belum ada. Habiskan pelajaran pertama untuk memperolehnya.';
 }

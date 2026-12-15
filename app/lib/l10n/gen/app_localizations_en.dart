@@ -150,10 +150,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatItWillDo => 'What it will do';
 
   @override
-  String get plannedLearn =>
-      'Short, simple lessons on using your phone, WhatsApp and online banking, and on spotting scams.';
-
-  @override
   String get plannedScamCheck =>
       'Paste a message you are unsure about. Babushka explains whether it looks like a scam and what to do next.';
 
@@ -1738,4 +1734,182 @@ class AppLocalizationsEn extends AppLocalizations {
   String sharesList(String list) {
     return 'Shares: $list';
   }
+
+  @override
+  String get learnIntro =>
+      'Short lessons you can read or listen to. Take your time: you can stop and carry on whenever you like.';
+
+  @override
+  String get continueLearning => 'Carry on learning';
+
+  @override
+  String continueNext(String lesson) {
+    return 'Next: $lesson';
+  }
+
+  @override
+  String get myBadges => 'My badges';
+
+  @override
+  String badgesCount(int earned, int total) {
+    return '$earned of $total earned';
+  }
+
+  @override
+  String get coursesHeading => 'Courses';
+
+  @override
+  String courseNotStarted(int minutes) {
+    return 'Not started · about $minutes minutes';
+  }
+
+  @override
+  String lessonsDone(int done, int total) {
+    return '$done of $total lessons done';
+  }
+
+  @override
+  String get courseFinished => 'Finished';
+
+  @override
+  String get noCourses =>
+      'There are no courses yet. New ones will appear here.';
+
+  @override
+  String get courseLead => 'Course';
+
+  @override
+  String get startCourse => 'Start the first lesson';
+
+  @override
+  String continueWith(String lesson) {
+    return 'Continue: $lesson';
+  }
+
+  @override
+  String get readAgain => 'Read again from the start';
+
+  @override
+  String get lessonsHeading => 'Lessons';
+
+  @override
+  String get lessonDone => 'Done';
+
+  @override
+  String lessonDoneScore(int right, int total) {
+    return 'Done · $right of $total right first time';
+  }
+
+  @override
+  String get lessonUpNext => 'Up next';
+
+  @override
+  String get lessonNotYet => 'Not read yet';
+
+  @override
+  String get lessonGone => 'This lesson is no longer available.';
+
+  @override
+  String lessonOf(int number, int total) {
+    return 'Lesson $number of $total';
+  }
+
+  @override
+  String get readAloud => 'Read it to me';
+
+  @override
+  String get stopReading => 'Stop reading';
+
+  @override
+  String get noVoice =>
+      'This phone cannot read aloud in English. You can add a voice in the phone\'s Settings, under Text-to-speech.';
+
+  @override
+  String answerQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Answer $count questions',
+      one: 'Answer 1 question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finishLesson => 'I have finished this lesson';
+
+  @override
+  String questionOf(int number, int total) {
+    return 'Question $number of $total';
+  }
+
+  @override
+  String get quizRight => 'That\'s right';
+
+  @override
+  String get quizWrong => 'Not quite. Read this, then try another answer.';
+
+  @override
+  String get quizNotThis => 'Not this one';
+
+  @override
+  String get quizRightAnswer => 'Right answer';
+
+  @override
+  String get nextQuestion => 'Next question';
+
+  @override
+  String get finishQuiz => 'Finish the lesson';
+
+  @override
+  String get lessonFinished => 'Lesson done';
+
+  @override
+  String resultRight(int right, int total) {
+    return 'You got $right of $total right on the first try.';
+  }
+
+  @override
+  String get resultAllRight =>
+      'Every answer right on the first try. Well done.';
+
+  @override
+  String get resultNoQuiz => 'Well done. Your progress is saved.';
+
+  @override
+  String courseFinishedNote(String course) {
+    return 'You have finished $course.';
+  }
+
+  @override
+  String newBadge(String badge) {
+    return 'New badge: $badge';
+  }
+
+  @override
+  String get nextLesson => 'Next lesson';
+
+  @override
+  String get backToCourse => 'Back to the course';
+
+  @override
+  String get backToCourses => 'Back to all courses';
+
+  @override
+  String get badgesIntro =>
+      'You earn a badge for your first lesson, for each course you finish, and for full marks.';
+
+  @override
+  String get badgesEarned => 'Earned';
+
+  @override
+  String get badgesToEarn => 'Still to earn';
+
+  @override
+  String badgeEarnedOn(String date) {
+    return 'Earned on $date';
+  }
+
+  @override
+  String get noBadgesYet => 'None yet. Finish your first lesson to earn one.';
 }

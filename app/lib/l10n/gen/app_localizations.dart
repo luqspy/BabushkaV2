@@ -362,12 +362,6 @@ abstract class AppLocalizations {
   /// **'What it will do'**
   String get whatItWillDo;
 
-  /// No description provided for @plannedLearn.
-  ///
-  /// In en, this message translates to:
-  /// **'Short, simple lessons on using your phone, WhatsApp and online banking, and on spotting scams.'**
-  String get plannedLearn;
-
   /// No description provided for @plannedScamCheck.
   ///
   /// In en, this message translates to:
@@ -2935,6 +2929,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shares: {list}'**
   String sharesList(String list);
+
+  /// No description provided for @learnIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Short lessons you can read or listen to. Take your time: you can stop and carry on whenever you like.'**
+  String get learnIntro;
+
+  /// No description provided for @continueLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on learning'**
+  String get continueLearning;
+
+  /// No description provided for @continueNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {lesson}'**
+  String continueNext(String lesson);
+
+  /// No description provided for @myBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'My badges'**
+  String get myBadges;
+
+  /// No description provided for @badgesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned} of {total} earned'**
+  String badgesCount(int earned, int total);
+
+  /// No description provided for @coursesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses'**
+  String get coursesHeading;
+
+  /// No description provided for @courseNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started · about {minutes} minutes'**
+  String courseNotStarted(int minutes);
+
+  /// No description provided for @lessonsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} lessons done'**
+  String lessonsDone(int done, int total);
+
+  /// No description provided for @courseFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get courseFinished;
+
+  /// No description provided for @noCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no courses yet. New ones will appear here.'**
+  String get noCourses;
+
+  /// No description provided for @courseLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get courseLead;
+
+  /// No description provided for @startCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the first lesson'**
+  String get startCourse;
+
+  /// No description provided for @continueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue: {lesson}'**
+  String continueWith(String lesson);
+
+  /// No description provided for @readAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again from the start'**
+  String get readAgain;
+
+  /// No description provided for @lessonsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get lessonsHeading;
+
+  /// No description provided for @lessonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get lessonDone;
+
+  /// No description provided for @lessonDoneScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Done · {right} of {total} right first time'**
+  String lessonDoneScore(int right, int total);
+
+  /// No description provided for @lessonUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get lessonUpNext;
+
+  /// No description provided for @lessonNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read yet'**
+  String get lessonNotYet;
+
+  /// No description provided for @lessonGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This lesson is no longer available.'**
+  String get lessonGone;
+
+  /// No description provided for @lessonOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {number} of {total}'**
+  String lessonOf(int number, int total);
+
+  /// No description provided for @readAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it to me'**
+  String get readAloud;
+
+  /// No description provided for @stopReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop reading'**
+  String get stopReading;
+
+  /// No description provided for @noVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone cannot read aloud in English. You can add a voice in the phone\'s Settings, under Text-to-speech.'**
+  String get noVoice;
+
+  /// No description provided for @answerQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Answer 1 question} other{Answer {count} questions}}'**
+  String answerQuestions(int count);
+
+  /// No description provided for @finishLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'I have finished this lesson'**
+  String get finishLesson;
+
+  /// No description provided for @questionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number} of {total}'**
+  String questionOf(int number, int total);
+
+  /// No description provided for @quizRight.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s right'**
+  String get quizRight;
+
+  /// No description provided for @quizWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. Read this, then try another answer.'**
+  String get quizWrong;
+
+  /// No description provided for @quizNotThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this one'**
+  String get quizNotThis;
+
+  /// No description provided for @quizRightAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Right answer'**
+  String get quizRightAnswer;
+
+  /// No description provided for @nextQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get nextQuestion;
+
+  /// No description provided for @finishQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the lesson'**
+  String get finishQuiz;
+
+  /// No description provided for @lessonFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson done'**
+  String get lessonFinished;
+
+  /// No description provided for @resultRight.
+  ///
+  /// In en, this message translates to:
+  /// **'You got {right} of {total} right on the first try.'**
+  String resultRight(int right, int total);
+
+  /// No description provided for @resultAllRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Every answer right on the first try. Well done.'**
+  String get resultAllRight;
+
+  /// No description provided for @resultNoQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done. Your progress is saved.'**
+  String get resultNoQuiz;
+
+  /// No description provided for @courseFinishedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You have finished {course}.'**
+  String courseFinishedNote(String course);
+
+  /// No description provided for @newBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'New badge: {badge}'**
+  String newBadge(String badge);
+
+  /// No description provided for @nextLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson'**
+  String get nextLesson;
+
+  /// No description provided for @backToCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the course'**
+  String get backToCourse;
+
+  /// No description provided for @backToCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to all courses'**
+  String get backToCourses;
+
+  /// No description provided for @badgesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You earn a badge for your first lesson, for each course you finish, and for full marks.'**
+  String get badgesIntro;
+
+  /// No description provided for @badgesEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get badgesEarned;
+
+  /// No description provided for @badgesToEarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to earn'**
+  String get badgesToEarn;
+
+  /// No description provided for @badgeEarnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned on {date}'**
+  String badgeEarnedOn(String date);
+
+  /// No description provided for @noBadgesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet. Finish your first lesson to earn one.'**
+  String get noBadgesYet;
 }
 
 class _AppLocalizationsDelegate

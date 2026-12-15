@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'health_models.dart';
+import 'learning_models.dart';
 import 'location_models.dart';
 import 'models.dart';
 
@@ -124,6 +125,21 @@ abstract interface class Backend {
 
   /// Fires when anything in [fetchSeniorLocation] changes for [seniorId].
   Stream<void> locationChanges(String seniorId);
+
+  // ---------------------------------------------------------- Sprint 4 --
+  // Learning. Progress and badges are the senior's own: only they (and
+  // admins, for statistics) can read them, and only `complete_lesson()` can
+  // write them.
+
+  /// Published courses with their lessons and quizzes, plus the signed-in
+  /// senior's finished lessons, finished courses and badges.
+  Future<Learning> fetchLearning();
+
+  /// Senior only. Records a finished lesson. [firstAnswers] is the option
+  /// picked first for each question, in order (empty when it has none); the
+  /// server grades them, finishes the course if this was the last lesson and
+  /// awards any badges now earned.
+  Future<LessonResult> completeLesson(String lessonId, List<int> firstAnswers);
 }
 
 /// Null in preview builds without server details (see `Env.hasBackend`);
