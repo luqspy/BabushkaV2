@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:babushka/core/backend/backend.dart';
 import 'package:babushka/core/backend/health_models.dart';
+import 'package:babushka/core/backend/learning_models.dart';
 import 'package:babushka/core/backend/location_models.dart';
 import 'package:babushka/core/backend/models.dart';
 import 'package:babushka/core/models/user_role.dart';
@@ -714,6 +715,214 @@ class FakeBackend implements Backend {
 
   @override
   Stream<void> locationChanges(String seniorId) => _locationEvents.stream;
+
+  // ---------------------------------------------------------- Sprint 4 --
+  // Learning, with the same rules as complete_lesson() in the database.
+
+  final courses = <Course>[];
+  final badges = <LearningBadge>[];
+
+  /// Finished lessons and earned badges, per user.
+  final lessonsDone = <String, Map<String, LessonDone>>{};
+  final coursesDone = <String, Map<String, DateTime>>{};
+  final badgesEarned = <String, Map<String, DateTime>>{};
+
+  /// What each completeLesson() call sent, as 'lesson id:first answers'.
+  final completions = <String>[];
+
+  /// Fails the next fetchLearning() only (other calls carry on).
+  BackendError? failLearningLoad;
+
+  @override
+  Future<Learning> fetchLearning() async {
+    if (failLearningLoad case final error?) {
+      failLearningLoad = null;
+      throw BackendException(error);
+    }
+    final me = currentUserId!;
+    final earned = badgesEarned[me] ?? const {};
+    return Learning(
+      courses: List.of(courses),
+      done: Map.of(lessonsDone[me] ?? const {}),
+      finishedCourses: Map.of(coursesDone[me] ?? const {}),
+      badges: [
+        for (final b in badges)
+          LearningBadge(
+            slug: b.slug,
+            kind: b.kind,
+            icon: b.icon,
+            title: b.title,
+            description: b.description,
+            courseId: b.courseId,
+            earnedAt: earned[b.slug],
+          ),
+      ],
+    );
+  }
+
+  @override
+  Future<LessonResult> completeLesson(
+    String lessonId,
+    List<int> firstAnswers,
+  ) async {
+    _maybeFail();
+    final me = currentUserId!;
+    if (users[me]?.role != UserRole.senior) {
+      throw const BackendException(BackendError.unknown, 'seniors only');
+    }
+    final course = courses.firstWhere(
+      (c) => c.lessons.any((l) => l.id == lessonId),
+    );
+    final lesson = course.lessons.firstWhere((l) => l.id == lessonId);
+    final questions = lesson.questions;
+    if (firstAnswers.length != questions.length) {
+      throw const BackendException(BackendError.unknown, 'answer count');
+    }
+    completions.add('$lessonId:${firstAnswers.join(',')}');
+    var right = 0;
+    for (var i = 0; i < questions.length; i++) {
+      if (firstAnswers[i] == questions[i].correctIndex) right++;
+    }
+    final score = questions.isEmpty
+        ? null
+        : (100 * right / questions.length).round();
+
+    final done = lessonsDone.putIfAbsent(me, () => {});
+    final before = done[lessonId];
+    done[lessonId] = LessonDone(
+      completedAt: before?.completedAt ?? _now(),
+      score: [
+        ?before?.score,
+        ?score,
+      ].fold<int?>(null, (a, b) => a == null || b > a ? b : a),
+    );
+
+    final finished = coursesDone.putIfAbsent(me, () => {});
+    var courseFinished = false;
+    if (!finished.containsKey(course.id) &&
+        course.lessons.every((l) => done.containsKey(l.id))) {
+      finished[course.id] = _now();
+      courseFinished = true;
+    }
+
+    final earned = badgesEarned.putIfAbsent(me, () => {});
+    final newBadges = <String>[];
+    for (final b in badges) {
+      final now = switch (b.kind) {
+        BadgeKind.firstLesson => true,
+        BadgeKind.perfectQuiz => score == 100,
+        BadgeKind.course => finished.containsKey(b.courseId),
+        BadgeKind.allCourses =>
+          courses.isNotEmpty &&
+              courses.every((c) => finished.containsKey(c.id)),
+      };
+      if (now && !earned.containsKey(b.slug)) {
+        earned[b.slug] = _now();
+        newBadges.add(b.slug);
+      }
+    }
+    return LessonResult(
+      score: score,
+      right: right,
+      questions: questions.length,
+      courseFinished: courseFinished,
+      newBadges: newBadges,
+    );
+  }
+
+  /// Two short courses and their badges, in English and Malay, for tests.
+  void addSampleCourses() {
+    LocalText t(String en, [String? ms]) => LocalText({'en': en, 'ms': ?ms});
+    QuizQuestion q(String id, String prompt, List<String> options, int right) =>
+        QuizQuestion(
+          id: id,
+          prompt: t(prompt),
+          options: [for (final o in options) t(o)],
+          correctIndex: right,
+          explanation: t('Because $id.'),
+        );
+    courses.addAll([
+      Course(
+        id: 'scams',
+        minutes: 20,
+        icon: 'shield',
+        title: t('Staying safe from scams', 'Selamat daripada penipuan'),
+        summary: t('Spot scam calls.', 'Kenali panggilan penipuan.'),
+        lessons: [
+          Lesson(
+            id: 'scams-1',
+            courseId: 'scams',
+            position: 1,
+            title: t('How scammers trick people', 'Cara penipu memperdaya'),
+            body: t(
+              'Scammers pretend to be the **police**.\n\n'
+                  'Warning signs:\n- Rush\n- Secrecy\n\n'
+                  '1. Hang up.\n2. Call **997**.',
+              'Penipu menyamar sebagai **polis**.\n\n1. Letak telefon.',
+            ),
+            questions: [
+              q('q1', 'Police ask you to move money. What do you do?', [
+                'Transfer quickly',
+                'Hang up and call 997',
+              ], 1),
+              q('q2', 'Who can you tell your TAC?', ['Nobody', 'The bank'], 0),
+            ],
+          ),
+          Lesson(
+            id: 'scams-2',
+            courseId: 'scams',
+            position: 2,
+            title: t('What to do if it happens'),
+            body: t('Call 997 quickly.'),
+            questions: [
+              q('q3', 'Which number do you call?', ['997', '123'], 0),
+            ],
+          ),
+        ],
+      ),
+      Course(
+        id: 'phone',
+        minutes: 15,
+        icon: 'smartphone',
+        title: t('Getting to know your phone', 'Mengenali telefon anda'),
+        summary: t('Buttons and screens.', 'Butang dan skrin.'),
+        lessons: [
+          Lesson(
+            id: 'phone-1',
+            courseId: 'phone',
+            position: 1,
+            title: t('Turning your phone on'),
+            body: t('Hold the power button.'),
+          ),
+        ],
+      ),
+    ]);
+    LearningBadge badge(
+      String slug,
+      BadgeKind kind,
+      String title, {
+      String? course,
+    }) => LearningBadge(
+      slug: slug,
+      kind: kind,
+      icon: 'star',
+      title: t(title),
+      description: t('How to earn $title.'),
+      courseId: course,
+    );
+    badges.addAll([
+      badge('first-step', BadgeKind.firstLesson, 'First step'),
+      badge('scam-spotter', BadgeKind.course, 'Scam spotter', course: 'scams'),
+      badge(
+        'phone-explorer',
+        BadgeKind.course,
+        'Phone explorer',
+        course: 'phone',
+      ),
+      badge('full-marks', BadgeKind.perfectQuiz, 'Full marks'),
+      badge('digital-champion', BadgeKind.allCourses, 'Digital champion'),
+    ]);
+  }
 }
 
 class FakeUser {

@@ -58,7 +58,7 @@ select is((select count(*)::int from public.medications), 0,
   'unlinked caregiver sees no medications');
 select is((select count(*)::int from public.profiles where id = '11111111-1111-4111-8111-111111111111'), 0,
   'unlinked caregiver cannot see the senior''s profile');
-select is((select count(*)::int from public.courses), 4,
+select is((select count(*)::int from public.courses), 6,
   'any signed-in user sees published courses');
 
 -- Senior revokes health sharing -------------------------------------------------

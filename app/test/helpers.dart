@@ -9,9 +9,11 @@ import 'package:babushka/core/clock.dart';
 import 'package:babushka/core/location/location_service.dart';
 import 'package:babushka/core/reminders/reminders.dart';
 import 'package:babushka/core/settings/settings_controller.dart';
+import 'package:babushka/core/speech/speaker.dart';
 
 import 'fake_location.dart';
 import 'fake_reminders.dart';
+import 'fake_speaker.dart';
 
 /// Pumps the full app with in-memory preferences on a phone-sized screen.
 Future<ProviderContainer> pumpApp(
@@ -23,6 +25,7 @@ Future<ProviderContainer> pumpApp(
   TextSize? textSize,
   Reminders? reminders,
   LocationService? location,
+  Speaker? speaker,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
@@ -42,6 +45,8 @@ Future<ProviderContainer> pumpApp(
       remindersProvider.overrideWithValue(reminders ?? FakeReminders()),
       // Nor the real GPS.
       locationServiceProvider.overrideWithValue(location ?? FakeLocation()),
+      // Nor the phone's voice.
+      speakerProvider.overrideWithValue(speaker ?? FakeSpeaker()),
     ],
   );
   addTearDown(container.dispose);

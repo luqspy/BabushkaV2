@@ -173,18 +173,18 @@ void main() {
       await pumpApp(tester);
       await openSeniorHome(tester);
 
-      await reveal(tester, find.text('Learn'));
-      await tester.tap(find.text('Learn'));
+      await reveal(tester, find.text('Family chat'));
+      await tester.tap(find.text('Family chat'));
       await tester.pumpAndSettle();
       expect(find.text('Not ready yet'), findsOneWidget);
-      expect(find.textContaining('planned for Sprint 4'), findsOneWidget);
-      expect(find.textContaining('spotting scams'), findsOneWidget);
+      expect(find.textContaining('planned for Sprint 6'), findsOneWidget);
+      expect(find.textContaining('friendly groups'), findsOneWidget);
 
       // Big labelled Back button at the bottom.
       await tester.tap(find.text('Back').last);
       await tester.pumpAndSettle();
       // Back on home, at the same scroll position as before.
-      expect(find.text('Learn'), findsOneWidget);
+      expect(find.text('Family chat'), findsOneWidget);
       expect(find.text('Not ready yet'), findsNothing);
     });
   });
