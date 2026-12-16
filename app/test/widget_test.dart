@@ -70,13 +70,14 @@ void main() {
         expect(find.text(label), findsOneWidget, reason: label);
       }
 
+      // The AI friend is real since Sprint 5; this preview has no server.
       await tester.tap(find.text('AI friend'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('friendly AI to chat with'), findsOneWidget);
+      expect(find.text('Needs an account'), findsOneWidget);
       await tester.tap(find.text('Back').first);
       await tester.pumpAndSettle();
 
-      // Reminders are real since Sprint 2; this preview has no server.
+      // Reminders are real since Sprint 2.
       await tester.tap(find.text('Reminders'));
       await tester.pumpAndSettle();
       expect(find.text('Needs an account'), findsOneWidget);

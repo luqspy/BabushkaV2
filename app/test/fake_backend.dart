@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:babushka/core/backend/ai_models.dart';
 import 'package:babushka/core/backend/backend.dart';
 import 'package:babushka/core/backend/health_models.dart';
 import 'package:babushka/core/backend/learning_models.dart';
@@ -12,7 +13,7 @@ import 'package:babushka/features/location/location_logic.dart';
 /// database (only seniors make codes, only caregivers redeem them, codes
 /// expire after 15 minutes, a used code cannot be reused), so flows can be
 /// tested end to end without a server.
-class FakeBackend implements Backend {
+class FakeBackend with FakeAi implements Backend {
   FakeBackend({this.smsIsDemo = true, DateTime Function()? now})
     : _now = now ?? DateTime.now;
 
@@ -178,10 +179,13 @@ class FakeBackend implements Backend {
   }
 
   @override
-  Future<bool> hasAcceptedTerms() async {
+  Future<bool> hasAcceptedTerms() => hasConsent(ConsentType.terms);
+
+  @override
+  Future<bool> hasConsent(ConsentType type) async {
     _maybeFail();
     final answers = consents.where(
-      (c) => c.$1 == currentUserId && c.$2 == ConsentType.terms,
+      (c) => c.$1 == currentUserId && c.$2 == type,
     );
     return answers.isNotEmpty && answers.last.$3;
   }
@@ -368,6 +372,14 @@ class FakeBackend implements Backend {
       openSos: alerts
           ? sosEvents
                 .where((e) => e.seniorId == seniorId && e.isOpen)
+                .firstOrNull
+          : null,
+      openSupport: alerts || seniorId == currentUserId
+          ? supportAlerts
+                .where(
+                  (a) =>
+                      a.seniorId == seniorId && !resolvedSupport.contains(a.id),
+                )
                 .firstOrNull
           : null,
     );
@@ -923,6 +935,182 @@ class FakeBackend implements Backend {
       badge('digital-champion', BadgeKind.allCourses, 'Digital champion'),
     ]);
   }
+
+  // ------------------------------------------------------------ Sprint 5 --
+
+  Future<void> _aiGate(String mode, String text, String language) async {
+    final hold = aiHold;
+    if (hold != null) await hold.future;
+    final fail = failAiNext;
+    if (fail != null) {
+      failAiNext = null;
+      throw fail;
+    }
+    if (me.role != UserRole.senior) throw const AiException(AiProblem.failed);
+    if (!await hasConsent(ConsentType.aiChat)) {
+      throw const AiException(AiProblem.noConsent);
+    }
+    final max = FakeAi.maxLengths[mode]!;
+    if (text.trim().length > max) {
+      throw AiException(AiProblem.tooLong, maxLength: max);
+    }
+    aiRequests.add('$mode|$language|${text.trim()}');
+  }
+
+  bool _crisis(String mode, String text) =>
+      mode != 'scam_check' && text.toLowerCase().contains('want to die');
+
+  List<String> _raiseSupport() {
+    if (!supportAlerts.any(
+      (a) => a.seniorId == currentUserId && !resolvedSupport.contains(a.id),
+    )) {
+      supportAlerts.add(
+        SupportAlert(
+          id: 'support-${_nextId++}',
+          seniorId: currentUserId!,
+          createdAt: _now(),
+        ),
+      );
+      _changed();
+    }
+    return [
+      for (final l in links)
+        if (l.seniorId == currentUserId && l.canReceiveAlerts)
+          users[l.caregiverId]!.name,
+    ];
+  }
+
+  void _addChat(String text, String reply) {
+    final chat = chats.putIfAbsent(currentUserId!, () => []);
+    chat
+      ..add(
+        ChatMessage(id: _nextId++, fromSenior: true, text: text, at: _now()),
+      )
+      ..add(
+        ChatMessage(id: _nextId++, fromSenior: false, text: reply, at: _now()),
+      );
+  }
+
+  @override
+  Future<List<ChatMessage>> fetchCompanionChat() async {
+    _maybeFail();
+    return [...?chats[currentUserId]];
+  }
+
+  @override
+  Future<AiReply> sendToCompanion(
+    String text, {
+    required String language,
+  }) async {
+    await _aiGate('companion', text, language);
+    final t = text.trim();
+    if (_crisis('companion', t)) {
+      _addChat(t, FakeAi.crisisReply);
+      return AiReply(
+        text: FakeAi.crisisReply,
+        support: true,
+        alerted: _raiseSupport(),
+      );
+    }
+    if (!aiConfigured) throw const AiException(AiProblem.notConfigured);
+    final reply = companionReply(t);
+    _addChat(t, reply);
+    return AiReply(text: reply);
+  }
+
+  @override
+  Future<void> clearCompanionChat() async {
+    _maybeFail();
+    chats.remove(currentUserId);
+  }
+
+  @override
+  Future<ScamResult> checkScam(String text, {required String language}) async {
+    await _aiGate('scam_check', text, language);
+    if (!aiConfigured) throw const AiException(AiProblem.notConfigured);
+    return scamResult;
+  }
+
+  @override
+  Future<AiReply> askCourseHelper(
+    String lessonId,
+    String question, {
+    required List<HelperTurn> history,
+    required String language,
+  }) async {
+    await _aiGate('course_helper', question, language);
+    helperRequests.add('$lessonId|${question.trim()}|${history.length}');
+    if (_crisis('course_helper', question)) {
+      return AiReply(
+        text: FakeAi.crisisReply,
+        support: true,
+        alerted: _raiseSupport(),
+      );
+    }
+    if (!aiConfigured) throw const AiException(AiProblem.notConfigured);
+    return AiReply(text: helperAnswer(question.trim()));
+  }
+
+  @override
+  Future<void> resolveSupportAlert(String alertId) async {
+    _maybeFail();
+    final a = supportAlerts.firstWhere((a) => a.id == alertId);
+    // Only a linked caregiver who gets alerts, like resolve_support_alert().
+    final linked = links.any(
+      (l) =>
+          l.seniorId == a.seniorId &&
+          l.caregiverId == currentUserId &&
+          l.canReceiveAlerts,
+    );
+    if (resolvedSupport.contains(alertId) || !linked) {
+      throw const BackendException(BackendError.unknown);
+    }
+    resolvedSupport.add(alertId);
+    _changed();
+  }
+}
+
+/// Sprint 5: the AI features, scripted. Mirrors the Edge Function's checks
+/// (senior, consent, length, crisis words, configured key).
+mixin FakeAi {
+  /// Per senior, oldest first.
+  final chats = <String, List<ChatMessage>>{};
+
+  /// Every request: 'mode|language|text'.
+  final aiRequests = <String>[];
+
+  /// Course helper requests: 'lessonId|question|earlier turns'.
+  final helperRequests = <String>[];
+
+  /// Raised alerts; ids of the resolved ones.
+  final supportAlerts = <SupportAlert>[];
+  final resolvedSupport = <String>{};
+
+  /// False until a key is "set" (the server answers not_configured).
+  var aiConfigured = true;
+
+  /// The next AI call fails with this.
+  AiException? failAiNext;
+
+  /// Holds AI answers until completed, to see the "writing" state.
+  Completer<void>? aiHold;
+
+  String Function(String text) companionReply = (text) => 'Reply to: $text';
+  String Function(String question) helperAnswer = (q) =>
+      'Open Settings, then tap Display.';
+  ScamResult scamResult = const ScamResult(
+    verdict: ScamVerdict.likelyScam,
+    reasons: ['It asks you to move money to a "safe account".'],
+    advice: 'Do not reply. Call your bank on the number on your card.',
+  );
+
+  static const maxLengths = {
+    'companion': 1000,
+    'scam_check': 4000,
+    'course_helper': 1000,
+  };
+  static const crisisReply =
+      'Befrienders is free and open 24 hours on 03-7627 2929.';
 }
 
 class FakeUser {
