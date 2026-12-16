@@ -19,6 +19,7 @@ import '../health/health_logic.dart';
 import '../health/health_providers.dart';
 import '../location/location_providers.dart';
 import '../location/location_section.dart';
+import '../ai/support_alert.dart';
 import 'remove_link_dialog.dart';
 
 /// Finds the caregiver's link to [seniorId] and builds [page] with it, or a
@@ -211,6 +212,11 @@ class _Summary extends ConsumerWidget {
           _SosCard(link: link, sos: sos),
           const SizedBox(height: AppTokens.gap * 1.5),
         ],
+        if (link.canReceiveAlerts)
+          if (health.value?.openSupport case final alert?) ...[
+            SupportAlertCard(link: link, alert: alert),
+            const SizedBox(height: AppTokens.gap * 1.5),
+          ],
         section(
           Icons.waving_hand_rounded,
           BadgeTone.amber,

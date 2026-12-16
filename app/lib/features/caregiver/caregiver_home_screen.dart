@@ -16,6 +16,7 @@ import '../../core/widgets/illustration.dart';
 import '../../core/widgets/info_panel.dart';
 import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../ai/support_alert.dart';
 import '../health/health_format.dart';
 import '../health/health_providers.dart';
 import '../location/location_format.dart';
@@ -35,6 +36,7 @@ class CaregiverHomeScreen extends ConsumerWidget {
     final links = ref.watch(linksProvider);
     for (final link in links.value ?? const <Link>[]) {
       _alertOnNewSos(context, ref, link);
+      _alertOnSupport(context, ref, link);
       _alertOnZoneEvent(context, ref, link);
     }
 
@@ -43,6 +45,7 @@ class CaregiverHomeScreen extends ConsumerWidget {
         title: l10n.caregiverGreeting,
         children: [
           for (final link in value) _SosBanner(link: link),
+          for (final link in value) SupportBanner(link: link),
           for (final link in value) _AwayBanner(link: link),
           for (final link in value) ...[
             _SeniorCard(link: link),
@@ -100,6 +103,29 @@ void _alertOnNewSos(BuildContext context, WidgetRef ref, Link link) {
           payload: {'kind': 'sos', 'seniorId': link.seniorId},
           labels: ref.read(reminderLabelsProvider),
           urgent: true,
+        );
+  });
+}
+
+/// While the app is open, a new "may need support" alert (Sprint 5) also
+/// shows a notification, like the SOS (but without the urgent sound).
+void _alertOnSupport(BuildContext context, WidgetRef ref, Link link) {
+  if (!link.canReceiveAlerts) return;
+  ref.listen(seniorHealthProvider(link.seniorId), (before, after) {
+    final was = before?.value;
+    final alert = after.value?.openSupport;
+    if (was == null || alert == null || was.openSupport?.id == alert.id) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    HapticFeedback.heavyImpact();
+    ref
+        .read(remindersProvider)
+        .showNow(
+          title: l10n.supportAlertTitle(link.otherName),
+          body: l10n.supportAlertBody(clockText(context, alert.createdAt)),
+          payload: {'kind': 'support', 'seniorId': link.seniorId},
+          labels: ref.read(reminderLabelsProvider),
         );
   });
 }
