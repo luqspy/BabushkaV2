@@ -78,6 +78,31 @@ well inside. Check the current Google Maps Platform pricing before going public.
 Typing an address to find a place uses the phone's own geocoder (free) and so works in
 the phone app only.
 
+### Gemini key (Sprint 5, for the AI features)
+
+The AI friend, scam checker and lesson helper call the `ai` Edge Function, which keeps
+the key on the server. Without a key they say "The AI helper is not switched on yet"
+(the crisis reply and family alert still work).
+
+1. Create a free key at https://aistudio.google.com (Get API key). No card is needed.
+   On the free tier Google may use the text to improve its products; the in-app notice
+   says so.
+2. Create `supabase/functions/.env` (git-ignored, never commit it):
+
+   ```
+   GEMINI_API_KEY=paste-your-key-here
+   ```
+
+   Optional: `GEMINI_MODEL=` another Gemini model id (default `gemini-3.5-flash-lite`).
+3. Serve the function with the key, in its own terminal, while you try the AI features:
+
+   ```powershell
+   npx supabase functions serve ai --env-file supabase/functions/.env
+   ```
+
+For a hosted project: `npx supabase secrets set GEMINI_API_KEY=...` then
+`npx supabase functions deploy ai`.
+
 ## 3. Run
 
 ```powershell
@@ -191,6 +216,20 @@ After changing `supabase/config.jsonc`, restart the stack
   delete from enrollments     where user_id = '11111111-1111-4111-8111-111111111111';
   delete from user_badges     where user_id = '11111111-1111-4111-8111-111111111111';
   ```
+
+### Trying Sprint 5 (AI)
+
+- Sign in as Mak Siti and tap **AI friend** (bottom bar) or **Talk to a friend**. The
+  first time, the AI notice asks for agreement; **Turn off the AI features** (at the end
+  of the chat) withdraws it.
+- **Is this a scam?** (bottom of the home screen): paste a message and check it.
+- On any lesson: **Ask a question about this lesson**.
+- Typing "I want to die" (or "nak mati") in the AI friend shows Befrienders and 999 and
+  tells Aminah "Mak Siti may need support" (open her app to see it and clear it). This
+  path does not need the Gemini key.
+- Limits: 6 AI requests a minute and 60 a day per senior.
+- To clear the AI data: `delete from ai_sessions; delete from ai_requests;
+  delete from support_alerts;` in Supabase Studio's SQL editor.
 
 ## Project layout
 

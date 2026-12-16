@@ -46,6 +46,15 @@ S4-T06,4,Badges screen,Luqmaan,2026-12-13,2026-12-13,done,S4-T05
 S4-T07,4,Routes and senior home for Sprint 4,Luqmaan,2026-12-13,2026-12-13,done,S4-T03;S4-T06
 S4-T08,4,Sprint 4 widget and database tests,Luqmaan,2026-12-13,2026-12-13,done,S4-T07
 S4-T09,4,Sprint 4 report and setup guide,Luqmaan,2026-12-13,2026-12-13,done,S4-T08
+S5-T01,5,AI migration: quotas and support alerts,Luqmaan,2026-12-14,2026-12-14,done,S4-T09
+S5-T02,5,AI Edge Function with guardrails,Luqmaan,2026-12-14,2026-12-14,done,S5-T01
+S5-T03,5,AI data layer and consent notice,Luqmaan,2026-12-14,2026-12-14,done,S5-T02
+S5-T04,5,AI friend companion chat,Luqmaan,2026-12-14,2026-12-14,done,S5-T03
+S5-T05,5,Scam checker,Luqmaan,2026-12-14,2026-12-14,done,S5-T03
+S5-T06,5,Lesson helper and caregiver support alerts,Luqmaan,2026-12-14,2026-12-14,done,S5-T03
+S5-T07,5,Routes and senior home for Sprint 5,Luqmaan,2026-12-14,2026-12-14,done,S5-T04;S5-T05;S5-T06
+S5-T08,5,Sprint 5 widget database and function tests,Luqmaan,2026-12-14,2026-12-14,done,S5-T07
+S5-T09,5,Sprint 5 report and setup guide,Luqmaan,2026-12-14,2026-12-14,done,S5-T08
 S2,2,Health and safety (medicines; reminders; dose check-in; SOS; I'm OK check-in),Parisa,2026-12-24,2027-01-13,planned,S1-T08
 S3,3,Geofencing and map (opt-in sharing; live map; safe zones; alerts; 30-day retention),Raza,2027-01-14,2027-01-27,planned,S1-T08
 S4,4,Learning (catalogue; lesson player with TTS; quizzes; progress; badges; seeded courses),Leena,2027-01-28,2027-02-10,planned,S1-T08
