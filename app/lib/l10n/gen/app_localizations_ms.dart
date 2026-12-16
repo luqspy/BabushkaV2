@@ -150,14 +150,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get whatItWillDo => 'Apa fungsinya';
 
   @override
-  String get plannedScamCheck =>
-      'Tampal mesej yang anda ragui. Babushka menerangkan sama ada ia kelihatan seperti penipuan dan apa yang perlu dibuat.';
-
-  @override
-  String get plannedCompanion =>
-      'Kawan AI yang mesra untuk berbual apabila anda rasa sunyi. Ia tidak memberi nasihat perubatan.';
-
-  @override
   String get plannedFamilyChat =>
       'Hantar mesej kepada keluarga anda, dan sertai kumpulan mesra bersama ahli Babushka yang lain.';
 
@@ -1916,4 +1908,245 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get noBadgesYet =>
       'Belum ada. Habiskan pelajaran pertama untuk memperolehnya.';
+
+  @override
+  String get aiNotice =>
+      'Saya program komputer, bukan manusia. Saya tidak boleh memberi nasihat perubatan. Dalam kecemasan, tekan SOS.';
+
+  @override
+  String get companionStarters => 'Tidak pasti mahu cakap apa? Tekan satu:';
+
+  @override
+  String get starterLonely => 'Saya rasa sunyi hari ini';
+
+  @override
+  String get starterCheerful => 'Ceritakan sesuatu yang menggembirakan';
+
+  @override
+  String get starterPlan => 'Bantu saya merancang hari saya';
+
+  @override
+  String get starterMemories => 'Mari berbual tentang zaman dahulu';
+
+  @override
+  String get chatYou => 'Anda';
+
+  @override
+  String get messageLabel => 'Mesej anda';
+
+  @override
+  String get send => 'Hantar';
+
+  @override
+  String get aiWriting => 'Kawan AI anda sedang menulis…';
+
+  @override
+  String get messageEmpty => 'Sila tulis mesej dahulu.';
+
+  @override
+  String get deleteChat => 'Padam perbualan ini';
+
+  @override
+  String get deleteChatTitle => 'Padam perbualan anda dengan kawan AI?';
+
+  @override
+  String get deleteChatBody =>
+      'Semua mesej akan dibuang. Ini tidak boleh dibatalkan.';
+
+  @override
+  String get deleteAction => 'Padam';
+
+  @override
+  String get maskedNote =>
+      'Kami menyembunyikan nombor yang kelihatan seperti nombor IC atau kad. Jangan sekali-kali kongsikannya.';
+
+  @override
+  String get supportTitle => 'Anda tidak keseorangan';
+
+  @override
+  String get supportBody =>
+      'Befrienders adalah percuma, sulit dan dibuka 24 jam. Anda boleh bercakap tentang apa sahaja.';
+
+  @override
+  String get callBefrienders => 'Hubungi Befrienders 03-7627 2929';
+
+  @override
+  String get call999 => 'Hubungi 999 (kecemasan)';
+
+  @override
+  String supportAlerted(String names) {
+    return 'Kami telah memberitahu $names bahawa anda mungkin memerlukan sokongan. Mereka tidak ditunjukkan apa yang anda tulis.';
+  }
+
+  @override
+  String get aiNotConfigured =>
+      'Pembantu AI belum dihidupkan. Sila cuba lagi kemudian.';
+
+  @override
+  String aiWaitMinutes(int minutes) {
+    return 'Anda telah banyak bertanya sebentar tadi. Sila tunggu $minutes minit dan cuba lagi.';
+  }
+
+  @override
+  String get aiWaitTomorrow =>
+      'Anda telah banyak menggunakan AI hari ini. Sila cuba lagi esok.';
+
+  @override
+  String aiTooLong(int max) {
+    return 'Ini terlalu panjang. Sila pendekkan kepada kurang daripada $max huruf.';
+  }
+
+  @override
+  String get aiBlocked =>
+      'AI tidak dapat menjawabnya. Sila cuba tanya dengan cara lain.';
+
+  @override
+  String get aiFailed =>
+      'AI tidak menjawab sekarang. Sila cuba lagi dalam beberapa minit.';
+
+  @override
+  String get aiConsentTitle => 'Sebelum anda menggunakan AI';
+
+  @override
+  String get aiConsentLead =>
+      'Kawan AI, penyemak penipuan dan pembantu pelajaran menggunakan kecerdasan buatan (AI).';
+
+  @override
+  String get aiConsentPoint1 =>
+      'Ia program komputer, bukan manusia, dan boleh membuat kesilapan. Ia tidak memberi nasihat perubatan.';
+
+  @override
+  String get aiConsentPoint2 =>
+      'Apa yang anda taip dihantar kepada AI Gemini milik Google untuk menulis jawapan. Google mungkin menggunakannya untuk menambah baik perkhidmatannya, jadi jangan sekali-kali taip nombor IC, bank atau kad, atau kata laluan anda.';
+
+  @override
+  String get aiConsentPoint3 =>
+      'Perbualan dengan kawan AI disimpan supaya anda boleh menyambungnya kemudian, dan anda boleh memadamnya bila-bila masa. Jika anda menulis sesuatu yang kedengaran seperti anda dalam bahaya, keluarga yang menerima amaran anda akan diberitahu bahawa anda mungkin memerlukan sokongan, tetapi bukan apa yang anda tulis.';
+
+  @override
+  String get aiTurnOff => 'Matikan ciri AI';
+
+  @override
+  String get aiTurnOffTitle => 'Matikan ciri AI?';
+
+  @override
+  String get aiTurnOffBody =>
+      'Kawan AI, penyemak penipuan dan pembantu pelajaran akan bertanya sekali lagi sebelum anda boleh menggunakannya. Perbualan yang disimpan kekal sehingga anda memadamnya.';
+
+  @override
+  String get aiTurnOffConfirm => 'Matikan';
+
+  @override
+  String get scamIntro =>
+      'Salin mesej yang anda terima dan tampal di sini. Anda juga boleh menaip apa yang pemanggil beritahu anda.';
+
+  @override
+  String get scamMessageLabel => 'Mesej itu';
+
+  @override
+  String get paste => 'Tampal';
+
+  @override
+  String get pasteEmpty =>
+      'Tiada apa yang disalin. Salin mesej dahulu, atau taipkannya.';
+
+  @override
+  String get checkMessage => 'Semak mesej ini';
+
+  @override
+  String get scamLikely => 'Kemungkinan besar penipuan';
+
+  @override
+  String get scamSuspicious => 'Berhati-hati: ini kelihatan mencurigakan';
+
+  @override
+  String get scamNoSigns => 'Tiada tanda amaran yang jelas';
+
+  @override
+  String get scamNoSignsNote =>
+      'Ini tidak membuktikan ia selamat. Jika ia meminta wang atau kod, semak dengan orang atau syarikat itu menggunakan nombor yang anda sudah tahu.';
+
+  @override
+  String get scamWhy => 'Sebab';
+
+  @override
+  String get scamWhatToDo => 'Apa yang perlu dibuat';
+
+  @override
+  String get scamIfLost =>
+      'Jika anda sudah memberi wang, kod atau butiran bank: hubungi bank anda sekarang, kemudian Pusat Respons Scam Kebangsaan di 997 (8 pagi hingga 8 malam, setiap hari).';
+
+  @override
+  String get call997 => 'Hubungi 997';
+
+  @override
+  String get checkAnother => 'Semak mesej lain';
+
+  @override
+  String get scamAiNote =>
+      'Disemak oleh AI, yang boleh membuat kesilapan. Jika ragu-ragu, jangan balas, dan tanya keluarga anda.';
+
+  @override
+  String get askAboutLesson => 'Tanya soalan tentang pelajaran ini';
+
+  @override
+  String get helperTitle => 'Tanya tentang pelajaran ini';
+
+  @override
+  String helperIntro(String lesson) {
+    return 'Tanya apa sahaja tentang \"$lesson\", atau cara melakukannya di telefon anda. Jawapan datang daripada AI, yang boleh membuat kesilapan.';
+  }
+
+  @override
+  String get questionLabel => 'Soalan anda';
+
+  @override
+  String get questionExample => 'Contoh: Bagaimana mahu besarkan tulisan?';
+
+  @override
+  String get ask => 'Tanya';
+
+  @override
+  String get aiThinking => 'Sedang mencari jawapan…';
+
+  @override
+  String get questionEmpty => 'Sila tulis soalan dahulu.';
+
+  @override
+  String get youAsked => 'Anda bertanya';
+
+  @override
+  String get backToLesson => 'Kembali ke pelajaran';
+
+  @override
+  String supportAlertTitle(String name) {
+    return '$name mungkin memerlukan sokongan';
+  }
+
+  @override
+  String supportAlertBody(String time) {
+    return 'Pada $time, satu mesej kepada kawan AI kedengaran sangat sedih. Sila hubungi mereka.';
+  }
+
+  @override
+  String supportPrivate(String name) {
+    return 'Anda tidak ditunjukkan apa yang $name tulis.';
+  }
+
+  @override
+  String supportResolve(String name) {
+    return 'Saya sudah bertanya khabar $name';
+  }
+
+  @override
+  String supportResolveTitle(String name) {
+    return 'Sudahkah anda bercakap dengan $name?';
+  }
+
+  @override
+  String get supportResolveBody =>
+      'Ini membuang amaran untuk semua ahli keluarga yang menerima amaran.';
+
+  @override
+  String get supportResolveConfirm => 'Ya, buang amaran';
 }

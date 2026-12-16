@@ -150,14 +150,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatItWillDo => 'What it will do';
 
   @override
-  String get plannedScamCheck =>
-      'Paste a message you are unsure about. Babushka explains whether it looks like a scam and what to do next.';
-
-  @override
-  String get plannedCompanion =>
-      'A friendly AI to chat with when you feel lonely. It does not give medical advice.';
-
-  @override
   String get plannedFamilyChat =>
       'Send messages to your family, and join friendly groups with other Babushka members.';
 
@@ -1912,4 +1904,251 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noBadgesYet => 'None yet. Finish your first lesson to earn one.';
+
+  @override
+  String get aiNotice =>
+      'I am a computer program, not a person. I cannot give medical advice. In an emergency, press SOS.';
+
+  @override
+  String get companionStarters => 'Not sure what to say? Tap one:';
+
+  @override
+  String get starterLonely => 'I feel lonely today';
+
+  @override
+  String get starterCheerful => 'Tell me something cheerful';
+
+  @override
+  String get starterPlan => 'Help me plan my day';
+
+  @override
+  String get starterMemories => 'Let\'s talk about the old days';
+
+  @override
+  String get chatYou => 'You';
+
+  @override
+  String get messageLabel => 'Your message';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get aiWriting => 'Your AI friend is writing…';
+
+  @override
+  String get messageEmpty => 'Please write a message first.';
+
+  @override
+  String get deleteChat => 'Delete this chat';
+
+  @override
+  String get deleteChatTitle => 'Delete your chat with your AI friend?';
+
+  @override
+  String get deleteChatBody =>
+      'All the messages will be removed. This cannot be undone.';
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String get maskedNote =>
+      'We hid a number that looked like an IC or card number. Please never share these.';
+
+  @override
+  String get supportTitle => 'You are not alone';
+
+  @override
+  String get supportBody =>
+      'Befrienders is free, private and open 24 hours. You can talk to them about anything.';
+
+  @override
+  String get callBefrienders => 'Call Befrienders 03-7627 2929';
+
+  @override
+  String get call999 => 'Call 999 (emergency)';
+
+  @override
+  String supportAlerted(String names) {
+    return 'We let $names know you may need support. They were not shown what you wrote.';
+  }
+
+  @override
+  String get aiNotConfigured =>
+      'The AI helper is not switched on yet. Please try again later.';
+
+  @override
+  String aiWaitMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return 'You have asked a lot just now. Please wait $_temp0 and try again.';
+  }
+
+  @override
+  String get aiWaitTomorrow =>
+      'You have used the AI a lot today. Please try again tomorrow.';
+
+  @override
+  String aiTooLong(int max) {
+    return 'This is too long. Please make it shorter than $max letters.';
+  }
+
+  @override
+  String get aiBlocked =>
+      'The AI could not answer that. Please try asking in another way.';
+
+  @override
+  String get aiFailed =>
+      'The AI is not answering right now. Please try again in a few minutes.';
+
+  @override
+  String get aiConsentTitle => 'Before you use the AI';
+
+  @override
+  String get aiConsentLead =>
+      'Your AI friend, the scam checker and the lesson helper use artificial intelligence (AI).';
+
+  @override
+  String get aiConsentPoint1 =>
+      'They are computer programs, not people, and they can make mistakes. They do not give medical advice.';
+
+  @override
+  String get aiConsentPoint2 =>
+      'What you type is sent to Google\'s Gemini AI to write the answer. Google may use it to improve its services, so never type your IC, bank or card numbers, or passwords.';
+
+  @override
+  String get aiConsentPoint3 =>
+      'Your chat with your AI friend is kept so you can carry on later, and you can delete it at any time. If you write something that sounds like you are in danger, your family who get your alerts are told you may need support, but not what you wrote.';
+
+  @override
+  String get aiTurnOff => 'Turn off the AI features';
+
+  @override
+  String get aiTurnOffTitle => 'Turn off the AI features?';
+
+  @override
+  String get aiTurnOffBody =>
+      'Your AI friend, the scam checker and the lesson helper will ask you again before you can use them. Your saved chat stays until you delete it.';
+
+  @override
+  String get aiTurnOffConfirm => 'Turn off';
+
+  @override
+  String get scamIntro =>
+      'Copy the message you got and paste it here. You can also type what a caller told you.';
+
+  @override
+  String get scamMessageLabel => 'The message';
+
+  @override
+  String get paste => 'Paste';
+
+  @override
+  String get pasteEmpty =>
+      'Nothing has been copied. Copy the message first, or type it.';
+
+  @override
+  String get checkMessage => 'Check this message';
+
+  @override
+  String get scamLikely => 'Likely a scam';
+
+  @override
+  String get scamSuspicious => 'Be careful: this looks suspicious';
+
+  @override
+  String get scamNoSigns => 'No clear warning signs';
+
+  @override
+  String get scamNoSignsNote =>
+      'This does not prove it is safe. If it asks for money or codes, check with the person or company using a number you already know.';
+
+  @override
+  String get scamWhy => 'Why';
+
+  @override
+  String get scamWhatToDo => 'What to do';
+
+  @override
+  String get scamIfLost =>
+      'If you already gave money, codes or bank details: call your bank now, then the National Scam Response Centre on 997 (8 am to 8 pm, every day).';
+
+  @override
+  String get call997 => 'Call 997';
+
+  @override
+  String get checkAnother => 'Check another message';
+
+  @override
+  String get scamAiNote =>
+      'Checked by AI, which can make mistakes. When in doubt, do not reply, and ask your family.';
+
+  @override
+  String get askAboutLesson => 'Ask a question about this lesson';
+
+  @override
+  String get helperTitle => 'Ask about this lesson';
+
+  @override
+  String helperIntro(String lesson) {
+    return 'Ask anything about \"$lesson\", or about doing it on your phone. The answers come from AI, which can make mistakes.';
+  }
+
+  @override
+  String get questionLabel => 'Your question';
+
+  @override
+  String get questionExample => 'For example: How do I make the text bigger?';
+
+  @override
+  String get ask => 'Ask';
+
+  @override
+  String get aiThinking => 'Finding an answer…';
+
+  @override
+  String get questionEmpty => 'Please write a question first.';
+
+  @override
+  String get youAsked => 'You asked';
+
+  @override
+  String get backToLesson => 'Back to the lesson';
+
+  @override
+  String supportAlertTitle(String name) {
+    return '$name may need support';
+  }
+
+  @override
+  String supportAlertBody(String time) {
+    return 'At $time, a message to the AI friend sounded very upset. Please give them a call.';
+  }
+
+  @override
+  String supportPrivate(String name) {
+    return 'You are not shown what $name wrote.';
+  }
+
+  @override
+  String supportResolve(String name) {
+    return 'I have checked on $name';
+  }
+
+  @override
+  String supportResolveTitle(String name) {
+    return 'Have you spoken to $name?';
+  }
+
+  @override
+  String get supportResolveBody =>
+      'This removes the alert for everyone in the family who gets alerts.';
+
+  @override
+  String get supportResolveConfirm => 'Yes, remove the alert';
 }

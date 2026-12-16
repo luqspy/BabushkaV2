@@ -362,18 +362,6 @@ abstract class AppLocalizations {
   /// **'What it will do'**
   String get whatItWillDo;
 
-  /// No description provided for @plannedScamCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste a message you are unsure about. Babushka explains whether it looks like a scam and what to do next.'**
-  String get plannedScamCheck;
-
-  /// No description provided for @plannedCompanion.
-  ///
-  /// In en, this message translates to:
-  /// **'A friendly AI to chat with when you feel lonely. It does not give medical advice.'**
-  String get plannedCompanion;
-
   /// No description provided for @plannedFamilyChat.
   ///
   /// In en, this message translates to:
@@ -3211,6 +3199,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None yet. Finish your first lesson to earn one.'**
   String get noBadgesYet;
+
+  /// No description provided for @aiNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'I am a computer program, not a person. I cannot give medical advice. In an emergency, press SOS.'**
+  String get aiNotice;
+
+  /// No description provided for @companionStarters.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure what to say? Tap one:'**
+  String get companionStarters;
+
+  /// No description provided for @starterLonely.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel lonely today'**
+  String get starterLonely;
+
+  /// No description provided for @starterCheerful.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me something cheerful'**
+  String get starterCheerful;
+
+  /// No description provided for @starterPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me plan my day'**
+  String get starterPlan;
+
+  /// No description provided for @starterMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s talk about the old days'**
+  String get starterMemories;
+
+  /// No description provided for @chatYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get chatYou;
+
+  /// No description provided for @messageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get messageLabel;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @aiWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI friend is writing…'**
+  String get aiWriting;
+
+  /// No description provided for @messageEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write a message first.'**
+  String get messageEmpty;
+
+  /// No description provided for @deleteChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this chat'**
+  String get deleteChat;
+
+  /// No description provided for @deleteChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your chat with your AI friend?'**
+  String get deleteChatTitle;
+
+  /// No description provided for @deleteChatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All the messages will be removed. This cannot be undone.'**
+  String get deleteChatBody;
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAction;
+
+  /// No description provided for @maskedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We hid a number that looked like an IC or card number. Please never share these.'**
+  String get maskedNote;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not alone'**
+  String get supportTitle;
+
+  /// No description provided for @supportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Befrienders is free, private and open 24 hours. You can talk to them about anything.'**
+  String get supportBody;
+
+  /// No description provided for @callBefrienders.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Befrienders 03-7627 2929'**
+  String get callBefrienders;
+
+  /// No description provided for @call999.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 999 (emergency)'**
+  String get call999;
+
+  /// No description provided for @supportAlerted.
+  ///
+  /// In en, this message translates to:
+  /// **'We let {names} know you may need support. They were not shown what you wrote.'**
+  String supportAlerted(String names);
+
+  /// No description provided for @aiNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI helper is not switched on yet. Please try again later.'**
+  String get aiNotConfigured;
+
+  /// No description provided for @aiWaitMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'You have asked a lot just now. Please wait {minutes, plural, =1{1 minute} other{{minutes} minutes}} and try again.'**
+  String aiWaitMinutes(int minutes);
+
+  /// No description provided for @aiWaitTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used the AI a lot today. Please try again tomorrow.'**
+  String get aiWaitTomorrow;
+
+  /// No description provided for @aiTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'This is too long. Please make it shorter than {max} letters.'**
+  String aiTooLong(int max);
+
+  /// No description provided for @aiBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI could not answer that. Please try asking in another way.'**
+  String get aiBlocked;
+
+  /// No description provided for @aiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI is not answering right now. Please try again in a few minutes.'**
+  String get aiFailed;
+
+  /// No description provided for @aiConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you use the AI'**
+  String get aiConsentTitle;
+
+  /// No description provided for @aiConsentLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI friend, the scam checker and the lesson helper use artificial intelligence (AI).'**
+  String get aiConsentLead;
+
+  /// No description provided for @aiConsentPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'They are computer programs, not people, and they can make mistakes. They do not give medical advice.'**
+  String get aiConsentPoint1;
+
+  /// No description provided for @aiConsentPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'What you type is sent to Google\'s Gemini AI to write the answer. Google may use it to improve its services, so never type your IC, bank or card numbers, or passwords.'**
+  String get aiConsentPoint2;
+
+  /// No description provided for @aiConsentPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat with your AI friend is kept so you can carry on later, and you can delete it at any time. If you write something that sounds like you are in danger, your family who get your alerts are told you may need support, but not what you wrote.'**
+  String get aiConsentPoint3;
+
+  /// No description provided for @aiTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off the AI features'**
+  String get aiTurnOff;
+
+  /// No description provided for @aiTurnOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off the AI features?'**
+  String get aiTurnOffTitle;
+
+  /// No description provided for @aiTurnOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI friend, the scam checker and the lesson helper will ask you again before you can use them. Your saved chat stays until you delete it.'**
+  String get aiTurnOffBody;
+
+  /// No description provided for @aiTurnOffConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get aiTurnOffConfirm;
+
+  /// No description provided for @scamIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the message you got and paste it here. You can also type what a caller told you.'**
+  String get scamIntro;
+
+  /// No description provided for @scamMessageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'The message'**
+  String get scamMessageLabel;
+
+  /// No description provided for @paste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get paste;
+
+  /// No description provided for @pasteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been copied. Copy the message first, or type it.'**
+  String get pasteEmpty;
+
+  /// No description provided for @checkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this message'**
+  String get checkMessage;
+
+  /// No description provided for @scamLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely a scam'**
+  String get scamLikely;
+
+  /// No description provided for @scamSuspicious.
+  ///
+  /// In en, this message translates to:
+  /// **'Be careful: this looks suspicious'**
+  String get scamSuspicious;
+
+  /// No description provided for @scamNoSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear warning signs'**
+  String get scamNoSigns;
+
+  /// No description provided for @scamNoSignsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This does not prove it is safe. If it asks for money or codes, check with the person or company using a number you already know.'**
+  String get scamNoSignsNote;
+
+  /// No description provided for @scamWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why'**
+  String get scamWhy;
+
+  /// No description provided for @scamWhatToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do'**
+  String get scamWhatToDo;
+
+  /// No description provided for @scamIfLost.
+  ///
+  /// In en, this message translates to:
+  /// **'If you already gave money, codes or bank details: call your bank now, then the National Scam Response Centre on 997 (8 am to 8 pm, every day).'**
+  String get scamIfLost;
+
+  /// No description provided for @call997.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 997'**
+  String get call997;
+
+  /// No description provided for @checkAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Check another message'**
+  String get checkAnother;
+
+  /// No description provided for @scamAiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked by AI, which can make mistakes. When in doubt, do not reply, and ask your family.'**
+  String get scamAiNote;
+
+  /// No description provided for @askAboutLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question about this lesson'**
+  String get askAboutLesson;
+
+  /// No description provided for @helperTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about this lesson'**
+  String get helperTitle;
+
+  /// No description provided for @helperIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask anything about \"{lesson}\", or about doing it on your phone. The answers come from AI, which can make mistakes.'**
+  String helperIntro(String lesson);
+
+  /// No description provided for @questionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question'**
+  String get questionLabel;
+
+  /// No description provided for @questionExample.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: How do I make the text bigger?'**
+  String get questionExample;
+
+  /// No description provided for @ask.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get ask;
+
+  /// No description provided for @aiThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding an answer…'**
+  String get aiThinking;
+
+  /// No description provided for @questionEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write a question first.'**
+  String get questionEmpty;
+
+  /// No description provided for @youAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked'**
+  String get youAsked;
+
+  /// No description provided for @backToLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the lesson'**
+  String get backToLesson;
+
+  /// No description provided for @supportAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} may need support'**
+  String supportAlertTitle(String name);
+
+  /// No description provided for @supportAlertBody.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}, a message to the AI friend sounded very upset. Please give them a call.'**
+  String supportAlertBody(String time);
+
+  /// No description provided for @supportPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not shown what {name} wrote.'**
+  String supportPrivate(String name);
+
+  /// No description provided for @supportResolve.
+  ///
+  /// In en, this message translates to:
+  /// **'I have checked on {name}'**
+  String supportResolve(String name);
+
+  /// No description provided for @supportResolveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you spoken to {name}?'**
+  String supportResolveTitle(String name);
+
+  /// No description provided for @supportResolveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the alert for everyone in the family who gets alerts.'**
+  String get supportResolveBody;
+
+  /// No description provided for @supportResolveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, remove the alert'**
+  String get supportResolveConfirm;
 }
 
 class _AppLocalizationsDelegate

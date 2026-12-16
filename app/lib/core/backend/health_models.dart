@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import 'ai_models.dart';
 import 'location_models.dart';
 
 /// Pill colours a senior can pick to recognise a medicine. Stored by [name]
@@ -225,6 +226,7 @@ class SeniorHealth {
     required this.checkIns,
     required this.checkInDueBy,
     this.openSos,
+    this.openSupport,
   });
 
   final List<Medicine> medicines;
@@ -239,6 +241,10 @@ class SeniorHealth {
   final int checkInDueBy;
 
   final SosEvent? openSos;
+
+  /// Sprint 5: the companion chat sounded like a crisis and no caregiver has
+  /// said they checked on her yet.
+  final SupportAlert? openSupport;
 
   static const defaultDueBy = 11 * 60;
 }

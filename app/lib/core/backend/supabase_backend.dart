@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import '../models/user_role.dart';
+import 'ai_models.dart';
 import 'backend.dart';
 import 'health_models.dart';
 import 'learning_models.dart';
@@ -89,13 +90,17 @@ class SupabaseBackend implements Backend {
   });
 
   @override
-  Future<bool> hasAcceptedTerms() => _guard(() async {
+  Future<bool> hasAcceptedTerms() => hasConsent(ConsentType.terms);
+
+  @override
+  Future<bool> hasConsent(ConsentType type) => _guard(() async {
     final rows = await _client
         .from('consents')
         .select('granted')
         .eq('user_id', currentUserId!)
-        .eq('consent_type', ConsentType.terms.value)
+        .eq('consent_type', type.value)
         .order('created_at', ascending: false)
+        .order('id', ascending: false)
         .limit(1);
     return rows.isNotEmpty && rows.first['granted'] == true;
   });
@@ -273,8 +278,13 @@ class SupabaseBackend implements Backend {
           .select()
           .eq('senior_id', seniorId)
           .eq('status', 'active'),
+      _client
+          .from('support_alerts')
+          .select()
+          .eq('senior_id', seniorId)
+          .isFilter('resolved_at', null),
     ]);
-    final [meds, doses, checkIns, settings, sos] = results;
+    final [meds, doses, checkIns, settings, sos, support] = results;
     return SeniorHealth(
       medicines: [
         for (final m in meds)
@@ -325,6 +335,13 @@ class SupabaseBackend implements Backend {
               seniorId: sos.first['senior_id'] as String,
               createdAt: _instant(sos.first['created_at']),
               location: _point(sos.first),
+            ),
+      openSupport: support.isEmpty
+          ? null
+          : SupportAlert(
+              id: support.first['id'] as String,
+              seniorId: support.first['senior_id'] as String,
+              createdAt: _instant(support.first['created_at']),
             ),
     );
   });
@@ -454,6 +471,7 @@ class SupabaseBackend implements Backend {
       'checkins',
       'checkin_settings',
       'sos_events',
+      'support_alerts',
     ]) {
       channel.onPostgresChanges(
         event: sb.PostgresChangeEvent.all,
@@ -754,6 +772,115 @@ class SupabaseBackend implements Backend {
     );
     return LessonResult.fromJson(json);
   });
+
+  // ---------------------------------------------------------- Sprint 5 --
+
+  @override
+  Future<List<ChatMessage>> fetchCompanionChat() => _guard(() async {
+    final rows = await _client
+        .from('ai_messages')
+        .select('id, role, content, created_at, ai_sessions!inner(mode)')
+        .eq('ai_sessions.mode', 'companion')
+        .eq('ai_sessions.user_id', currentUserId!)
+        .order('id', ascending: true);
+    return [
+      for (final m in rows)
+        ChatMessage(
+          id: m['id'] as int,
+          fromSenior: m['role'] == 'user',
+          text: m['content'] as String,
+          at: _instant(m['created_at']),
+        ),
+    ];
+  });
+
+  @override
+  Future<AiReply> sendToCompanion(String text, {required String language}) =>
+      _ai({
+        'mode': 'companion',
+        'lang': language,
+        'text': text,
+      }, AiReply.fromJson);
+
+  @override
+  Future<void> clearCompanionChat() => _guard(
+    () => _client
+        .from('ai_sessions')
+        .delete()
+        .eq('user_id', currentUserId!)
+        .eq('mode', 'companion'),
+  );
+
+  @override
+  Future<ScamResult> checkScam(String text, {required String language}) => _ai({
+    'mode': 'scam_check',
+    'lang': language,
+    'text': text,
+  }, ScamResult.fromJson);
+
+  @override
+  Future<AiReply> askCourseHelper(
+    String lessonId,
+    String question, {
+    required List<HelperTurn> history,
+    required String language,
+  }) => _ai({
+    'mode': 'course_helper',
+    'lang': language,
+    'text': question,
+    'lesson_id': lessonId,
+    'history': [
+      for (final t in history) ...[
+        {'role': 'user', 'text': t.question},
+        {'role': 'model', 'text': t.answer.text},
+      ],
+    ],
+  }, AiReply.fromJson);
+
+  @override
+  Future<void> resolveSupportAlert(String alertId) => _guard(
+    () => _client.rpc<void>(
+      'resolve_support_alert',
+      params: {'p_alert': alertId},
+    ),
+  );
+
+  /// Calls the `ai` Edge Function and turns its errors into [AiException]s.
+  Future<T> _ai<T>(
+    Map<String, dynamic> body,
+    T Function(Map<String, dynamic>) read,
+  ) async {
+    try {
+      final res = await _client.functions.invoke('ai', body: body);
+      return read(Map<String, dynamic>.from(res.data as Map));
+    } on sb.FunctionException catch (e) {
+      final details = e.details is Map ? e.details as Map : const {};
+      final seconds = details['retry_after_seconds'];
+      throw AiException(
+        switch (details['error']) {
+          'not_configured' => AiProblem.notConfigured,
+          'no_consent' => AiProblem.noConsent,
+          'rate_limited' => AiProblem.rateLimited,
+          'too_long' => AiProblem.tooLong,
+          'blocked' => AiProblem.blocked,
+          _ when e.status == 404 => AiProblem.notConfigured,
+          _ => AiProblem.failed,
+        },
+        retryAfter: seconds is int ? Duration(seconds: seconds) : null,
+        maxLength: details['max_length'] as int?,
+      );
+    } on AiException {
+      rethrow;
+    } catch (e) {
+      final text = e.toString();
+      final offline =
+          text.contains('SocketException') ||
+          text.contains('ClientException') ||
+          text.contains('Failed host lookup') ||
+          text.contains('XMLHttpRequest');
+      throw AiException(offline ? AiProblem.offline : AiProblem.failed);
+    }
+  }
 
   /// Runs [call] and rethrows any failure as a [BackendException].
   Future<T> _guard<T>(Future<T> Function() call) async {

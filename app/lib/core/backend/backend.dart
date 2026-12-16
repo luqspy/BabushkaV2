@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'ai_models.dart';
 import 'health_models.dart';
 import 'learning_models.dart';
 import 'location_models.dart';
@@ -140,6 +141,39 @@ abstract interface class Backend {
   /// server grades them, finishes the course if this was the last lesson and
   /// awards any badges now earned.
   Future<LessonResult> completeLesson(String lessonId, List<int> firstAnswers);
+
+  // ---------------------------------------------------------- Sprint 5 --
+  // AI. Requests go to the `ai` Edge Function, which holds the key, checks
+  // consent and the rate limit and applies the guardrails. Failures are
+  // [AiException]s.
+
+  /// Whether the signed-in user's latest answer to [type] was yes.
+  Future<bool> hasConsent(ConsentType type);
+
+  /// Senior only. The current companion chat, oldest message first.
+  Future<List<ChatMessage>> fetchCompanionChat();
+
+  /// Senior only. Sends [text] to the companion; the server saves both sides.
+  Future<AiReply> sendToCompanion(String text, {required String language});
+
+  /// Senior only. Deletes the companion chat.
+  Future<void> clearCompanionChat();
+
+  /// Senior only. Asks whether a message they received looks like a scam.
+  /// Nothing is saved.
+  Future<ScamResult> checkScam(String text, {required String language});
+
+  /// Senior only. A question about a lesson; [history] gives the earlier
+  /// questions on this screen. Nothing is saved.
+  Future<AiReply> askCourseHelper(
+    String lessonId,
+    String question, {
+    required List<HelperTurn> history,
+    required String language,
+  });
+
+  /// Caregiver with alerts access: they have checked on the senior.
+  Future<void> resolveSupportAlert(String alertId);
 }
 
 /// Null in preview builds without server details (see `Env.hasBackend`);
