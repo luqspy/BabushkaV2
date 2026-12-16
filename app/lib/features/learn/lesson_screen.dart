@@ -55,6 +55,13 @@ class _LessonScreenState extends State<LessonScreen> {
             for (final (i, block) in blocks.indexed)
               _Block(block, reading: _reading == i),
             const SizedBox(height: AppTokens.gap),
+            OutlinedButton.icon(
+              onPressed: () =>
+                  context.push('/senior/learn/${course.id}/${lesson.id}/ask'),
+              icon: const Icon(Icons.help_outline_rounded),
+              label: Text(l10n.askAboutLesson),
+            ),
+            const SizedBox(height: AppTokens.gap),
             FilledButton.icon(
               onPressed: () =>
                   context.push('/senior/learn/${course.id}/${lesson.id}/quiz'),

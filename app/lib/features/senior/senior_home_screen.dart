@@ -66,11 +66,11 @@ class SeniorHomeScreen extends ConsumerWidget {
         PlannedFeature.familyChat.icon,
       ),
       (
-        PlannedFeature.companion.path,
+        '/senior/companion',
         Illustration.aiFriend,
         l10n.tileCompanion,
         l10n.tileCompanionHint,
-        PlannedFeature.companion.icon,
+        Icons.forum_rounded,
       ),
     ];
     final checkInHint = checkIn?.state == CheckInState.done
@@ -91,7 +91,7 @@ class SeniorHomeScreen extends ConsumerWidget {
       bottom: SosButton(onTriggered: () => context.push('/senior/sos')),
       bottomBar: SeniorNavBar(
         onMedicine: () => open('/senior/medicine'),
-        onAiFriend: () => open(PlannedFeature.companion.path),
+        onAiFriend: () => open('/senior/companion'),
       ),
       children: [
         if (openSos != null) ...[
@@ -194,14 +194,14 @@ class SeniorHomeScreen extends ConsumerWidget {
         // A wider gap: the scam checker is a different kind of task.
         const SizedBox(height: AppTokens.gap * 0.5),
         ActionCard(
-          icon: PlannedFeature.scamCheck.icon,
+          icon: Icons.report_problem_rounded,
           leading: const IllustrationTile(
             Illustration.scamCheck,
             tone: BadgeTone.amber,
           ),
           title: l10n.tileScamCheck,
           description: l10n.tileScamCheckHint,
-          onTap: () => open(PlannedFeature.scamCheck.path),
+          onTap: () => open('/senior/scam-check'),
         ),
       ],
     );

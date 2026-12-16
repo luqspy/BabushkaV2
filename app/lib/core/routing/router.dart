@@ -14,6 +14,9 @@ import '../../features/family/caregiver_senior_screen.dart';
 import '../../features/family/link_permissions_screen.dart';
 import '../../features/family/scan_code_screen.dart';
 import '../../features/family/senior_family_screen.dart';
+import '../../features/ai/companion_screen.dart';
+import '../../features/ai/course_helper_screen.dart';
+import '../../features/ai/scam_check_screen.dart';
 import '../../features/learn/badges_screen.dart';
 import '../../features/learn/course_screen.dart';
 import '../../features/learn/learn_screen.dart';
@@ -161,12 +164,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                           lessonId: state.pathParameters['lessonId']!,
                         ),
                       ),
+                      needsAccount(
+                        'ask',
+                        (_, state) => CourseHelperScreen(
+                          courseId: state.pathParameters['courseId']!,
+                          lessonId: state.pathParameters['lessonId']!,
+                        ),
+                      ),
                     ],
                   ),
                 ],
               ),
             ],
           ),
+          // AI (Sprint 5).
+          needsAccount('companion', (_, _) => const CompanionScreen()),
+          needsAccount('scam-check', (_, _) => const ScamCheckScreen()),
           needsAccount('medicine', (_, _) => const MedicineTodayScreen()),
           needsAccount(
             'medicine/list',
