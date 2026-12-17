@@ -179,6 +179,14 @@ class SeniorHomeScreen extends ConsumerWidget {
         ),
         const SizedBox(height: AppTokens.gap),
         ActionCard(
+          icon: Icons.auto_stories_rounded,
+          tone: BadgeTone.lilac,
+          title: l10n.memoryBook,
+          description: l10n.memoryBookHint,
+          onTap: () => open('/senior/memories'),
+        ),
+        const SizedBox(height: AppTokens.gap),
+        ActionCard(
           icon: sharing.isEmpty
               ? Icons.location_off_rounded
               : Icons.location_on_rounded,
