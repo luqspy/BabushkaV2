@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <!-- "Speak" in the AI friend: the phone turns speech into text (Sprint 5.5). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
         android:label="babushka"
         android:name="${applicationName}"
@@ -74,6 +76,10 @@
         <!-- Read lessons aloud with the phone's text-to-speech (Android 11+). -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
+        <!-- Speech to text for "Speak" (Android 11+). -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
         </intent>
     </queries>
 </manifest>

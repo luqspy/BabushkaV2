@@ -18,20 +18,27 @@ class AppSettings {
     this.locale = const Locale('en'),
     this.textSize = TextSize.normal,
     this.highContrast = false,
+    this.readRepliesAloud = false,
   });
 
   final Locale locale;
   final TextSize textSize;
   final bool highContrast;
 
+  /// The AI friend reads each new reply aloud by itself (Sprint 5.5), so a
+  /// whole conversation can be spoken.
+  final bool readRepliesAloud;
+
   AppSettings copyWith({
     Locale? locale,
     TextSize? textSize,
     bool? highContrast,
+    bool? readRepliesAloud,
   }) => AppSettings(
     locale: locale ?? this.locale,
     textSize: textSize ?? this.textSize,
     highContrast: highContrast ?? this.highContrast,
+    readRepliesAloud: readRepliesAloud ?? this.readRepliesAloud,
   );
 }
 
@@ -48,6 +55,7 @@ class SettingsController extends Notifier<AppSettings> {
   static const _kLocale = 'settings.locale';
   static const _kTextSize = 'settings.textSize';
   static const _kHighContrast = 'settings.highContrast';
+  static const _kReadRepliesAloud = 'settings.readRepliesAloud';
 
   static const supportedLocales = [Locale('en'), Locale('ms')];
 
@@ -67,6 +75,7 @@ class SettingsController extends Notifier<AppSettings> {
         orElse: () => TextSize.normal,
       ),
       highContrast: _prefs.getBool(_kHighContrast) ?? false,
+      readRepliesAloud: _prefs.getBool(_kReadRepliesAloud) ?? false,
     );
   }
 
@@ -83,5 +92,10 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setHighContrast(bool value) async {
     state = state.copyWith(highContrast: value);
     await _prefs.setBool(_kHighContrast, value);
+  }
+
+  Future<void> setReadRepliesAloud(bool value) async {
+    state = state.copyWith(readRepliesAloud: value);
+    await _prefs.setBool(_kReadRepliesAloud, value);
   }
 }

@@ -2149,4 +2149,308 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get supportResolveConfirm => 'Ya, buang amaran';
+
+  @override
+  String get speak => 'Bercakap';
+
+  @override
+  String get speakStop => 'Berhenti mendengar';
+
+  @override
+  String get speakListening =>
+      'Sedang mendengar. Telefon anda menukar kata-kata anda menjadi tulisan dalam kotak. Tekan Berhenti mendengar apabila selesai.';
+
+  @override
+  String get speakNoPermission =>
+      'Babushka tidak dapat menggunakan mikrofon. Anda boleh membenarkannya dalam tetapan telefon, atau taip sahaja.';
+
+  @override
+  String get speakUnavailable =>
+      'Telefon anda tidak dapat menukar percakapan dalam bahasa ini menjadi tulisan. Sila taip sahaja.';
+
+  @override
+  String get speakNoSpeech =>
+      'Saya tidak mendengar apa-apa. Tekan Bercakap dan cuba lagi.';
+
+  @override
+  String get speakFailed =>
+      'Bercakap tidak berjaya kali ini. Sila cuba lagi, atau taip sahaja.';
+
+  @override
+  String get aiRepliesTitle => 'Balasan kawan AI';
+
+  @override
+  String get aiRepliesHint => 'Untuk bercakap dan bukannya menaip.';
+
+  @override
+  String get aiRepliesShow => 'Tunjukkan balasan';
+
+  @override
+  String get aiRepliesRead => 'Bacakan juga';
+
+  @override
+  String get aiRepliesReadHint =>
+      'Setiap balasan baharu dibacakan dengan sendiri.';
+
+  @override
+  String nudgeTitle(String name) {
+    return 'Mahu telefon $name?';
+  }
+
+  @override
+  String get nudgeBody =>
+      'Mendengar suara yang dikenali boleh menceriakan hari.';
+
+  @override
+  String nudgeCall(String name) {
+    return 'Telefon $name';
+  }
+
+  @override
+  String nudgeNoPhone(String name) {
+    return '$name belum menambah nombor telefon dalam Babushka. Mungkin telefon mereka dari telefon anda hari ini.';
+  }
+
+  @override
+  String get nudgeLinkTitle => 'Mahu berhubung dengan keluarga anda di sini?';
+
+  @override
+  String get nudgeLinkBody =>
+      'Apabila ahli keluarga dihubungkan dengan anda, anda boleh menelefon mereka dari kawan AI.';
+
+  @override
+  String get nudgeShowCode => 'Tunjukkan kod keluarga saya';
+
+  @override
+  String get memoryBook => 'Buku kenangan saya';
+
+  @override
+  String get memoryBookHint =>
+      'Ceritakan kisah hidup anda dan simpan untuk keluarga';
+
+  @override
+  String get memoryBookIntro =>
+      'Kawan AI anda bertanya soalan lembut tentang hidup anda, satu demi satu, kemudian menulis kisah anda dengan kata-kata anda sendiri. Kisah anda peribadi kecuali anda berkongsi.';
+
+  @override
+  String get memoryNew => 'Ceritakan kisah baharu';
+
+  @override
+  String get memoryEmpty =>
+      'Buku kenangan anda masih kosong. Ceritakan kisah pertama anda.';
+
+  @override
+  String get memoryChooseTopic => 'Apa yang anda mahu kenang?';
+
+  @override
+  String get memoryIntro =>
+      'Pilih satu topik. Jawab sebanyak atau sesedikit yang anda mahu, dengan menaip atau bercakap. Tiada apa disimpan sehingga anda memilih.';
+
+  @override
+  String get memoryTopicChildhood => 'Zaman kanak-kanak';
+
+  @override
+  String get memoryTopicSchool => 'Zaman sekolah';
+
+  @override
+  String get memoryTopicWedding => 'Perkahwinan saya';
+
+  @override
+  String get memoryTopicWork => 'Kerjaya saya';
+
+  @override
+  String get memoryTopicFestivals => 'Perayaan';
+
+  @override
+  String get memoryTopicFood => 'Makanan dan resipi';
+
+  @override
+  String get memoryTopicOther => 'Perkara lain';
+
+  @override
+  String get memoryAnswerLabel => 'Jawapan anda';
+
+  @override
+  String get memoryMakeHint =>
+      'Apabila anda sedia, kawan AI boleh menulisnya sebagai kisah.';
+
+  @override
+  String get memoryMake => 'Jadikan kisah';
+
+  @override
+  String get memoryWriting => 'Sedang menulis kisah anda…';
+
+  @override
+  String get memoryTooShort =>
+      'Ceritakan sedikit lagi dahulu, kemudian cuba lagi.';
+
+  @override
+  String get memoryFull =>
+      'Banyak yang telah diceritakan. Jadikan kisah sekarang; anda boleh mulakan kisah lain selepas itu.';
+
+  @override
+  String get memoryReviewHint =>
+      'Baca atau dengar. Anda boleh mengubah mana-mana perkataan sebelum menyimpan.';
+
+  @override
+  String get storyTitleLabel => 'Tajuk';
+
+  @override
+  String get storyBodyLabel => 'Kisah';
+
+  @override
+  String get storyNeedsWords =>
+      'Sila beri kisah ini tajuk dan beberapa perkataan.';
+
+  @override
+  String get memorySave => 'Simpan dalam buku kenangan';
+
+  @override
+  String get memoryThrowAway => 'Buang';
+
+  @override
+  String get memoryThrowTitle => 'Buang kisah ini?';
+
+  @override
+  String get memoryThrowBody => 'Kisah dan perbualan ini akan hilang.';
+
+  @override
+  String get memoryLeaveTitle => 'Tinggalkan kisah ini?';
+
+  @override
+  String get memoryLeaveBody =>
+      'Apa yang anda ceritakan setakat ini akan hilang, kerana tiada apa disimpan sehingga anda memilih.';
+
+  @override
+  String get memoryLeave => 'Tinggalkan';
+
+  @override
+  String get storySaved => 'Disimpan dalam buku kenangan anda.';
+
+  @override
+  String get storySavedShare =>
+      'Disimpan dalam buku kenangan anda. Mahu keluarga anda membacanya? Tandakan siapa di bawah.';
+
+  @override
+  String get storyPrivate => 'Hanya anda boleh membaca';
+
+  @override
+  String storySharedWith(String names) {
+    return 'Dikongsi dengan $names';
+  }
+
+  @override
+  String storyHeartsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hati',
+      one: '1 hati',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storyHearts(String names) {
+    return '$names menghantar hati untuk kisah ini.';
+  }
+
+  @override
+  String get storyShareTitle => 'Siapa boleh membaca kisah ini';
+
+  @override
+  String get storyShareHint =>
+      'Hanya orang yang anda tandakan. Anda boleh mengubahnya bila-bila masa.';
+
+  @override
+  String get storyShareNobody =>
+      'Belum ada ahli keluarga yang dihubungkan dengan anda, jadi hanya anda boleh membacanya.';
+
+  @override
+  String get storyEdit => 'Ubah perkataan';
+
+  @override
+  String get storySaveChanges => 'Simpan perubahan';
+
+  @override
+  String get storyDelete => 'Padam kisah ini';
+
+  @override
+  String get storyDeleteTitle => 'Padam kisah ini?';
+
+  @override
+  String get storyDeleteBody => 'Ia akan hilang dari buku kenangan anda.';
+
+  @override
+  String get storyDeleteBodyShared =>
+      'Ia akan hilang dari buku kenangan anda, dan keluarga anda tidak lagi dapat melihatnya.';
+
+  @override
+  String get storyGone => 'Kisah ini tiada lagi dalam buku kenangan anda.';
+
+  @override
+  String storiesTitle(String name) {
+    return 'Kisah yang dikongsi $name';
+  }
+
+  @override
+  String get storiesNone => 'Belum ada yang dikongsi';
+
+  @override
+  String storiesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kisah',
+      one: '1 kisah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storyNewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kisah baharu',
+      one: '1 kisah baharu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storiesEmpty(String name) {
+    return '$name belum berkongsi sebarang kisah dengan anda. Kisah datang daripada berbual dengan kawan AI dalam Babushka.';
+  }
+
+  @override
+  String get storyNew => 'Baharu';
+
+  @override
+  String storyBanner(String name) {
+    return '$name berkongsi kisah dengan anda';
+  }
+
+  @override
+  String storyBy(String name) {
+    return 'Kisah oleh $name';
+  }
+
+  @override
+  String storyNoLongerShared(String name) {
+    return '$name tidak lagi berkongsi kisah ini dengan anda.';
+  }
+
+  @override
+  String heartSend(String name) {
+    return 'Hantar hati kepada $name';
+  }
+
+  @override
+  String heartSent(String name) {
+    return 'Anda menghantar hati kepada $name untuk kisah ini.';
+  }
+
+  @override
+  String get heartTakeBack => 'Tarik balik hati';
 }

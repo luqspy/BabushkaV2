@@ -21,6 +21,9 @@ enum AiProblem {
   /// No connection.
   offline,
 
+  /// Memory book: she has not told enough yet to make a story.
+  tooShort,
+
   /// Anything else: the AI service failed or gave an unusable answer.
   failed,
 }
@@ -58,6 +61,7 @@ class AiReply {
     this.support = false,
     this.alerted = const [],
     this.masked = false,
+    this.nudge,
   });
 
   factory AiReply.fromJson(Map<String, dynamic> json) => AiReply(
@@ -67,6 +71,13 @@ class AiReply {
       for (final n in json['alerted'] as List? ?? const []) n as String,
     ],
     masked: json['masked'] == true,
+    nudge: switch (json['nudge']) {
+      final Map<String, dynamic> n => Nudge(
+        caregiverId: n['caregiver_id'] as String?,
+        name: n['name'] as String?,
+      ),
+      _ => null,
+    },
   );
 
   final String text;
@@ -79,6 +90,19 @@ class AiReply {
 
   /// An IC or card number was hidden before the text was sent.
   final bool masked;
+
+  /// Sprint 5.5: suggest getting in touch with family (at most once a day).
+  final Nudge? nudge;
+}
+
+/// "Would you like to call Aminah?" after she says she misses someone or
+/// feels lonely. [caregiverId] is a linked family member, or null when she
+/// has nobody linked yet.
+class Nudge {
+  const Nudge({this.caregiverId, this.name});
+
+  final String? caregiverId;
+  final String? name;
 }
 
 enum ScamVerdict {
@@ -137,4 +161,85 @@ class SupportAlert {
   final String id;
   final String seniorId;
   final DateTime createdAt;
+}
+
+// ------------------------------------------------------------ Sprint 5.5 --
+// Memory book: guided life-story conversations with the AI friend, kept as
+// stories the senior can share with chosen family members.
+
+enum MemoryTopic {
+  childhood,
+  school,
+  wedding,
+  work,
+  festivals,
+  food,
+  other;
+
+  static MemoryTopic fromName(String name) =>
+      values.firstWhere((t) => t.name == name, orElse: () => other);
+}
+
+/// One turn of a memory conversation (kept on the phone until she saves).
+class MemoryTurn {
+  const MemoryTurn({required this.fromSenior, required this.text});
+
+  final bool fromSenior;
+  final String text;
+}
+
+/// A story the AI wrote from the conversation, before she saves it.
+class StoryDraft {
+  const StoryDraft({required this.title, required this.body});
+
+  final String title;
+  final String body;
+}
+
+/// A saved story in the senior's memory book.
+class MemoryStory {
+  const MemoryStory({
+    required this.id,
+    required this.topic,
+    required this.title,
+    required this.body,
+    required this.createdAt,
+    this.sharedWith = const {},
+    this.heartsFrom = const [],
+  });
+
+  final String id;
+  final MemoryTopic topic;
+  final String title;
+  final String body;
+  final DateTime createdAt;
+
+  /// Caregiver ids who may read it.
+  final Set<String> sharedWith;
+
+  /// Names of family members who sent a heart.
+  final List<String> heartsFrom;
+}
+
+/// A story a senior shared with the signed-in family member.
+class SharedStory {
+  const SharedStory({
+    required this.id,
+    required this.seniorId,
+    required this.topic,
+    required this.title,
+    required this.body,
+    required this.sharedAt,
+    this.seen = false,
+    this.hearted = false,
+  });
+
+  final String id;
+  final String seniorId;
+  final MemoryTopic topic;
+  final String title;
+  final String body;
+  final DateTime sharedAt;
+  final bool seen;
+  final bool hearted;
 }

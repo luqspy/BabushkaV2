@@ -77,6 +77,23 @@ class SettingsScreen extends ConsumerWidget {
           ],
         ),
         _Section(
+          title: l10n.aiRepliesTitle,
+          hint: l10n.aiRepliesHint,
+          options: [
+            ChoiceCard(
+              label: l10n.aiRepliesShow,
+              selected: !settings.readRepliesAloud,
+              onTap: () => controller.setReadRepliesAloud(false),
+            ),
+            ChoiceCard(
+              label: l10n.aiRepliesRead,
+              description: l10n.aiRepliesReadHint,
+              selected: settings.readRepliesAloud,
+              onTap: () => controller.setReadRepliesAloud(true),
+            ),
+          ],
+        ),
+        _Section(
           title: l10n.language,
           options: [
             for (final locale in SettingsController.supportedLocales)

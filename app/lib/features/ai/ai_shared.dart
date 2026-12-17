@@ -13,6 +13,7 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
 import '../../core/widgets/info_panel.dart';
 import '../../l10n/gen/app_localizations.dart';
+import 'speak_button.dart';
 
 /// Whether the signed-in senior has agreed to the AI notice.
 final aiConsentProvider = FutureProvider<bool>((ref) async {
@@ -36,6 +37,7 @@ String aiErrorText(AppLocalizations l10n, Object error) {
       AiProblem.rateLimited => l10n.aiWaitTomorrow,
       AiProblem.tooLong => l10n.aiTooLong(error.maxLength ?? 1000),
       AiProblem.blocked => l10n.aiBlocked,
+      AiProblem.tooShort => l10n.memoryTooShort,
       AiProblem.offline => backendErrorText(l10n, BackendError.offline),
       AiProblem.noConsent || AiProblem.failed => l10n.aiFailed,
     };
@@ -225,7 +227,8 @@ class MaskedNote extends StatelessWidget {
 }
 
 /// A big multi-line text box with a label above it and a full-width button
-/// under it. Used to write to the companion and the course helper.
+/// under it. Used to write to the companion and the course helper. With
+/// [canSpeak], a Speak button sits between them (talk or type, Sprint 5.5).
 class Composer extends StatelessWidget {
   const Composer({
     super.key,
@@ -238,9 +241,11 @@ class Composer extends StatelessWidget {
     this.busy = false,
     this.busyText,
     this.problem,
+    this.canSpeak = false,
   });
 
   final TextEditingController controller;
+  final bool canSpeak;
   final String label;
   final String? hint;
   final String button;
@@ -274,6 +279,10 @@ class Composer extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
+        if (canSpeak) ...[
+          SpeakButton(controller: controller, enabled: !busy),
+          const SizedBox(height: 12),
+        ],
         FilledButton.icon(
           onPressed: busy ? () {} : onSubmit,
           icon: busy

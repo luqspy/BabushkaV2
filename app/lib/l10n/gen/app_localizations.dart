@@ -3607,6 +3607,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes, remove the alert'**
   String get supportResolveConfirm;
+
+  /// No description provided for @speak.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak'**
+  String get speak;
+
+  /// No description provided for @speakStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop listening'**
+  String get speakStop;
+
+  /// No description provided for @speakListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening. Your phone turns what you say into words in the box. Tap Stop listening when you finish.'**
+  String get speakListening;
+
+  /// No description provided for @speakNoPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Babushka cannot use the microphone. You can allow it in your phone\'s settings, or type instead.'**
+  String get speakNoPermission;
+
+  /// No description provided for @speakUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone cannot turn speech in this language into words. Please type instead.'**
+  String get speakUnavailable;
+
+  /// No description provided for @speakNoSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'I did not hear anything. Tap Speak and try again.'**
+  String get speakNoSpeech;
+
+  /// No description provided for @speakFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking did not work this time. Please try again, or type instead.'**
+  String get speakFailed;
+
+  /// No description provided for @aiRepliesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI friend replies'**
+  String get aiRepliesTitle;
+
+  /// No description provided for @aiRepliesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For talking instead of typing.'**
+  String get aiRepliesHint;
+
+  /// No description provided for @aiRepliesShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the reply'**
+  String get aiRepliesShow;
+
+  /// No description provided for @aiRepliesRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it aloud too'**
+  String get aiRepliesRead;
+
+  /// No description provided for @aiRepliesReadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each new reply is read aloud by itself.'**
+  String get aiRepliesReadHint;
+
+  /// No description provided for @nudgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to call {name}?'**
+  String nudgeTitle(String name);
+
+  /// No description provided for @nudgeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hearing a familiar voice can brighten the day.'**
+  String get nudgeBody;
+
+  /// No description provided for @nudgeCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String nudgeCall(String name);
+
+  /// No description provided for @nudgeNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has not added a phone number to Babushka yet. Maybe give them a call from your phone today.'**
+  String nudgeNoPhone(String name);
+
+  /// No description provided for @nudgeLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to stay in touch with your family here?'**
+  String get nudgeLinkTitle;
+
+  /// No description provided for @nudgeLinkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a family member links to you, you can call them from your AI friend.'**
+  String get nudgeLinkBody;
+
+  /// No description provided for @nudgeShowCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my family code'**
+  String get nudgeShowCode;
+
+  /// No description provided for @memoryBook.
+  ///
+  /// In en, this message translates to:
+  /// **'My memory book'**
+  String get memoryBook;
+
+  /// No description provided for @memoryBookHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell a story from your life and keep it for your family'**
+  String get memoryBookHint;
+
+  /// No description provided for @memoryBookIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI friend asks gentle questions about your life, one at a time, then writes your story in your own words. Your stories are private unless you share one.'**
+  String get memoryBookIntro;
+
+  /// No description provided for @memoryNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell a new story'**
+  String get memoryNew;
+
+  /// No description provided for @memoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your memory book is empty. Tell your first story.'**
+  String get memoryEmpty;
+
+  /// No description provided for @memoryChooseTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to remember?'**
+  String get memoryChooseTopic;
+
+  /// No description provided for @memoryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a topic. Answer as much or as little as you like, by typing or speaking. Nothing is saved until you choose.'**
+  String get memoryIntro;
+
+  /// No description provided for @memoryTopicChildhood.
+  ///
+  /// In en, this message translates to:
+  /// **'Growing up'**
+  String get memoryTopicChildhood;
+
+  /// No description provided for @memoryTopicSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School days'**
+  String get memoryTopicSchool;
+
+  /// No description provided for @memoryTopicWedding.
+  ///
+  /// In en, this message translates to:
+  /// **'My wedding'**
+  String get memoryTopicWedding;
+
+  /// No description provided for @memoryTopicWork.
+  ///
+  /// In en, this message translates to:
+  /// **'My working life'**
+  String get memoryTopicWork;
+
+  /// No description provided for @memoryTopicFestivals.
+  ///
+  /// In en, this message translates to:
+  /// **'Festivals and celebrations'**
+  String get memoryTopicFestivals;
+
+  /// No description provided for @memoryTopicFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food and recipes'**
+  String get memoryTopicFood;
+
+  /// No description provided for @memoryTopicOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get memoryTopicOther;
+
+  /// No description provided for @memoryAnswerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get memoryAnswerLabel;
+
+  /// No description provided for @memoryMakeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When you are ready, your AI friend can write it as a story.'**
+  String get memoryMakeHint;
+
+  /// No description provided for @memoryMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make this into a story'**
+  String get memoryMake;
+
+  /// No description provided for @memoryWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your story…'**
+  String get memoryWriting;
+
+  /// No description provided for @memoryTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell a little more first, then try again.'**
+  String get memoryTooShort;
+
+  /// No description provided for @memoryFull.
+  ///
+  /// In en, this message translates to:
+  /// **'That is a lot to remember. Make it into a story now; you can start another one after.'**
+  String get memoryFull;
+
+  /// No description provided for @memoryReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it, or listen to it. You can change any words before you save.'**
+  String get memoryReviewHint;
+
+  /// No description provided for @storyTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get storyTitleLabel;
+
+  /// No description provided for @storyBodyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get storyBodyLabel;
+
+  /// No description provided for @storyNeedsWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Please give the story a title and some words.'**
+  String get storyNeedsWords;
+
+  /// No description provided for @memorySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my memory book'**
+  String get memorySave;
+
+  /// No description provided for @memoryThrowAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Throw away'**
+  String get memoryThrowAway;
+
+  /// No description provided for @memoryThrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Throw this story away?'**
+  String get memoryThrowTitle;
+
+  /// No description provided for @memoryThrowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The story and the conversation will be gone.'**
+  String get memoryThrowBody;
+
+  /// No description provided for @memoryLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this story?'**
+  String get memoryLeaveTitle;
+
+  /// No description provided for @memoryLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you told so far will be gone, because nothing is saved until you choose.'**
+  String get memoryLeaveBody;
+
+  /// No description provided for @memoryLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get memoryLeave;
+
+  /// No description provided for @storySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in your memory book.'**
+  String get storySaved;
+
+  /// No description provided for @storySavedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in your memory book. Would you like your family to read it? Tick who below.'**
+  String get storySavedShare;
+
+  /// No description provided for @storyPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can read this'**
+  String get storyPrivate;
+
+  /// No description provided for @storySharedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with {names}'**
+  String storySharedWith(String names);
+
+  /// No description provided for @storyHeartsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 heart} other{{count} hearts}}'**
+  String storyHeartsCount(int count);
+
+  /// No description provided for @storyHearts.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} sent you a heart for this story.'**
+  String storyHearts(String names);
+
+  /// No description provided for @storyShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can read this story'**
+  String get storyShareTitle;
+
+  /// No description provided for @storyShareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the people you tick. You can change this at any time.'**
+  String get storyShareHint;
+
+  /// No description provided for @storyShareNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody in your family is linked to you yet, so only you can read it.'**
+  String get storyShareNobody;
+
+  /// No description provided for @storyEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the words'**
+  String get storyEdit;
+
+  /// No description provided for @storySaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get storySaveChanges;
+
+  /// No description provided for @storyDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this story'**
+  String get storyDelete;
+
+  /// No description provided for @storyDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this story?'**
+  String get storyDeleteTitle;
+
+  /// No description provided for @storyDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be gone from your memory book.'**
+  String get storyDeleteBody;
+
+  /// No description provided for @storyDeleteBodyShared.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be gone from your memory book, and your family will no longer see it.'**
+  String get storyDeleteBodyShared;
+
+  /// No description provided for @storyGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This story is no longer in your memory book.'**
+  String get storyGone;
+
+  /// No description provided for @storiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories {name} shared'**
+  String storiesTitle(String name);
+
+  /// No description provided for @storiesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None shared yet'**
+  String get storiesNone;
+
+  /// No description provided for @storiesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 story} other{{count} stories}}'**
+  String storiesCount(int count);
+
+  /// No description provided for @storyNewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new story} other{{count} new stories}}'**
+  String storyNewCount(int count);
+
+  /// No description provided for @storiesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has not shared any stories with you yet. Stories come from talking with the AI friend in Babushka.'**
+  String storiesEmpty(String name);
+
+  /// No description provided for @storyNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get storyNew;
+
+  /// No description provided for @storyBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} shared a story with you'**
+  String storyBanner(String name);
+
+  /// No description provided for @storyBy.
+  ///
+  /// In en, this message translates to:
+  /// **'A story by {name}'**
+  String storyBy(String name);
+
+  /// No description provided for @storyNoLongerShared.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} no longer shares this story with you.'**
+  String storyNoLongerShared(String name);
+
+  /// No description provided for @heartSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {name} a heart'**
+  String heartSend(String name);
+
+  /// No description provided for @heartSent.
+  ///
+  /// In en, this message translates to:
+  /// **'You sent {name} a heart for this story.'**
+  String heartSent(String name);
+
+  /// No description provided for @heartTakeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the heart back'**
+  String get heartTakeBack;
 }
 
 class _AppLocalizationsDelegate

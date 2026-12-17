@@ -4,6 +4,10 @@
 <dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Babushka uses the camera only to scan a family member's QR code when you link accounts.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Babushka listens only while you tap Speak, so you can talk to your AI friend instead of typing.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Your phone turns what you say into words in the message box. You check them before anything is sent.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Babushka shares your location only with the family members you choose, and adds it to an SOS alert.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>

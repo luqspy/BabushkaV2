@@ -2151,4 +2151,304 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportResolveConfirm => 'Yes, remove the alert';
+
+  @override
+  String get speak => 'Speak';
+
+  @override
+  String get speakStop => 'Stop listening';
+
+  @override
+  String get speakListening =>
+      'Listening. Your phone turns what you say into words in the box. Tap Stop listening when you finish.';
+
+  @override
+  String get speakNoPermission =>
+      'Babushka cannot use the microphone. You can allow it in your phone\'s settings, or type instead.';
+
+  @override
+  String get speakUnavailable =>
+      'Your phone cannot turn speech in this language into words. Please type instead.';
+
+  @override
+  String get speakNoSpeech =>
+      'I did not hear anything. Tap Speak and try again.';
+
+  @override
+  String get speakFailed =>
+      'Speaking did not work this time. Please try again, or type instead.';
+
+  @override
+  String get aiRepliesTitle => 'AI friend replies';
+
+  @override
+  String get aiRepliesHint => 'For talking instead of typing.';
+
+  @override
+  String get aiRepliesShow => 'Show the reply';
+
+  @override
+  String get aiRepliesRead => 'Read it aloud too';
+
+  @override
+  String get aiRepliesReadHint => 'Each new reply is read aloud by itself.';
+
+  @override
+  String nudgeTitle(String name) {
+    return 'Would you like to call $name?';
+  }
+
+  @override
+  String get nudgeBody => 'Hearing a familiar voice can brighten the day.';
+
+  @override
+  String nudgeCall(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String nudgeNoPhone(String name) {
+    return '$name has not added a phone number to Babushka yet. Maybe give them a call from your phone today.';
+  }
+
+  @override
+  String get nudgeLinkTitle =>
+      'Would you like to stay in touch with your family here?';
+
+  @override
+  String get nudgeLinkBody =>
+      'When a family member links to you, you can call them from your AI friend.';
+
+  @override
+  String get nudgeShowCode => 'Show my family code';
+
+  @override
+  String get memoryBook => 'My memory book';
+
+  @override
+  String get memoryBookHint =>
+      'Tell a story from your life and keep it for your family';
+
+  @override
+  String get memoryBookIntro =>
+      'Your AI friend asks gentle questions about your life, one at a time, then writes your story in your own words. Your stories are private unless you share one.';
+
+  @override
+  String get memoryNew => 'Tell a new story';
+
+  @override
+  String get memoryEmpty => 'Your memory book is empty. Tell your first story.';
+
+  @override
+  String get memoryChooseTopic => 'What would you like to remember?';
+
+  @override
+  String get memoryIntro =>
+      'Choose a topic. Answer as much or as little as you like, by typing or speaking. Nothing is saved until you choose.';
+
+  @override
+  String get memoryTopicChildhood => 'Growing up';
+
+  @override
+  String get memoryTopicSchool => 'School days';
+
+  @override
+  String get memoryTopicWedding => 'My wedding';
+
+  @override
+  String get memoryTopicWork => 'My working life';
+
+  @override
+  String get memoryTopicFestivals => 'Festivals and celebrations';
+
+  @override
+  String get memoryTopicFood => 'Food and recipes';
+
+  @override
+  String get memoryTopicOther => 'Something else';
+
+  @override
+  String get memoryAnswerLabel => 'Your answer';
+
+  @override
+  String get memoryMakeHint =>
+      'When you are ready, your AI friend can write it as a story.';
+
+  @override
+  String get memoryMake => 'Make this into a story';
+
+  @override
+  String get memoryWriting => 'Writing your story…';
+
+  @override
+  String get memoryTooShort => 'Tell a little more first, then try again.';
+
+  @override
+  String get memoryFull =>
+      'That is a lot to remember. Make it into a story now; you can start another one after.';
+
+  @override
+  String get memoryReviewHint =>
+      'Read it, or listen to it. You can change any words before you save.';
+
+  @override
+  String get storyTitleLabel => 'Title';
+
+  @override
+  String get storyBodyLabel => 'Story';
+
+  @override
+  String get storyNeedsWords => 'Please give the story a title and some words.';
+
+  @override
+  String get memorySave => 'Save to my memory book';
+
+  @override
+  String get memoryThrowAway => 'Throw away';
+
+  @override
+  String get memoryThrowTitle => 'Throw this story away?';
+
+  @override
+  String get memoryThrowBody => 'The story and the conversation will be gone.';
+
+  @override
+  String get memoryLeaveTitle => 'Leave this story?';
+
+  @override
+  String get memoryLeaveBody =>
+      'What you told so far will be gone, because nothing is saved until you choose.';
+
+  @override
+  String get memoryLeave => 'Leave';
+
+  @override
+  String get storySaved => 'Saved in your memory book.';
+
+  @override
+  String get storySavedShare =>
+      'Saved in your memory book. Would you like your family to read it? Tick who below.';
+
+  @override
+  String get storyPrivate => 'Only you can read this';
+
+  @override
+  String storySharedWith(String names) {
+    return 'Shared with $names';
+  }
+
+  @override
+  String storyHeartsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hearts',
+      one: '1 heart',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storyHearts(String names) {
+    return '$names sent you a heart for this story.';
+  }
+
+  @override
+  String get storyShareTitle => 'Who can read this story';
+
+  @override
+  String get storyShareHint =>
+      'Only the people you tick. You can change this at any time.';
+
+  @override
+  String get storyShareNobody =>
+      'Nobody in your family is linked to you yet, so only you can read it.';
+
+  @override
+  String get storyEdit => 'Change the words';
+
+  @override
+  String get storySaveChanges => 'Save changes';
+
+  @override
+  String get storyDelete => 'Delete this story';
+
+  @override
+  String get storyDeleteTitle => 'Delete this story?';
+
+  @override
+  String get storyDeleteBody => 'It will be gone from your memory book.';
+
+  @override
+  String get storyDeleteBodyShared =>
+      'It will be gone from your memory book, and your family will no longer see it.';
+
+  @override
+  String get storyGone => 'This story is no longer in your memory book.';
+
+  @override
+  String storiesTitle(String name) {
+    return 'Stories $name shared';
+  }
+
+  @override
+  String get storiesNone => 'None shared yet';
+
+  @override
+  String storiesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stories',
+      one: '1 story',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storyNewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new stories',
+      one: '1 new story',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storiesEmpty(String name) {
+    return '$name has not shared any stories with you yet. Stories come from talking with the AI friend in Babushka.';
+  }
+
+  @override
+  String get storyNew => 'New';
+
+  @override
+  String storyBanner(String name) {
+    return '$name shared a story with you';
+  }
+
+  @override
+  String storyBy(String name) {
+    return 'A story by $name';
+  }
+
+  @override
+  String storyNoLongerShared(String name) {
+    return '$name no longer shares this story with you.';
+  }
+
+  @override
+  String heartSend(String name) {
+    return 'Send $name a heart';
+  }
+
+  @override
+  String heartSent(String name) {
+    return 'You sent $name a heart for this story.';
+  }
+
+  @override
+  String get heartTakeBack => 'Take the heart back';
 }

@@ -845,6 +845,204 @@ class SupabaseBackend implements Backend {
     ),
   );
 
+  // -------------------------------------------------------- Sprint 5.5 --
+
+  static List<Map<String, String>> _memoryHistory(List<MemoryTurn> history) => [
+    for (final t in history)
+      {'role': t.fromSenior ? 'user' : 'model', 'text': t.text},
+  ];
+
+  @override
+  Future<AiReply> memoryAsk(
+    MemoryTopic topic, {
+    required List<MemoryTurn> history,
+    required String text,
+    required String language,
+  }) => _ai({
+    'mode': 'memory',
+    'step': 'ask',
+    'topic': topic.name,
+    'lang': language,
+    'text': text,
+    'history': _memoryHistory(history),
+  }, AiReply.fromJson);
+
+  @override
+  Future<StoryDraft> memoryWrite(
+    MemoryTopic topic, {
+    required List<MemoryTurn> history,
+    required String language,
+  }) => _ai(
+    {
+      'mode': 'memory',
+      'step': 'write',
+      'topic': topic.name,
+      'lang': language,
+      'text': '',
+      'history': _memoryHistory(history),
+    },
+    (j) => StoryDraft(title: j['title'] as String, body: j['story'] as String),
+  );
+
+  @override
+  Future<List<MemoryStory>> fetchMemoryStories() => _guard(() async {
+    final rows = await _client
+        .from('memory_stories')
+        .select(
+          'id, topic, title, body, created_at, '
+          'memory_story_shares(caregiver_id), '
+          'memory_story_hearts(caregiver_id, profiles(full_name))',
+        )
+        .eq('senior_id', currentUserId!)
+        .order('created_at');
+    return [
+      for (final r in rows)
+        MemoryStory(
+          id: r['id'] as String,
+          topic: MemoryTopic.fromName(r['topic'] as String),
+          title: r['title'] as String,
+          body: r['body'] as String,
+          createdAt: _instant(r['created_at']),
+          sharedWith: {
+            for (final sh in r['memory_story_shares'] as List)
+              sh['caregiver_id'] as String,
+          },
+          heartsFrom: [
+            for (final h in r['memory_story_hearts'] as List)
+              (h['profiles'] as Map?)?['full_name'] as String? ?? '',
+          ]..removeWhere((n) => n.isEmpty),
+        ),
+    ];
+  });
+
+  @override
+  Future<String> saveMemoryStory({
+    String? id,
+    required MemoryTopic topic,
+    required String title,
+    required String body,
+  }) => _guard(() async {
+    final values = {'topic': topic.name, 'title': title, 'body': body};
+    if (id != null) {
+      await _client.from('memory_stories').update(values).eq('id', id);
+      return id;
+    }
+    final row = await _client
+        .from('memory_stories')
+        .insert({...values, 'senior_id': currentUserId!})
+        .select('id')
+        .single();
+    return row['id'] as String;
+  });
+
+  @override
+  Future<void> deleteMemoryStory(String id) =>
+      _guard(() => _client.from('memory_stories').delete().eq('id', id));
+
+  @override
+  Future<void> setStorySharing(String storyId, Set<String> caregiverIds) =>
+      _guard(() async {
+        final me = currentUserId!;
+        final current = await _client
+            .from('memory_story_shares')
+            .select('caregiver_id')
+            .eq('story_id', storyId);
+        final have = {for (final r in current) r['caregiver_id'] as String};
+        final remove = have.difference(caregiverIds);
+        final add = caregiverIds.difference(have);
+        if (remove.isNotEmpty) {
+          await _client
+              .from('memory_story_shares')
+              .delete()
+              .eq('story_id', storyId)
+              .inFilter('caregiver_id', remove.toList());
+        }
+        if (add.isNotEmpty) {
+          await _client.from('memory_story_shares').insert([
+            for (final c in add)
+              {'story_id': storyId, 'senior_id': me, 'caregiver_id': c},
+          ]);
+        }
+      });
+
+  @override
+  Future<List<SharedStory>> fetchSharedStories({
+    String? seniorId,
+  }) => _guard(() async {
+    final me = currentUserId!;
+    var query = _client
+        .from('memory_story_shares')
+        .select(
+          'shared_at, seen_at, senior_id, '
+          'memory_stories(id, topic, title, body, memory_story_hearts(caregiver_id))',
+        )
+        .eq('caregiver_id', me);
+    if (seniorId != null) query = query.eq('senior_id', seniorId);
+    final rows = await query.order('shared_at', ascending: false);
+    return [
+      for (final r in rows)
+        if (r['memory_stories'] case final Map<String, dynamic> st)
+          SharedStory(
+            id: st['id'] as String,
+            seniorId: r['senior_id'] as String,
+            topic: MemoryTopic.fromName(st['topic'] as String),
+            title: st['title'] as String,
+            body: st['body'] as String,
+            sharedAt: _instant(r['shared_at']),
+            seen: r['seen_at'] != null,
+            hearted: (st['memory_story_hearts'] as List).any(
+              (h) => h['caregiver_id'] == me,
+            ),
+          ),
+    ];
+  });
+
+  @override
+  Future<void> markStorySeen(String storyId) => _guard(
+    () => _client.rpc<void>('mark_story_seen', params: {'p_story': storyId}),
+  );
+
+  @override
+  Future<void> setStoryHeart(String storyId, {required bool hearted}) =>
+      _guard(() async {
+        final me = currentUserId!;
+        if (hearted) {
+          await _client.from('memory_story_hearts').upsert({
+            'story_id': storyId,
+            'caregiver_id': me,
+          }, ignoreDuplicates: true);
+        } else {
+          await _client
+              .from('memory_story_hearts')
+              .delete()
+              .eq('story_id', storyId)
+              .eq('caregiver_id', me);
+        }
+      });
+
+  @override
+  Stream<void> storyChanges() {
+    final me = currentUserId;
+    if (me == null) return const Stream.empty();
+    late final sb.RealtimeChannel channel;
+    final controller = StreamController<void>(
+      onCancel: () => _client.removeChannel(channel),
+    );
+    void notify(sb.PostgresChangePayload _) => controller.add(null);
+    // Row-level security limits both tables to rows this user may see.
+    channel = _client.channel('stories:$me:${_channelCount++}');
+    for (final table in ['memory_story_shares', 'memory_story_hearts']) {
+      channel.onPostgresChanges(
+        event: sb.PostgresChangeEvent.all,
+        schema: 'public',
+        table: table,
+        callback: notify,
+      );
+    }
+    channel.subscribe();
+    return controller.stream;
+  }
+
   /// Calls the `ai` Edge Function and turns its errors into [AiException]s.
   Future<T> _ai<T>(
     Map<String, dynamic> body,
@@ -863,6 +1061,7 @@ class SupabaseBackend implements Backend {
           'rate_limited' => AiProblem.rateLimited,
           'too_long' => AiProblem.tooLong,
           'blocked' => AiProblem.blocked,
+          'too_short' => AiProblem.tooShort,
           _ when e.status == 404 => AiProblem.notConfigured,
           _ => AiProblem.failed,
         },

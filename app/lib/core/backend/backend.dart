@@ -174,6 +174,57 @@ abstract interface class Backend {
 
   /// Caregiver with alerts access: they have checked on the senior.
   Future<void> resolveSupportAlert(String alertId);
+
+  // -------------------------------------------------------- Sprint 5.5 --
+  // Memory book. The conversation stays on the phone; only stories she
+  // saves are stored, private until she shares one with chosen family.
+
+  /// Senior only. The AI friend's next gentle question about [topic]. With an
+  /// empty [history] and [text], it begins the conversation.
+  Future<AiReply> memoryAsk(
+    MemoryTopic topic, {
+    required List<MemoryTurn> history,
+    required String text,
+    required String language,
+  });
+
+  /// Senior only. Writes a short story from the conversation, in her words.
+  /// Fails with [AiProblem.tooShort] when she has not told enough yet.
+  Future<StoryDraft> memoryWrite(
+    MemoryTopic topic, {
+    required List<MemoryTurn> history,
+    required String language,
+  });
+
+  /// Senior only. Her memory book, newest first.
+  Future<List<MemoryStory>> fetchMemoryStories();
+
+  /// Senior only. Saves a new story ([id] null) or her changes; returns its id.
+  Future<String> saveMemoryStory({
+    String? id,
+    required MemoryTopic topic,
+    required String title,
+    required String body,
+  });
+
+  /// Senior only.
+  Future<void> deleteMemoryStory(String id);
+
+  /// Senior only. Exactly these linked family members may read the story.
+  Future<void> setStorySharing(String storyId, Set<String> caregiverIds);
+
+  /// Family member: stories shared with them, newest first; only from
+  /// [seniorId] when given.
+  Future<List<SharedStory>> fetchSharedStories({String? seniorId});
+
+  /// Family member: they opened a story shared with them.
+  Future<void> markStorySeen(String storyId);
+
+  /// Family member: a heart on a story shared with them, or taking it back.
+  Future<void> setStoryHeart(String storyId, {required bool hearted});
+
+  /// Fires when stories are shared, unshared or get a heart.
+  Stream<void> storyChanges();
 }
 
 /// Null in preview builds without server details (see `Env.hasBackend`);
