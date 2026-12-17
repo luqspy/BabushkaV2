@@ -9,8 +9,10 @@ import 'package:babushka/core/clock.dart';
 import 'package:babushka/core/location/location_service.dart';
 import 'package:babushka/core/reminders/reminders.dart';
 import 'package:babushka/core/settings/settings_controller.dart';
+import 'package:babushka/core/speech/listener.dart';
 import 'package:babushka/core/speech/speaker.dart';
 
+import 'fake_listener.dart';
 import 'fake_location.dart';
 import 'fake_reminders.dart';
 import 'fake_speaker.dart';
@@ -26,6 +28,7 @@ Future<ProviderContainer> pumpApp(
   Reminders? reminders,
   LocationService? location,
   Speaker? speaker,
+  SpeechListener? listener,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
@@ -47,6 +50,8 @@ Future<ProviderContainer> pumpApp(
       locationServiceProvider.overrideWithValue(location ?? FakeLocation()),
       // Nor the phone's voice.
       speakerProvider.overrideWithValue(speaker ?? FakeSpeaker()),
+      // Nor the microphone.
+      speechListenerProvider.overrideWithValue(listener ?? FakeListener()),
     ],
   );
   addTearDown(container.dispose);

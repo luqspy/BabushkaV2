@@ -2,8 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  candidateText, companionFlag, crisisReply, maskPrivateNumbers, readCompanion,
-  readHelper, readJson, readScam, scamUserText, soundsLikeCrisis,
+  candidateText, companionFlag, crisisReply, maskPrivateNumbers, memoryAskPrompt,
+  memoryWritePrompt, pickNudgePerson, readCompanion, readCompanionNudge, readHelper,
+  readJson, readMemoryAsk, readMemoryStory, readScam, scamUserText, soundsLikeCrisis,
 } from './logic.ts';
 
 test('crisis phrases in English and Malay, any case or spacing', () => {
@@ -87,4 +88,32 @@ test('scam results are validated', () => {
 test('helper answers are validated', () => {
   assert.deepEqual(readHelper('{"answer":"Tap Settings."}'), { answer: 'Tap Settings.', medical: false });
   assert.equal(readHelper('{}'), null);
+});
+
+test('memory story: written story, or too short, or unreadable', () => {
+  assert.deepEqual(readMemoryStory('{"title":"Our kampung","story":"I remember the river."}'),
+    { title: 'Our kampung', story: 'I remember the river.' });
+  assert.equal(readMemoryStory('{"title":"","story":""}'), 'too_short');
+  assert.equal(readMemoryStory('not json'), null);
+});
+
+test('memory questions: reply and flags', () => {
+  assert.deepEqual(readMemoryAsk('{"reply":"What did it smell like?","distress":false}'),
+    { reply: 'What did it smell like?', distress: false, abusive: false });
+  assert.equal(readMemoryAsk('{"reply":""}'), null);
+  assert.match(memoryAskPrompt('ms', 'Mak Siti', 'festivals'), /Hari Raya/);
+  assert.match(memoryWritePrompt('en', 'Mak Siti', 'food'), /ONLY what they said/);
+});
+
+test('nudge: reads the wish and picks only linked people', () => {
+  assert.deepEqual(readCompanionNudge('{"reply":"x","misses_people":true,"mentioned":"aminah"}'),
+    { missesPeople: true, mentioned: 'aminah' });
+  assert.deepEqual(readCompanionNudge('{"reply":"x"}'), { missesPeople: false, mentioned: '' });
+  const people = [{ name: 'Aminah binti Siti' }, { name: 'Hafiz Rahman' }];
+  assert.equal(pickNudgePerson(people, 'Hafiz')?.name, 'Hafiz Rahman');
+  assert.equal(pickNudgePerson(people, 'aminah')?.name, 'Aminah binti Siti');
+  // Someone who is not linked is never suggested: the first linked person is.
+  assert.equal(pickNudgePerson(people, 'Ali')?.name, 'Aminah binti Siti');
+  assert.equal(pickNudgePerson(people, '')?.name, 'Aminah binti Siti');
+  assert.equal(pickNudgePerson([], 'Aminah'), null);
 });

@@ -1015,7 +1015,9 @@ class FakeBackend with FakeAi implements Backend {
     if (!aiConfigured) throw const AiException(AiProblem.notConfigured);
     final reply = companionReply(t);
     _addChat(t, reply);
-    return AiReply(text: reply);
+    final nudge = nudgeNext;
+    nudgeNext = null;
+    return AiReply(text: reply, nudge: nudge);
   }
 
   @override
@@ -1068,6 +1070,176 @@ class FakeBackend with FakeAi implements Backend {
     resolvedSupport.add(alertId);
     _changed();
   }
+
+  // ---------------------------------------------------------- Sprint 5.5 --
+
+  final _storyEvents = StreamController<void>.broadcast();
+
+  void _storiesChanged() => _storyEvents.add(null);
+
+  @override
+  Future<AiReply> memoryAsk(
+    MemoryTopic topic, {
+    required List<MemoryTurn> history,
+    required String text,
+    required String language,
+  }) async {
+    await _aiGate('memory', text, language);
+    memoryRequests.add('${topic.name}|${history.length}|${text.trim()}');
+    if (_crisis('memory', text)) {
+      return AiReply(
+        text: FakeAi.crisisReply,
+        support: true,
+        alerted: _raiseSupport(),
+      );
+    }
+    if (!aiConfigured) throw const AiException(AiProblem.notConfigured);
+    return AiReply(text: memoryQuestion(history.length));
+  }
+
+  @override
+  Future<StoryDraft> memoryWrite(
+    MemoryTopic topic, {
+    required List<MemoryTurn> history,
+    required String language,
+  }) async {
+    await _aiGate('memory', '', language);
+    if (!aiConfigured) throw const AiException(AiProblem.notConfigured);
+    final told = [
+      for (final t in history)
+        if (t.fromSenior) t.text,
+    ];
+    if (told.isEmpty) throw const AiException(AiProblem.tooShort);
+    return StoryDraft(title: storyTitle, body: told.join('\n\n'));
+  }
+
+  MemoryStory _withSharing(MemoryStory s) => MemoryStory(
+    id: s.id,
+    topic: s.topic,
+    title: s.title,
+    body: s.body,
+    createdAt: s.createdAt,
+    sharedWith: {...?storyShares[s.id]},
+    heartsFrom: [
+      for (final c in storyHearts[s.id] ?? const <String>{}) users[c]!.name,
+    ],
+  );
+
+  @override
+  Future<List<MemoryStory>> fetchMemoryStories() async {
+    _maybeFail();
+    return [
+      for (final s in stories)
+        if (storyOwners[s.id] == currentUserId) _withSharing(s),
+    ];
+  }
+
+  @override
+  Future<String> saveMemoryStory({
+    String? id,
+    required MemoryTopic topic,
+    required String title,
+    required String body,
+  }) async {
+    _maybeFail();
+    if (me.role != UserRole.senior) {
+      throw const BackendException(BackendError.unknown);
+    }
+    final storyId = id ?? 'story-${_nextId++}';
+    final old = stories.indexWhere((s) => s.id == storyId);
+    final story = MemoryStory(
+      id: storyId,
+      topic: topic,
+      title: title,
+      body: body,
+      createdAt: old >= 0 ? stories[old].createdAt : _now(),
+    );
+    if (old >= 0) {
+      if (storyOwners[storyId] != currentUserId) {
+        throw const BackendException(BackendError.unknown);
+      }
+      stories[old] = story;
+    } else {
+      stories.add(story);
+      storyOwners[storyId] = currentUserId!;
+    }
+    _storiesChanged();
+    return storyId;
+  }
+
+  @override
+  Future<void> deleteMemoryStory(String id) async {
+    _maybeFail();
+    if (storyOwners[id] != currentUserId) {
+      throw const BackendException(BackendError.unknown);
+    }
+    stories.removeWhere((s) => s.id == id);
+    storyShares.remove(id);
+    storyHearts.remove(id);
+    _storiesChanged();
+  }
+
+  @override
+  Future<void> setStorySharing(String storyId, Set<String> caregiverIds) async {
+    _maybeFail();
+    final owner = storyOwners[storyId];
+    // Only the senior, and only people linked to her (the foreign key).
+    if (owner != currentUserId ||
+        caregiverIds.any(
+          (c) => !links.any((l) => l.seniorId == owner && l.caregiverId == c),
+        )) {
+      throw const BackendException(BackendError.unknown);
+    }
+    storyShares[storyId] = {...caregiverIds};
+    seenStories.removeWhere(
+      (k) =>
+          k.startsWith('$storyId|') && !caregiverIds.contains(k.split('|')[1]),
+    );
+    _storiesChanged();
+  }
+
+  @override
+  Future<List<SharedStory>> fetchSharedStories({String? seniorId}) async {
+    _maybeFail();
+    final me = currentUserId!;
+    return [
+      for (final s in stories.reversed)
+        if ((storyShares[s.id] ?? const {}).contains(me) &&
+            (seniorId == null || storyOwners[s.id] == seniorId))
+          SharedStory(
+            id: s.id,
+            seniorId: storyOwners[s.id]!,
+            topic: s.topic,
+            title: s.title,
+            body: s.body,
+            sharedAt: s.createdAt,
+            seen: seenStories.contains('${s.id}|$me'),
+            hearted: (storyHearts[s.id] ?? const {}).contains(me),
+          ),
+    ];
+  }
+
+  @override
+  Future<void> markStorySeen(String storyId) async {
+    _maybeFail();
+    seenStories.add('$storyId|$currentUserId');
+    _storiesChanged();
+  }
+
+  @override
+  Future<void> setStoryHeart(String storyId, {required bool hearted}) async {
+    _maybeFail();
+    final me = currentUserId!;
+    if (!(storyShares[storyId] ?? const {}).contains(me)) {
+      throw const BackendException(BackendError.unknown);
+    }
+    final hearts = storyHearts.putIfAbsent(storyId, () => {});
+    hearted ? hearts.add(me) : hearts.remove(me);
+    _storiesChanged();
+  }
+
+  @override
+  Stream<void> storyChanges() => _storyEvents.stream;
 }
 
 /// Sprint 5: the AI features, scripted. Mirrors the Edge Function's checks
@@ -1104,10 +1276,30 @@ mixin FakeAi {
     advice: 'Do not reply. Call your bank on the number on your card.',
   );
 
+  /// Sprint 5.5: the nudge returned with the next companion reply.
+  Nudge? nudgeNext;
+
+  /// Memory requests: 'topic|earlier turns|answer'.
+  final memoryRequests = <String>[];
+
+  /// The AI friend's question after [turns] earlier turns.
+  String Function(int turns) memoryQuestion = (turns) =>
+      turns == 0 ? 'What do you remember about it?' : 'Who was there with you?';
+  String storyTitle = 'Hari Raya in Kelantan';
+
+  final stories = <MemoryStory>[];
+  final storyOwners = <String, String>{};
+  final storyShares = <String, Set<String>>{};
+  final storyHearts = <String, Set<String>>{};
+
+  /// 'storyId|caregiverId' once opened.
+  final seenStories = <String>{};
+
   static const maxLengths = {
     'companion': 1000,
     'scam_check': 4000,
     'course_helper': 1000,
+    'memory': 1000,
   };
   static const crisisReply =
       'Befrienders is free and open 24 hours on 03-7627 2929.';
