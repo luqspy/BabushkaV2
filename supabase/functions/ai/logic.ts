@@ -2,7 +2,9 @@
 // tested with Node (`node --test supabase/functions/ai/logic.test.ts`).
 
 export type Lang = 'en' | 'ms';
-export type Mode = 'companion' | 'scam_check' | 'course_helper';
+export type Mode = 'companion' | 'scam_check' | 'course_helper' | 'memory';
+export type Topic = 'childhood' | 'school' | 'wedding' | 'work' | 'festivals' | 'food' | 'other';
+export const topics: Topic[] = ['childhood', 'school', 'wedding', 'work', 'festivals', 'food', 'other'];
 export type Flag = 'distress' | 'medical' | 'abuse';
 export type Verdict = 'likely_scam' | 'suspicious' | 'no_clear_signs';
 
@@ -11,7 +13,12 @@ export const maxLength: Record<Mode, number> = {
   companion: 1000,
   scam_check: 4000,
   course_helper: 1000,
+  memory: 1000,
 };
+
+/** Memory book limits: turns kept in one conversation, and their total length. */
+export const memoryMaxTurns = 40;
+export const memoryMaxChars = 16000;
 
 /** Befrienders Kuala Lumpur, 24 hours (befrienders.org.my, checked 14 Dec 2026). */
 export const befriendersNumber = '03-7627 2929';
@@ -125,10 +132,62 @@ gentle joke or a pleasant fact, never as something that happened to you. Keep
 replies to 2 to 4 sentences, and usually end with one simple question. Do not
 lecture.
 Answer only with JSON of this shape:
-{"reply": string, "distress": boolean, "medical": boolean, "abusive": boolean}
+{"reply": string, "distress": boolean, "medical": boolean, "abusive": boolean,
+ "misses_people": boolean, "mentioned": string}
 "distress": true if they seem hopeless, in crisis, or at risk of harm.
 "medical": true if they asked for medical advice.
+"abusive": true if their message is abusive or sexual.
+"misses_people": true if they say they feel lonely or left out, miss someone,
+  or wish they heard from family or friends more. The app may then offer to
+  call a family member, so in your reply you may gently suggest getting in touch.
+"mentioned": the first name of a family member or friend they talk about in
+  this message (for example "Aminah"), or "" if none.`;
+}
+
+const topicNames: Record<Topic, string> = {
+  childhood: 'growing up (home, kampung, family, games)',
+  school: 'school days (teachers, friends, the journey to school)',
+  wedding: 'their wedding or how they met their spouse',
+  work: 'their first job or working life',
+  festivals: 'festivals (Hari Raya, Chinese New Year, Deepavali, Christmas, or others they celebrate)',
+  food: 'favourite food and recipes, and who cooked them',
+  other: 'any memory they would like to tell',
+};
+
+/** Guides a reminiscence conversation, one gentle question at a time. */
+export function memoryAskPrompt(lang: Lang, name: string, topic: Topic): string {
+  return `${common(lang)}
+Your job: help ${name} remember and tell a story from their life, about
+${topicNames[topic]}, so it can be kept in their memory book for their family.
+This is a gentle reminiscence conversation, not an interview. If there are no
+messages yet, greet them warmly in one sentence (no time of day such as "good
+morning", you do not know the time) and ask one easy, open question about the
+topic. After that, react kindly to what they said in one short
+sentence, then ask ONE follow-up question about a detail they mentioned: who
+was there, what it looked, sounded, smelled or tasted like, how they felt, what
+happened next. Never ask two questions at once. Never correct their memories or
+add facts. If a memory is sad, be gentle, do not push, and offer to talk about
+something happier. After about six of their answers, also mention that they can
+tap "Make this into a story" whenever they are ready.
+Answer only with JSON of this shape:
+{"reply": string, "distress": boolean, "abusive": boolean}
+"distress": true if they seem hopeless, in crisis, or at risk of harm.
 "abusive": true if their message is abusive or sexual.`;
+}
+
+/** Turns the conversation into a short story in the senior's own words. */
+export function memoryWritePrompt(lang: Lang, name: string, topic: Topic): string {
+  return `${common(lang)}
+Your job: turn the conversation below into a short story for ${name}'s memory
+book, about ${topicNames[topic]}. Write it in the first person, as ${name}
+telling it ("I remember..."), in ${languageName(lang)}, keeping their own words
+and phrases wherever you can. Use ONLY what they said: never add people, places,
+dates, feelings or events they did not mention. Leave out the questions and
+anything that is not part of the memory. 80 to 250 words, in short paragraphs
+separated by a blank line. Give it a short, warm title of at most 8 words.
+Answer only with JSON of this shape:
+{"title": string, "story": string}
+If they did not tell enough to make a story, answer {"title": "", "story": ""}.`;
 }
 
 export function scamPrompt(lang: Lang): string {
@@ -234,6 +293,49 @@ export function readHelper(text: string) {
   const answer = cleanText(j?.answer, 2000);
   if (!j || !answer) return null;
   return { answer, medical: j.medical === true };
+}
+
+export function readCompanionNudge(text: string) {
+  const j = readJson(text);
+  return {
+    missesPeople: j?.misses_people === true,
+    mentioned: cleanText(j?.mentioned, 60) ?? '',
+  };
+}
+
+export function readMemoryAsk(text: string) {
+  const j = readJson(text);
+  const reply = cleanText(j?.reply, 1500);
+  if (!j || !reply) return null;
+  return { reply, distress: j.distress === true, abusive: j.abusive === true };
+}
+
+/** The written story, or 'too_short' when there was not enough to write one. */
+export function readMemoryStory(text: string) {
+  const j = readJson(text);
+  if (!j) return null;
+  const title = cleanText(j.title, 120);
+  const story = cleanText(j.story, 6000);
+  if (!title || !story) return 'too_short' as const;
+  return { title, story };
+}
+
+/**
+ * Which linked family member a nudge should suggest: the one she named, if
+ * any (by first name or full name), otherwise the first one. Null when she has
+ * nobody linked. Only names already linked to her are ever suggested.
+ */
+export function pickNudgePerson<T extends { name: string }>(people: T[], mentioned: string): T | null {
+  if (people.length === 0) return null;
+  const m = normalise(mentioned);
+  if (m !== '') {
+    const hit = people.find((p) => {
+      const full = normalise(p.name);
+      return full === m || full.split(' ').includes(m) || full.startsWith(`${m} `);
+    });
+    if (hit) return hit;
+  }
+  return people[0];
 }
 
 /** Which guardrail flag, if any, to record for a companion reply. */

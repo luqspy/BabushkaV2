@@ -1,6 +1,8 @@
-// Babushka! `ai` Edge Function (Sprint 5).
+// Babushka! `ai` Edge Function (Sprint 5, memory book and nudges Sprint 5.5).
 //
-// POST { mode, lang, text, lesson_id?, history? } with the senior's session.
+// POST { mode, lang, text, lesson_id?, history?, step?, topic? } with the
+// senior's session. Memory mode: step "ask" (the next gentle question; text may
+// be empty to begin) or "write" (the story from the conversation in history).
 // The provider key stays here (GEMINI_API_KEY); the app never sees it.
 //
 // Order of checks: signed in → senior → AI consent → valid input → crisis words
@@ -9,8 +11,10 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import {
   candidateText, companionFlag, companionPrompt, crisisReply, helperPrompt, type Lang,
-  maskPrivateNumbers, maxLength, type Mode, readCompanion, readHelper, readScam,
-  scamPrompt, scamUserText, soundsLikeCrisis,
+  maskPrivateNumbers, maxLength, memoryAskPrompt, memoryMaxChars, memoryMaxTurns,
+  memoryWritePrompt, type Mode, pickNudgePerson, readCompanion, readCompanionNudge,
+  readHelper, readMemoryAsk, readMemoryStory, readScam, scamPrompt, scamUserText,
+  soundsLikeCrisis, type Topic, topics,
 } from './logic.ts';
 
 const cors = {
@@ -79,6 +83,42 @@ async function askGemini(system: string, turns: Turn[], temperature: number): Pr
   return text;
 }
 
+/**
+ * A memory conversation sent by the app (it is kept on the phone until she
+ * saves a story). Null when it is malformed or too long.
+ */
+function readTurns(raw: unknown, maxTurns: number, maxChars: number): Turn[] | null {
+  if (raw === undefined || raw === null) return [];
+  if (!Array.isArray(raw) || raw.length > maxTurns) return null;
+  let total = 0;
+  const out: Turn[] = [];
+  for (const t of raw) {
+    if ((t?.role !== 'user' && t?.role !== 'model') || typeof t.text !== 'string') return null;
+    total += t.text.length;
+    if (t.text.length > 2000 || total > maxChars) return null;
+    out.push({ role: t.role, text: t.role === 'user' ? maskPrivateNumbers(t.text).text : t.text });
+  }
+  return out;
+}
+
+/** Today's nudge toward a linked family member, if she has not had one today. */
+async function nudgeFor(senior: string, mentioned: string) {
+  const { data: links } = await admin.from('senior_caregivers')
+    .select('caregiver_id, profiles!senior_caregivers_caregiver_id_fkey(full_name)')
+    .eq('senior_id', senior);
+  const people = (links ?? [])
+    // deno-lint-ignore no-explicit-any
+    .map((l: any) => ({ id: l.caregiver_id as string, name: (l.profiles?.full_name ?? '') as string }))
+    .filter((p) => p.name.trim() !== '')
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const person = pickNudgePerson(people, mentioned);
+  const { data: fresh } = await admin.rpc('take_nudge', {
+    p_senior: senior, p_caregiver: person?.id ?? null,
+  });
+  if (fresh !== true) return null;
+  return { caregiver_id: person?.id ?? null, name: person?.name ?? null };
+}
+
 async function setFlag(requestId: number, flag: string | null) {
   if (flag) await admin.from('ai_requests').update({ flag }).eq('id', requestId);
 }
@@ -127,7 +167,19 @@ Deno.serve(async (req) => {
   const mode = body?.mode as Mode;
   const lang: Lang = body?.lang === 'ms' ? 'ms' : 'en';
   const text = typeof body?.text === 'string' ? body.text.trim() : '';
-  if (!['companion', 'scam_check', 'course_helper'].includes(mode) || text === '') {
+  const step = body?.step === 'write' ? 'write' : 'ask';
+  const topic = body?.topic as Topic;
+  let memoryTurns: Turn[] = [];
+  if (mode === 'memory') {
+    const turns = readTurns(body?.history, memoryMaxTurns, memoryMaxChars);
+    if (!topics.includes(topic) || turns === null) return fail(400, 'bad_request');
+    memoryTurns = turns;
+    // She answers once it has begun; "write" needs something she said.
+    if (step === 'ask' && text === '' && turns.length > 0) return fail(400, 'bad_request');
+    if (step === 'write' && !turns.some((t) => t.role === 'user')) {
+      return fail(400, 'bad_request');
+    }
+  } else if (!['companion', 'scam_check', 'course_helper'].includes(mode) || text === '') {
     return fail(400, 'bad_request');
   }
   if (text.length > maxLength[mode]) {
@@ -137,7 +189,7 @@ Deno.serve(async (req) => {
   const { text: safeText, masked } = maskPrivateNumbers(text);
 
   // ---- crisis words: a fixed reply, caregivers told, the AI never called
-  if (mode !== 'scam_check' && soundsLikeCrisis(text)) {
+  if (mode !== 'scam_check' && text !== '' && soundsLikeCrisis(text)) {
     const quota = await admin.rpc('ai_take_quota', { p_user: user.id, p_mode: mode });
     if (quota.data?.request_id) await setFlag(quota.data.request_id, 'distress');
     const { data: alerted } = await admin.rpc('raise_support_alert', { p_senior: user.id });
@@ -146,6 +198,9 @@ Deno.serve(async (req) => {
       const session = await companionSession(user.id);
       await saveMessage(session, 'user', safeText, 'distress');
       await saveMessage(session, 'assistant', reply, null);
+      return json(200, { reply, support: true, alerted: alerted ?? [], masked, nudge: null });
+    }
+    if (mode === 'memory') {
       return json(200, { reply, support: true, alerted: alerted ?? [], masked });
     }
     return json(200, { answer: reply, support: true, alerted: alerted ?? [], masked });
@@ -183,6 +238,34 @@ Deno.serve(async (req) => {
       const result = readScam(out);
       if (!result) throw new AiFailed('ai_failed');
       return json(200, { ...result, masked });
+    }
+
+    // ------------------------------------------------------------ memory book
+    if (mode === 'memory') {
+      const name = (profile.full_name as string).trim().slice(0, 60);
+      if (step === 'write') {
+        const out = await askGemini(memoryWritePrompt(lang, name, topic), [
+          ...memoryTurns,
+          { role: 'user', text: 'Please write my story now.' },
+        ], 0.4);
+        const story = readMemoryStory(out);
+        if (!story) throw new AiFailed('ai_failed');
+        if (story === 'too_short') return fail(422, 'too_short');
+        return json(200, { ...story, masked });
+      }
+      const turns: Turn[] = text === ''
+        ? [{ role: 'user', text: 'Please begin.' }]
+        : [...memoryTurns, { role: 'user', text: safeText }];
+      const out = await askGemini(memoryAskPrompt(lang, name, topic), turns, 0.7);
+      const result = readMemoryAsk(out);
+      if (!result) throw new AiFailed('ai_failed');
+      await setFlag(requestId, result.distress ? 'distress' : result.abusive ? 'abuse' : null);
+      let alerted: string[] = [];
+      if (result.distress) {
+        const { data } = await admin.rpc('raise_support_alert', { p_senior: user.id });
+        alerted = data ?? [];
+      }
+      return json(200, { reply: result.reply, support: result.distress, alerted, masked });
     }
 
     // --------------------------------------------------------- course helper
@@ -231,7 +314,12 @@ Deno.serve(async (req) => {
       const { data } = await admin.rpc('raise_support_alert', { p_senior: user.id });
       alerted = data ?? [];
     }
-    return json(200, { reply: result.reply, support: result.distress, alerted, masked });
+    // Nudge toward family: never during a crisis, at most once a day.
+    const wish = readCompanionNudge(out);
+    const nudge = wish.missesPeople && !result.distress
+      ? await nudgeFor(user.id, wish.mentioned)
+      : null;
+    return json(200, { reply: result.reply, support: result.distress, alerted, masked, nudge });
   } catch (e) {
     if (e instanceof AiFailed) return fail(e.code === 'blocked' ? 422 : 502, e.code);
     console.error(e);
