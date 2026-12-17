@@ -7,15 +7,19 @@ import '../../core/backend/ai_models.dart';
 import '../../core/backend/backend.dart';
 import '../../core/backend/models.dart';
 import '../../core/clock.dart';
+import '../../core/settings/settings_controller.dart';
+import '../../core/speech/speaker.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
 import '../../core/widgets/info_panel.dart';
+import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../health/health_format.dart';
 import '../learn/learning_format.dart';
 import '../learn/read_aloud.dart';
 import 'ai_shared.dart';
+import 'nudge_card.dart';
 
 /// The senior's companion chat, oldest message first.
 final companionChatProvider = FutureProvider<List<ChatMessage>>((ref) async {
@@ -56,6 +60,7 @@ class _CompanionState extends ConsumerState<_Companion> {
   Object? _error;
   String? _problem;
   AiReply? _lastReply;
+  Nudge? _nudge;
   bool _scrolledOnOpen = false;
 
   @override
@@ -93,6 +98,7 @@ class _CompanionState extends ConsumerState<_Companion> {
       _problem = null;
       _error = null;
       _lastReply = null;
+      _nudge = null;
       _controller.clear();
     });
     _showComposer();
@@ -108,7 +114,16 @@ class _CompanionState extends ConsumerState<_Companion> {
       setState(() {
         _pending = null;
         _lastReply = reply;
+        _nudge = reply.nudge;
       });
+      // Talk or type (Sprint 5.5): read the reply aloud by itself when she
+      // chose that in Settings, so a whole conversation can be spoken.
+      if (ref.read(settingsProvider).readRepliesAloud) {
+        final speaker = ref.read(speakerProvider);
+        if (await speaker.canSpeak(language) && mounted) {
+          speaker.speak(reply.text, languageCode: language);
+        }
+      }
     } catch (e) {
       if (!mounted) return;
       if (e case AiException(problem: AiProblem.noConsent)) {
@@ -202,6 +217,14 @@ class _CompanionState extends ConsumerState<_Companion> {
       title: l10n.navAiFriend,
       children: [
         InfoPanel(icon: Icons.smart_toy_outlined, body: l10n.aiNotice),
+        const SizedBox(height: AppTokens.gap),
+        ActionCard(
+          icon: Icons.auto_stories_rounded,
+          tone: BadgeTone.lilac,
+          title: l10n.memoryBook,
+          description: l10n.memoryBookHint,
+          onTap: () => context.push('/senior/memories'),
+        ),
         const SizedBox(height: AppTokens.gap * 1.5),
         if (!chat.hasValue && chat.hasError) ...[
           ErrorPanel(aiErrorText(l10n, chat.error!)),
@@ -248,6 +271,13 @@ class _CompanionState extends ConsumerState<_Companion> {
             SupportPanel(alerted: reply.alerted),
             const SizedBox(height: AppTokens.gap),
           ],
+          if (_nudge case final nudge?) ...[
+            NudgeCard(
+              nudge: nudge,
+              onClose: () => setState(() => _nudge = null),
+            ),
+            const SizedBox(height: AppTokens.gap),
+          ],
           if (_lastReply?.masked ?? false) ...[
             const MaskedNote(),
             const SizedBox(height: AppTokens.gap),
@@ -283,6 +313,7 @@ class _CompanionState extends ConsumerState<_Companion> {
             busyText: l10n.aiWriting,
             problem: _problem,
             onSubmit: _send,
+            canSpeak: true,
           ),
           const SizedBox(height: AppTokens.gap * 1.5),
           if (messages.isNotEmpty) ...[

@@ -16,7 +16,9 @@ import '../../features/family/scan_code_screen.dart';
 import '../../features/family/senior_family_screen.dart';
 import '../../features/ai/companion_screen.dart';
 import '../../features/ai/course_helper_screen.dart';
+import '../../features/ai/memory_book.dart';
 import '../../features/ai/scam_check_screen.dart';
+import '../../features/ai/shared_stories.dart';
 import '../../features/learn/badges_screen.dart';
 import '../../features/learn/course_screen.dart';
 import '../../features/learn/learn_screen.dart';
@@ -180,6 +182,21 @@ final routerProvider = Provider<GoRouter>((ref) {
           // AI (Sprint 5).
           needsAccount('companion', (_, _) => const CompanionScreen()),
           needsAccount('scam-check', (_, _) => const ScamCheckScreen()),
+          // Memory book (Sprint 5.5).
+          needsAccount(
+            'memories',
+            (_, _) => const MemoryBookScreen(),
+            routes: [
+              needsAccount('new', (_, _) => const NewMemoryScreen()),
+              needsAccount(
+                ':storyId',
+                (_, state) => StoryScreen(
+                  storyId: state.pathParameters['storyId']!,
+                  justSaved: state.uri.queryParameters['saved'] == '1',
+                ),
+              ),
+            ],
+          ),
           needsAccount('medicine', (_, _) => const MedicineTodayScreen()),
           needsAccount(
             'medicine/list',
@@ -259,6 +276,21 @@ final routerProvider = Provider<GoRouter>((ref) {
                   seniorId: state.pathParameters['seniorId']!,
                   medicineId: state.pathParameters['medicineId'],
                 ),
+              ),
+              GoRoute(
+                path: 'stories',
+                builder: (_, state) => SharedStoriesScreen(
+                  seniorId: state.pathParameters['seniorId']!,
+                ),
+                routes: [
+                  GoRoute(
+                    path: ':storyId',
+                    builder: (_, state) => SharedStoryScreen(
+                      seniorId: state.pathParameters['seniorId']!,
+                      storyId: state.pathParameters['storyId']!,
+                    ),
+                  ),
+                ],
               ),
               GoRoute(
                 path: 'map',
