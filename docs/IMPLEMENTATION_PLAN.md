@@ -52,6 +52,7 @@ Each sprint ends with a deliverables report and a stop for review.
 | 3 | **Geofencing & Map** | Opt-in location sharing, live caregiver map, safe zones, enter/exit detection, alerts, 30-day retention |
 | 4 | **Learning** | Course catalogue, large-text lesson player with TTS, quizzes, progress, badges, seeded courses (Device Basics, Scam Safety, WhatsApp, Online Banking, plus Booking a Ride and Groceries Online from the proposal's everyday needs) |
 | 5 | **AI** | Emotional-support companion, "Is this a scam?" checker, course helper; guardrails (no medical advice, distress → Befrienders hotline + caregiver alert), rate limits |
+| 5.5 | **AI friend extensions** | Talk or type (speech input, replies read aloud), Memory book (guided life-story sessions, stories the senior can share with chosen family), nudges toward family (call now; message after Sprint 6). Plan: `docs/sprints/SPRINT_5_5_PLAN.md`, report: `SPRINT_5_5.md` |
 | 6 | **Messaging** | Family 1:1 chat, interest channels, realtime, unread badges, report/block, moderation queue |
 | 7 | **Admin Web** | Dashboard analytics, user management, course CMS, moderation tools, audit log viewer |
 | 8 | **Integration & QA** | Accessibility pass (font scale, contrast, TTS), BM translations, unit/widget/integration tests, demo data, user/caregiver/admin guides, APK build |
@@ -63,7 +64,7 @@ owns their module across sprints:
 
 | Member | Module | Sprints |
 |--------|--------|---------|
-| Luqmaan Hyder Bhat | Admin & Auth | 1, 7 |
+| Luqmaan Hyder Bhat | Admin & Auth; AI friend extensions | 1, 5.5, 7 |
 | Parisa Abbas | Health Tracker | 2 |
 | Raza Momin | Geofencing & Map | 3 |
 | Leena Khan | Courses & Learning | 4 |

@@ -231,6 +231,21 @@ After changing `supabase/config.jsonc`, restart the stack
 - To clear the AI data: `delete from ai_sessions; delete from ai_requests;
   delete from support_alerts;` in Supabase Studio's SQL editor.
 
+### Trying Sprint 5.5 (AI friend extensions)
+
+Serve the `ai` function with the Gemini key, as for Sprint 5.
+
+- **Talk or type:** in the AI friend, tap **Speak**, talk, then **Stop listening**. The
+  words appear in the box; tap **Send**. Needs a phone or a browser with a microphone
+  (Chrome or Edge on `localhost`). Settings → **AI friend replies** → **Read it aloud too**
+  reads each reply by itself.
+- **Memory book:** **My memory book** on the home screen → **Tell a new story** → a
+  topic → answer two or three questions → **Make this into a story** → **Save** → tick
+  Aminah. Then sign in as Aminah (012-000 0002): "Mak Siti shared a story with you".
+- **Nudges:** tell the AI friend "I miss Aminah". The card to call her comes at most
+  once a day; to see it again, run `delete from ai_nudges;` in Supabase Studio.
+- To clear it all: `delete from memory_stories; delete from ai_nudges;`
+
 ## Project layout
 
 ```
