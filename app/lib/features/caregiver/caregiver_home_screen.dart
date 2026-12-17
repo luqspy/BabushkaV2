@@ -16,6 +16,7 @@ import '../../core/widgets/illustration.dart';
 import '../../core/widgets/info_panel.dart';
 import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../ai/shared_stories.dart';
 import '../ai/support_alert.dart';
 import '../health/health_format.dart';
 import '../health/health_providers.dart';
@@ -47,6 +48,7 @@ class CaregiverHomeScreen extends ConsumerWidget {
           for (final link in value) _SosBanner(link: link),
           for (final link in value) SupportBanner(link: link),
           for (final link in value) _AwayBanner(link: link),
+          for (final link in value) StoryBanner(link: link),
           for (final link in value) ...[
             _SeniorCard(link: link),
             const SizedBox(height: AppTokens.gap),

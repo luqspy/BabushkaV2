@@ -19,6 +19,7 @@ import '../health/health_logic.dart';
 import '../health/health_providers.dart';
 import '../location/location_providers.dart';
 import '../location/location_section.dart';
+import '../ai/shared_stories.dart';
 import '../ai/support_alert.dart';
 import 'remove_link_dialog.dart';
 
@@ -237,6 +238,19 @@ class _Summary extends ConsumerWidget {
           l10n.medicineSection,
           medicines,
           'medicine',
+        ),
+        section(
+          Icons.auto_stories_rounded,
+          BadgeTone.lilac,
+          l10n.storiesTitle(link.otherName),
+          muted(
+            Icons.auto_stories_outlined,
+            storiesStatus(
+              l10n,
+              ref.watch(sharedStoriesProvider(link.seniorId)),
+            ),
+          ),
+          'stories',
         ),
         section(
           Icons.lock_person_rounded,
