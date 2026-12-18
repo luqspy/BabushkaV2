@@ -858,6 +858,7 @@ class SupabaseBackend implements Backend {
     required List<MemoryTurn> history,
     required String text,
     required String language,
+    MemoryStart start = const MemoryStart(),
   }) => _ai({
     'mode': 'memory',
     'step': 'ask',
@@ -865,13 +866,20 @@ class SupabaseBackend implements Backend {
     'lang': language,
     'text': text,
     'history': _memoryHistory(history),
+    ..._memoryStart(start),
   }, AiReply.fromJson);
+
+  Map<String, dynamic> _memoryStart(MemoryStart start) => {
+    'about': ?start.about,
+    'story_id': ?start.story?.id,
+  };
 
   @override
   Future<StoryDraft> memoryWrite(
     MemoryTopic topic, {
     required List<MemoryTurn> history,
     required String language,
+    MemoryStart start = const MemoryStart(),
   }) => _ai(
     {
       'mode': 'memory',
@@ -880,6 +888,7 @@ class SupabaseBackend implements Backend {
       'lang': language,
       'text': '',
       'history': _memoryHistory(history),
+      ..._memoryStart(start),
     },
     (j) => StoryDraft(title: j['title'] as String, body: j['story'] as String),
   );
@@ -1036,6 +1045,88 @@ class SupabaseBackend implements Backend {
         event: sb.PostgresChangeEvent.all,
         schema: 'public',
         table: table,
+        callback: notify,
+      );
+    }
+    channel.subscribe();
+    return controller.stream;
+  }
+
+  @override
+  Future<MemoryNotes> fetchMemoryNotes() => _guard(() async {
+    final me = currentUserId!;
+    final topics = await _client
+        .from('memory_topics')
+        .select('id, note_key, kind, label, mentions, score, last_at')
+        .eq('senior_id', me);
+    final events = await _client
+        .from('memory_events')
+        .select('id, event_type, year, age, quote, last_at')
+        .eq('senior_id', me);
+    return MemoryNotes(
+      topics: [
+        for (final r in topics)
+          TopicNote(
+            id: (r['id'] as num).toInt(),
+            key: r['note_key'] as String,
+            kind: NoteKind.fromName(r['kind'] as String),
+            label: r['label'] as String,
+            mentions: (r['mentions'] as num).toInt(),
+            score: (r['score'] as num).toDouble(),
+            lastAt: _instant(r['last_at']),
+          ),
+      ],
+      events: [
+        for (final r in events)
+          if (LifeEventType.fromName(r['event_type'] as String) case final t?)
+            LifeEventNote(
+              id: (r['id'] as num).toInt(),
+              type: t,
+              year: (r['year'] as num?)?.toInt(),
+              age: (r['age'] as num?)?.toInt(),
+              quote: r['quote'] as String,
+              lastAt: _instant(r['last_at']),
+            ),
+      ],
+    );
+  });
+
+  @override
+  Future<void> removeTopicNote(int id) => _guard(
+    () => _client.rpc<void>(
+      'remove_memory_note',
+      params: {'p_kind': 'topic', 'p_id': id},
+    ),
+  );
+
+  @override
+  Future<void> removeEventNote(int id) => _guard(
+    () => _client.rpc<void>(
+      'remove_memory_note',
+      params: {'p_kind': 'event', 'p_id': id},
+    ),
+  );
+
+  @override
+  Stream<void> noteChanges() {
+    final me = currentUserId;
+    if (me == null) return const Stream.empty();
+    late final sb.RealtimeChannel channel;
+    final controller = StreamController<void>(
+      onCancel: () => _client.removeChannel(channel),
+    );
+    void notify(sb.PostgresChangePayload _) => controller.add(null);
+    channel = _client.channel('notes:$me:${_channelCount++}');
+    for (final table in ['memory_topics', 'memory_events']) {
+      channel.onPostgresChanges(
+        event: sb.PostgresChangeEvent.all,
+        schema: 'public',
+        table: table,
+        filter: sb.PostgresChangeFilter(
+          type: sb.PostgresChangeFilterType.eq,
+          column: 'senior_id',
+          value: me,
+        ),
         callback: notify,
       );
     }

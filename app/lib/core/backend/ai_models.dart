@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 // Sprint 5: the AI companion, scam checker and course helper, and the
 // "may need support" alert caregivers get when a chat sounds like a crisis.
 
@@ -242,4 +244,143 @@ class SharedStory {
   final DateTime sharedAt;
   final bool seen;
   final bool hearted;
+}
+
+// ------------------------------------------------------------ Sprint 5.6 --
+
+/// Where a memory conversation starts from: a subject from her memory notes
+/// ([about]), or a saved [story] she wants to remember more about.
+class MemoryStart {
+  const MemoryStart({this.about, this.story});
+
+  final String? about;
+  final MemoryStory? story;
+
+  bool get isRevisit => story != null;
+}
+
+/// What a topic note is about.
+enum NoteKind {
+  person,
+  place,
+  theme,
+  phrase;
+
+  static NoteKind fromName(String name) =>
+      values.firstWhere((k) => k.name == name, orElse: () => phrase);
+}
+
+/// Something she often talks about, found by fixed rules (no AI) in her
+/// messages to the AI friend. Only she sees it.
+class TopicNote {
+  const TopicNote({
+    required this.id,
+    required this.key,
+    required this.kind,
+    required this.label,
+    required this.mentions,
+    required this.score,
+    required this.lastAt,
+  });
+
+  final int id;
+
+  /// e.g. "theme:cooking", "place:muar".
+  final String key;
+  final NoteKind kind;
+
+  /// Her own word or name; for themes, the theme's id (shown translated).
+  final String label;
+
+  /// Separate messages that mentioned it.
+  final int mentions;
+
+  /// The score as it was at [lastAt].
+  final double score;
+  final DateTime lastAt;
+
+  /// The score now: halved for every 30 days since it was last mentioned.
+  double scoreAt(DateTime now) {
+    final days = now.difference(lastAt).inMinutes / (60 * 24);
+    return score * math.pow(0.5, math.max(0, days) / 30);
+  }
+}
+
+/// The kinds of life event the rules notice.
+enum LifeEventType {
+  marriage,
+  birth,
+  moved,
+  work,
+  retired,
+  school,
+  loss,
+  festival;
+
+  static LifeEventType? fromName(String name) =>
+      values.where((t) => t.name == name).firstOrNull;
+
+  /// The memory book topic a story about this event belongs to.
+  MemoryTopic get topic => switch (this) {
+    marriage => MemoryTopic.wedding,
+    work || retired => MemoryTopic.work,
+    school => MemoryTopic.school,
+    festival => MemoryTopic.festivals,
+    birth || moved || loss => MemoryTopic.other,
+  };
+}
+
+/// A life event she mentioned, with a short quote of her own words.
+class LifeEventNote {
+  const LifeEventNote({
+    required this.id,
+    required this.type,
+    required this.quote,
+    required this.lastAt,
+    this.year,
+    this.age,
+  });
+
+  final int id;
+  final LifeEventType type;
+  final int? year;
+  final int? age;
+  final String quote;
+  final DateTime lastAt;
+}
+
+/// Her memory notes, as shown in the memory book.
+class MemoryNotes {
+  const MemoryNotes({required this.topics, required this.events});
+
+  static const empty = MemoryNotes(topics: [], events: []);
+
+  /// A topic is shown once it came up in at least this many messages.
+  static const minMentions = 2;
+
+  /// At most this many topics are shown.
+  static const maxShown = 10;
+
+  final List<TopicNote> topics;
+  final List<LifeEventNote> events;
+
+  /// The topics to show: mentioned at least twice, strongest first.
+  List<TopicNote> shownTopics(DateTime now) {
+    final shown = [
+      for (final t in topics)
+        if (t.mentions >= minMentions) t,
+    ]..sort((a, b) => b.scoreAt(now).compareTo(a.scoreAt(now)));
+    return shown.take(maxShown).toList();
+  }
+
+  /// Events in the order they happened (those without a year last).
+  List<LifeEventNote> get shownEvents => [...events]
+    ..sort((a, b) {
+      if (a.year != null && b.year != null) return a.year!.compareTo(b.year!);
+      if (a.year != null) return -1;
+      if (b.year != null) return 1;
+      return a.lastAt.compareTo(b.lastAt);
+    });
+
+  bool get isEmpty => topics.isEmpty && events.isEmpty;
 }

@@ -17,6 +17,7 @@ import '../../features/family/senior_family_screen.dart';
 import '../../features/ai/companion_screen.dart';
 import '../../features/ai/course_helper_screen.dart';
 import '../../features/ai/memory_book.dart';
+import '../backend/ai_models.dart';
 import '../../features/ai/scam_check_screen.dart';
 import '../../features/ai/shared_stories.dart';
 import '../../features/learn/badges_screen.dart';
@@ -187,7 +188,16 @@ final routerProvider = Provider<GoRouter>((ref) {
             'memories',
             (_, _) => const MemoryBookScreen(),
             routes: [
-              needsAccount('new', (_, _) => const NewMemoryScreen()),
+              needsAccount('new', (_, state) {
+                final q = state.uri.queryParameters;
+                return NewMemoryScreen(
+                  topic: MemoryTopic.values
+                      .where((t) => t.name == q['topic'])
+                      .firstOrNull,
+                  about: q['about'],
+                  storyId: q['story'],
+                );
+              }),
               needsAccount(
                 ':storyId',
                 (_, state) => StoryScreen(

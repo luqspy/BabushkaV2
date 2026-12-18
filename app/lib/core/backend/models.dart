@@ -40,7 +40,10 @@ enum ConsentType {
   terms,
   locationSharing('location_sharing'),
   healthSharing('health_sharing'),
-  aiChat('ai_chat');
+  aiChat('ai_chat'),
+
+  /// Keeping notes of what she talks about (Sprint 5.6).
+  memoryNotes('memory_notes');
 
   const ConsentType([this.dbName]);
 

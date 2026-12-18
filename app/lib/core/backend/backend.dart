@@ -186,6 +186,7 @@ abstract interface class Backend {
     required List<MemoryTurn> history,
     required String text,
     required String language,
+    MemoryStart start = const MemoryStart(),
   });
 
   /// Senior only. Writes a short story from the conversation, in her words.
@@ -194,6 +195,7 @@ abstract interface class Backend {
     MemoryTopic topic, {
     required List<MemoryTurn> history,
     required String language,
+    MemoryStart start = const MemoryStart(),
   });
 
   /// Senior only. Her memory book, newest first.
@@ -225,6 +227,23 @@ abstract interface class Backend {
 
   /// Fires when stories are shared, unshared or get a heart.
   Stream<void> storyChanges();
+
+  // -------------------------------------------------------- Sprint 5.6 --
+  // Memory notes: what she often talks about, found by fixed rules on the
+  // server. Kept only while she has said yes (ConsentType.memoryNotes);
+  // saying no deletes them all.
+
+  /// Senior only. Her topic and life-event notes.
+  Future<MemoryNotes> fetchMemoryNotes();
+
+  /// Senior only. Deletes one note; it is not noted again.
+  Future<void> removeTopicNote(int id);
+
+  /// Senior only. Deletes one life event note; it is not noted again.
+  Future<void> removeEventNote(int id);
+
+  /// Fires when a note is added or changes.
+  Stream<void> noteChanges();
 }
 
 /// Null in preview builds without server details (see `Env.hasBackend`);

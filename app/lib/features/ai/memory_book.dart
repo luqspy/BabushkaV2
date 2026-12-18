@@ -18,11 +18,17 @@ import '../health/health_format.dart';
 import '../learn/learning_format.dart';
 import '../learn/read_aloud.dart';
 import 'ai_shared.dart';
+import 'memory_notes.dart';
 
 // Memory book (Sprint 5.5): the AI friend asks gentle questions about a part
 // of her life, one at a time (reminiscence), then writes a short story in her
 // own words. The conversation stays on the phone; only a story she saves is
 // stored, and it stays private until she shares it with chosen family.
+//
+// Sprint 5.6: presented as a way to recall and keep life stories (never as
+// treatment). A story can start from one of her memory notes, and a saved
+// story can be revisited ("Remember more about this") to add new details.
+// Questions are never a quiz: "Skip this question" is always offered.
 
 /// The senior's saved stories, newest first. Reloads when family send a heart.
 final memoryStoriesProvider = FutureProvider<List<MemoryStory>>((ref) async {
@@ -169,6 +175,8 @@ class _Book extends ConsumerWidget {
           ),
           _ => const Center(child: CircularProgressIndicator()),
         },
+        const SizedBox(height: AppTokens.gap * 1.5),
+        const MemoryNotesSection(),
       ],
     );
   }
@@ -178,18 +186,32 @@ class _Book extends ConsumerWidget {
 
 /// Choose a topic, answer the AI friend's questions, then review the story
 /// and save it (or throw it away).
+///
+/// Started from a memory note, [topic] and [about] are given and the topic
+/// list is skipped. With [storyId], she remembers more about a saved story
+/// and the story is updated (Sprint 5.6).
 class NewMemoryScreen extends StatelessWidget {
-  const NewMemoryScreen({super.key});
+  const NewMemoryScreen({super.key, this.topic, this.about, this.storyId});
+
+  final MemoryTopic? topic;
+  final String? about;
+  final String? storyId;
 
   @override
   Widget build(BuildContext context) => AiConsentGate(
-    title: AppLocalizations.of(context).memoryNew,
-    child: const _NewMemory(),
+    title: storyId == null
+        ? AppLocalizations.of(context).memoryNew
+        : AppLocalizations.of(context).memoryRememberTitle,
+    child: _NewMemory(topic: topic, about: about, storyId: storyId),
   );
 }
 
 class _NewMemory extends ConsumerStatefulWidget {
-  const _NewMemory();
+  const _NewMemory({this.topic, this.about, this.storyId});
+
+  final MemoryTopic? topic;
+  final String? about;
+  final String? storyId;
 
   @override
   ConsumerState<_NewMemory> createState() => _NewMemoryState();
@@ -217,7 +239,51 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
   AiReply? _support;
   bool _masked = false;
 
+  /// Where the conversation starts from (a note, or a saved story).
+  MemoryStart _start = const MemoryStart();
+
+  /// Remembering more about a saved story that could not be found.
+  bool _storyGone = false;
+
   bool get _started => _turns.any((t) => t.fromSenior);
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.storyId case final id?) {
+      _openStory(id);
+    } else if (widget.topic case final topic?) {
+      _topic = topic;
+      final about = widget.about?.trim() ?? '';
+      if (about.isNotEmpty) {
+        _start = MemoryStart(
+          about: about.length > 80 ? about.substring(0, 80) : about,
+        );
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _ask();
+      });
+    }
+  }
+
+  Future<void> _openStory(String id) async {
+    try {
+      final stories = await ref.read(memoryStoriesProvider.future);
+      final story = stories.where((s) => s.id == id).firstOrNull;
+      if (!mounted) return;
+      if (story == null) {
+        setState(() => _storyGone = true);
+        return;
+      }
+      setState(() {
+        _topic = story.topic;
+        _start = MemoryStart(story: story);
+      });
+      await _ask();
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
 
   @override
   void dispose() {
@@ -258,7 +324,13 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
     try {
       final reply = await ref
           .read(backendProvider)!
-          .memoryAsk(topic, history: history, text: text, language: language);
+          .memoryAsk(
+            topic,
+            history: history,
+            text: text,
+            language: language,
+            start: _start,
+          );
       if (!mounted) return;
       setState(() {
         _asking = false;
@@ -271,6 +343,7 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
       });
     } catch (e) {
       if (!mounted) return;
+      recheckAiConsent(ref, e);
       setState(() {
         _asking = false;
         _error = e;
@@ -302,7 +375,12 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
     try {
       final draft = await ref
           .read(backendProvider)!
-          .memoryWrite(_topic!, history: _turns, language: languageOf(context));
+          .memoryWrite(
+            _topic!,
+            history: _turns,
+            language: languageOf(context),
+            start: _start,
+          );
       if (!mounted) return;
       _title.text = draft.title;
       _body.text = draft.body;
@@ -312,6 +390,7 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
       });
     } catch (e) {
       if (!mounted) return;
+      recheckAiConsent(ref, e);
       setState(() {
         _writing = false;
         _error = e;
@@ -335,12 +414,22 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
     try {
       final id = await ref
           .read(backendProvider)!
-          .saveMemoryStory(topic: _topic!, title: title, body: body);
+          .saveMemoryStory(
+            id: _start.story?.id,
+            topic: _topic!,
+            title: title,
+            body: body,
+          );
       ref.invalidate(memoryStoriesProvider);
       if (!mounted) return;
-      context.pushReplacement('/senior/memories/$id?saved=1');
+      if (_start.isRevisit) {
+        context.pop();
+      } else {
+        context.pushReplacement('/senior/memories/$id?saved=1');
+      }
     } catch (e) {
       if (!mounted) return;
+      recheckAiConsent(ref, e);
       setState(() {
         _saving = false;
         _error = e;
@@ -350,6 +439,10 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
 
   Future<void> _throwAway() async {
     final l10n = AppLocalizations.of(context);
+    if (_start.isRevisit) {
+      context.pop();
+      return;
+    }
     if (!await _confirm(
       context,
       title: l10n.memoryThrowTitle,
@@ -385,11 +478,29 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
         if (!didPop) _leave();
       },
       child: AppPage(
-        title: _topic == null
-            ? l10n.memoryChooseTopic
-            : topicLabel(l10n, _topic!),
+        title:
+            _start.story?.title ??
+            (_topic == null
+                ? (widget.storyId == null
+                      ? l10n.memoryChooseTopic
+                      : l10n.memoryRememberTitle)
+                : topicLabel(l10n, _topic!)),
         onBack: _started ? _leave : null,
-        children: _topic == null
+        children: _storyGone
+            ? [
+                InfoPanel(
+                  icon: Icons.info_outline_rounded,
+                  body: l10n.storyGone,
+                ),
+              ]
+            : _topic == null && widget.storyId != null
+            ? [
+                if (_error case final error?)
+                  ErrorPanel(aiErrorText(l10n, error))
+                else
+                  const Center(child: CircularProgressIndicator()),
+              ]
+            : _topic == null
             ? _chooseTopic(l10n)
             : _draft == null
             ? _conversation(l10n, busy)
@@ -479,6 +590,15 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
             onSubmit: _sendAnswer,
             canSpeak: true,
           ),
+        // Never a quiz: she can always pass on a question.
+        if (!full && !_turns.last.fromSenior) ...[
+          const SizedBox(height: AppTokens.gap),
+          OutlinedButton.icon(
+            onPressed: busy ? null : () => _ask(text: l10n.memorySkipSaid),
+            icon: const Icon(Icons.skip_next_rounded),
+            label: Text(l10n.memorySkip),
+          ),
+        ],
         if (_started) ...[
           const SizedBox(height: AppTokens.gap * 1.5),
           Text(l10n.memoryMakeHint, style: text.bodyLarge),
@@ -496,7 +616,10 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
   List<Widget> _review(AppLocalizations l10n) {
     final text = Theme.of(context).textTheme;
     return [
-      Text(l10n.memoryReviewHint, style: text.bodyLarge),
+      Text(
+        _start.isRevisit ? l10n.memoryRevisitReviewHint : l10n.memoryReviewHint,
+        style: text.bodyLarge,
+      ),
       const SizedBox(height: AppTokens.gap),
       ReadAloudButton(parts: [_title.text, _body.text]),
       const SizedBox(height: AppTokens.gap),
@@ -527,13 +650,23 @@ class _NewMemoryState extends ConsumerState<_NewMemory> {
       FilledButton.icon(
         onPressed: _saving ? null : _save,
         icon: const Icon(Icons.bookmark_added_rounded),
-        label: Text(_saving ? l10n.saving : l10n.memorySave),
+        label: Text(
+          _saving
+              ? l10n.saving
+              : _start.isRevisit
+              ? l10n.memoryUpdate
+              : l10n.memorySave,
+        ),
       ),
       const SizedBox(height: 12),
       OutlinedButton.icon(
         onPressed: _saving ? null : _throwAway,
-        icon: const Icon(Icons.delete_outline_rounded),
-        label: Text(l10n.memoryThrowAway),
+        icon: Icon(
+          _start.isRevisit ? Icons.undo_rounded : Icons.delete_outline_rounded,
+        ),
+        label: Text(
+          _start.isRevisit ? l10n.memoryKeepOld : l10n.memoryThrowAway,
+        ),
       ),
     ];
   }
@@ -803,6 +936,19 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
             ],
           ],
           const SizedBox(height: AppTokens.gap * 1.5),
+          FilledButton.tonalIcon(
+            onPressed: _busy
+                ? null
+                : () => context.push(
+                    Uri(
+                      path: '/senior/memories/new',
+                      queryParameters: {'story': story.id},
+                    ).toString(),
+                  ),
+            icon: const Icon(Icons.psychology_alt_rounded),
+            label: Text(l10n.memoryRemember),
+          ),
+          const SizedBox(height: AppTokens.gap),
           OutlinedButton.icon(
             onPressed: _busy
                 ? null
