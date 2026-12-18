@@ -1,6 +1,7 @@
-// Babushka! `ai` Edge Function (Sprint 5, memory book and nudges Sprint 5.5).
+// Babushka! `ai` Edge Function (Sprint 5, memory book and nudges Sprint 5.5,
+// retries and memory notes Sprint 5.6).
 //
-// POST { mode, lang, text, lesson_id?, history?, step?, topic? } with the
+// POST { mode, lang, text, lesson_id?, history?, step?, topic?, about?, story_id? } with the
 // senior's session. Memory mode: step "ask" (the next gentle question; text may
 // be empty to begin) or "write" (the story from the conversation in history).
 // The provider key stays here (GEMINI_API_KEY); the app never sees it.
@@ -10,12 +11,14 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import {
-  candidateText, companionFlag, companionPrompt, crisisReply, helperPrompt, type Lang,
+  candidateText, companionFlag, companionPrompt, crisisReply, geminiAttempts,
+  geminiDeadlineMs, helperPrompt, type Lang, retryableStatus,
   maskPrivateNumbers, maxLength, memoryAskPrompt, memoryMaxChars, memoryMaxTurns,
-  memoryWritePrompt, type Mode, pickNudgePerson, readCompanion, readCompanionNudge,
+  memoryAboutMax, type MemoryStart, memoryWritePrompt, type Mode, pickNudgePerson, readCompanion, readCompanionNudge,
   readHelper, readMemoryAsk, readMemoryStory, readScam, scamPrompt, scamUserText,
   soundsLikeCrisis, type Topic, topics,
 } from './logic.ts';
+import { notesFrom } from './notes.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -35,6 +38,7 @@ const url = Deno.env.get('SUPABASE_URL')!;
 const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const geminiKey = Deno.env.get('GEMINI_API_KEY') ?? '';
 const geminiModel = Deno.env.get('GEMINI_MODEL') || 'gemini-3.5-flash-lite';
+const geminiFallback = Deno.env.get('GEMINI_FALLBACK_MODEL') ?? 'gemini-3.1-flash-lite';
 const geminiBase = Deno.env.get('GEMINI_BASE_URL') ||
   'https://generativelanguage.googleapis.com/v1beta';
 
@@ -48,39 +52,65 @@ class AiFailed extends Error {
   }
 }
 
-/** One call to Gemini; returns the reply text. */
-async function askGemini(system: string, turns: Turn[], temperature: number): Promise<string> {
-  let res: Response;
-  try {
-    res = await fetch(`${geminiBase}/models/${geminiModel}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
-      signal: AbortSignal.timeout(25_000),
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
-        generationConfig: {
-          temperature,
-          maxOutputTokens: 800,
-          responseMimeType: 'application/json',
-        },
-      }),
-    });
-  } catch (e) {
-    console.error('Gemini unreachable', e);
-    throw new AiFailed('ai_failed');
+/**
+ * Asks Gemini and returns the reply text. Busy or failed answers, and replies
+ * that [usable] rejects (broken JSON), are tried again: the main model three
+ * times, then the fallback model, all within [geminiDeadlineMs]. Only the
+ * status and the try are logged, never her words.
+ */
+async function askGemini(
+  system: string,
+  turns: Turn[],
+  temperature: number,
+  usable: (text: string) => boolean = () => true,
+): Promise<string> {
+  const deadline = Date.now() + geminiDeadlineMs;
+  const tries = geminiAttempts(geminiModel, geminiFallback);
+  let blocked = false;
+  for (const [i, attempt] of tries.entries()) {
+    if (attempt.waitMs > 0) await new Promise((r) => setTimeout(r, attempt.waitMs));
+    const left = deadline - Date.now();
+    if (left < 2_000) break;
+    const label = `try ${i + 1}/${tries.length} (${attempt.model})`;
+    let res: Response;
+    try {
+      res = await fetch(`${geminiBase}/models/${attempt.model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
+        signal: AbortSignal.timeout(Math.min(20_000, left)),
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
+          generationConfig: {
+            temperature,
+            maxOutputTokens: 800,
+            responseMimeType: 'application/json',
+          },
+        }),
+      });
+    } catch (e) {
+      console.error('Gemini unreachable', label, (e as Error)?.name);
+      continue;
+    }
+    const body = await res.json().catch(() => null);
+    if (!res.ok) {
+      console.error('Gemini error', res.status, label);
+      if (retryableStatus(res.status)) continue;
+      break;
+    }
+    const text = candidateText(body);
+    if (text === null) {
+      // Blocked by the safety filter: asking again would give the same.
+      console.warn('Gemini gave no text', label,
+        // deno-lint-ignore no-explicit-any
+        (body as any)?.candidates?.[0]?.finishReason ?? (body as any)?.promptFeedback?.blockReason);
+      blocked = true;
+      break;
+    }
+    if (usable(text)) return text;
+    console.warn('Gemini reply not usable', label);
   }
-  const body = await res.json().catch(() => null);
-  if (!res.ok) {
-    console.error('Gemini error', res.status, JSON.stringify(body)?.slice(0, 500));
-    throw new AiFailed('ai_failed');
-  }
-  const text = candidateText(body);
-  if (text === null) {
-    console.warn('Gemini gave no text', JSON.stringify(body)?.slice(0, 500));
-    throw new AiFailed('blocked');
-  }
-  return text;
+  throw new AiFailed(blocked ? 'blocked' : 'ai_failed');
 }
 
 /**
@@ -117,6 +147,26 @@ async function nudgeFor(senior: string, mentioned: string) {
   });
   if (fresh !== true) return null;
   return { caregiver_id: person?.id ?? null, name: person?.name ?? null };
+}
+
+/**
+ * Notes what she talked about (memory notes, Sprint 5.6), by fixed rules and
+ * only when she has said yes (checked in the database). Never fails a reply.
+ */
+async function noteWhatSheSaid(senior: string, words: string) {
+  if (words.trim() === '') return;
+  try {
+    const { topics, events } = notesFrom(words);
+    if (topics.length === 0 && events.length === 0) return;
+    const { error } = await admin.rpc('record_memory_notes', {
+      p_senior: senior,
+      p_topics: topics.map(({ key, kind, label }) => ({ key, kind, label })),
+      p_events: events,
+    });
+    if (error) console.error('memory notes', error.code);
+  } catch (e) {
+    console.error('memory notes', (e as Error)?.name);
+  }
 }
 
 async function setFlag(requestId: number, flag: string | null) {
@@ -170,7 +220,25 @@ Deno.serve(async (req) => {
   const step = body?.step === 'write' ? 'write' : 'ask';
   const topic = body?.topic as Topic;
   let memoryTurns: Turn[] = [];
+  const memoryStart: MemoryStart = {};
   if (mode === 'memory') {
+    // Started from a subject in her notes, or from a saved story (Sprint 5.6).
+    if (body?.about !== undefined && body?.about !== null) {
+      if (typeof body.about !== 'string' || body.about.trim() === '' ||
+        body.about.length > memoryAboutMax) return fail(400, 'bad_request');
+      memoryStart.about = maskPrivateNumbers(body.about.trim()).text;
+    }
+    if (body?.story_id !== undefined && body?.story_id !== null) {
+      const { data: story } = typeof body.story_id === 'string'
+        ? await admin.from('memory_stories').select('title, body')
+          .eq('id', body.story_id).eq('senior_id', user.id).maybeSingle()
+        : { data: null };
+      if (!story) return fail(400, 'bad_request');
+      memoryStart.story = {
+        title: maskPrivateNumbers(story.title).text,
+        body: maskPrivateNumbers(story.body).text,
+      };
+    }
     const turns = readTurns(body?.history, memoryMaxTurns, memoryMaxChars);
     if (!topics.includes(topic) || turns === null) return fail(400, 'bad_request');
     memoryTurns = turns;
@@ -234,7 +302,7 @@ Deno.serve(async (req) => {
     if (mode === 'scam_check') {
       const out = await askGemini(scamPrompt(lang), [
         { role: 'user', text: scamUserText(safeText) },
-      ], 0.2);
+      ], 0.2, (t) => readScam(t) !== null);
       const result = readScam(out);
       if (!result) throw new AiFailed('ai_failed');
       return json(200, { ...result, masked });
@@ -244,10 +312,10 @@ Deno.serve(async (req) => {
     if (mode === 'memory') {
       const name = (profile.full_name as string).trim().slice(0, 60);
       if (step === 'write') {
-        const out = await askGemini(memoryWritePrompt(lang, name, topic), [
+        const out = await askGemini(memoryWritePrompt(lang, name, topic, memoryStart), [
           ...memoryTurns,
           { role: 'user', text: 'Please write my story now.' },
-        ], 0.4);
+        ], 0.4, (t) => readMemoryStory(t) !== null);
         const story = readMemoryStory(out);
         if (!story) throw new AiFailed('ai_failed');
         if (story === 'too_short') return fail(422, 'too_short');
@@ -256,10 +324,14 @@ Deno.serve(async (req) => {
       const turns: Turn[] = text === ''
         ? [{ role: 'user', text: 'Please begin.' }]
         : [...memoryTurns, { role: 'user', text: safeText }];
-      const out = await askGemini(memoryAskPrompt(lang, name, topic), turns, 0.7);
+      const out = await askGemini(
+        memoryAskPrompt(lang, name, topic, memoryStart), turns, 0.7,
+        (t) => readMemoryAsk(t) !== null,
+      );
       const result = readMemoryAsk(out);
       if (!result) throw new AiFailed('ai_failed');
       await setFlag(requestId, result.distress ? 'distress' : result.abusive ? 'abuse' : null);
+      if (!result.abusive) await noteWhatSheSaid(user.id, safeText);
       let alerted: string[] = [];
       if (result.distress) {
         const { data } = await admin.rpc('raise_support_alert', { p_senior: user.id });
@@ -282,6 +354,7 @@ Deno.serve(async (req) => {
         helperPrompt(lang, local(course.title), local(lesson!.title), local(lesson!.body)),
         [...history, { role: 'user', text: safeText }],
         0.3,
+        (t) => readHelper(t) !== null,
       );
       const result = readHelper(out);
       if (!result) throw new AiFailed('ai_failed');
@@ -302,6 +375,7 @@ Deno.serve(async (req) => {
       companionPrompt(lang, name),
       [...turns, { role: 'user', text: safeText }],
       0.8,
+      (t) => readCompanion(t) !== null,
     );
     const result = readCompanion(out);
     if (!result) throw new AiFailed('ai_failed');
@@ -309,6 +383,7 @@ Deno.serve(async (req) => {
     await setFlag(requestId, flag);
     await saveMessage(session, 'user', safeText, flag);
     await saveMessage(session, 'assistant', result.reply, null);
+    if (!result.abusive) await noteWhatSheSaid(user.id, safeText);
     let alerted: string[] = [];
     if (result.distress) {
       const { data } = await admin.rpc('raise_support_alert', { p_senior: user.id });
