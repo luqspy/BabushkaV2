@@ -2005,6 +2005,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'AI tidak menjawab sekarang. Sila cuba lagi dalam beberapa minit.';
 
   @override
+  String get aiNeedsConsent =>
+      'Sila baca dan bersetuju dengan notis AI dahulu, kemudian cuba lagi.';
+
+  @override
   String get aiConsentTitle => 'Sebelum anda menggunakan AI';
 
   @override
@@ -2225,12 +2229,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get memoryBook => 'Buku kenangan saya';
 
   @override
-  String get memoryBookHint =>
-      'Ceritakan kisah hidup anda dan simpan untuk keluarga';
+  String get memoryBookHint => 'Ingat dan simpan kisah-kisah hidup anda';
 
   @override
   String get memoryBookIntro =>
-      'Kawan AI anda bertanya soalan lembut tentang hidup anda, satu demi satu, kemudian menulis kisah anda dengan kata-kata anda sendiri. Kisah anda peribadi kecuali anda berkongsi.';
+      'Soalan-soalan lembut membantu anda mengingati dan menyimpan kisah-kisah hidup anda. Latihan ingatan yang kecil untuk dibuat bila-bila hari, dan dikongsi dengan keluarga jika anda mahu. Kisah anda peribadi kecuali anda berkongsi.';
 
   @override
   String get memoryNew => 'Ceritakan kisah baharu';
@@ -2453,4 +2456,153 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get heartTakeBack => 'Tarik balik hati';
+
+  @override
+  String get memoryNotesTitle => 'Perkara yang selalu anda bualkan';
+
+  @override
+  String get memoryEventsTitle => 'Peristiwa hidup yang anda sebut';
+
+  @override
+  String memoryNotesMentions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dibualkan $count kali',
+      one: 'Dibualkan sekali',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memoryTellThis => 'Ceritakan kisah ini';
+
+  @override
+  String get memoryNoteRemove => 'Buang';
+
+  @override
+  String get memoryNoteRemoveTitle => 'Buang catatan ini?';
+
+  @override
+  String get memoryNoteRemoveBody =>
+      'Babushka akan memadamnya dan tidak akan mencatatnya lagi.';
+
+  @override
+  String get memoryNotesOffTitle => 'Catatan tentang apa yang anda bualkan';
+
+  @override
+  String get memoryNotesOffBody =>
+      'Babushka boleh menyimpan catatan tentang orang, tempat dan peristiwa hidup yang anda bualkan dengan kawan AI anda, untuk membantu anda mengingat dan mencadangkan kisah. Hanya anda boleh melihatnya. Anda boleh mematikannya bila-bila masa, dan catatan itu akan dipadam.';
+
+  @override
+  String get memoryNotesTurnOn => 'Hidupkan catatan ingatan';
+
+  @override
+  String get memoryNotesTurnOff => 'Matikan catatan ingatan';
+
+  @override
+  String get memoryNotesOffConfirmTitle => 'Matikan catatan ingatan?';
+
+  @override
+  String get memoryNotesOffConfirmBody =>
+      'Semua catatan anda akan dipadam. Kisah yang anda simpan kekal.';
+
+  @override
+  String get memoryNotesEmpty =>
+      'Belum ada catatan. Semasa anda berbual dengan kawan AI anda, orang, tempat dan peristiwa hidup yang anda sebut akan muncul di sini.';
+
+  @override
+  String get memoryNotesHow =>
+      'Catatan ini dikesan dengan peraturan perkataan yang mudah, bukan oleh AI, jadi ada yang mungkin salah. Buang mana-mana yang anda tidak mahu. Hanya anda boleh melihatnya.';
+
+  @override
+  String get noteThemeCooking => 'Memasak dan makanan';
+
+  @override
+  String get noteThemeFaith => 'Agama dan doa';
+
+  @override
+  String get noteThemeWork => 'Pekerjaan';
+
+  @override
+  String get noteThemeSchool => 'Zaman sekolah';
+
+  @override
+  String get noteThemeFestivals => 'Perayaan';
+
+  @override
+  String get noteThemeHealth => 'Kesihatan';
+
+  @override
+  String get noteThemeGarden => 'Berkebun';
+
+  @override
+  String get noteThemeTravel => 'Perjalanan';
+
+  @override
+  String get noteThemeFamily => 'Keluarga';
+
+  @override
+  String get noteThemeMusic => 'Muzik dan lagu';
+
+  @override
+  String get eventMarriage => 'Berkahwin';
+
+  @override
+  String get eventBirth => 'Kelahiran dalam keluarga';
+
+  @override
+  String get eventMoved => 'Berpindah rumah';
+
+  @override
+  String get eventWork => 'Alam pekerjaan';
+
+  @override
+  String get eventRetired => 'Bersara';
+
+  @override
+  String get eventSchool => 'Persekolahan';
+
+  @override
+  String get eventLoss => 'Kehilangan orang tersayang';
+
+  @override
+  String get eventFestival => 'Perayaan';
+
+  @override
+  String eventYear(int year) {
+    return 'Pada tahun $year';
+  }
+
+  @override
+  String eventAge(int age) {
+    return 'Pada umur $age';
+  }
+
+  @override
+  String eventQuote(String quote) {
+    return 'Anda berkata: “$quote”';
+  }
+
+  @override
+  String get memoryRemember => 'Ingat lebih lagi tentang ini';
+
+  @override
+  String get memoryRememberTitle => 'Ingat lebih lagi';
+
+  @override
+  String get memoryRevisitReviewHint =>
+      'Ini kisah anda bersama apa yang anda ingat. Baca atau dengar, betulkan apa-apa, kemudian kemas kini kisah anda.';
+
+  @override
+  String get memoryUpdate => 'Kemas kini kisah saya';
+
+  @override
+  String get memoryKeepOld => 'Kekalkan kisah seperti dahulu';
+
+  @override
+  String get memorySkip => 'Langkau soalan ini';
+
+  @override
+  String get memorySkipSaid => 'Saya mahu langkau soalan ini.';
 }

@@ -23,6 +23,15 @@ final aiConsentProvider = FutureProvider<bool>((ref) async {
   return backend.hasConsent(ConsentType.aiChat);
 });
 
+/// When the server says she has not agreed to the AI notice (it was withdrawn
+/// on another phone, say), checks again so the notice is shown instead of an
+/// error (Sprint 5.6).
+void recheckAiConsent(WidgetRef ref, Object error) {
+  if (error case AiException(problem: AiProblem.noConsent)) {
+    ref.invalidate(aiConsentProvider);
+  }
+}
+
 /// What went wrong with an AI request, in plain words.
 String aiErrorText(AppLocalizations l10n, Object error) {
   if (error is AiException) {
@@ -39,7 +48,8 @@ String aiErrorText(AppLocalizations l10n, Object error) {
       AiProblem.blocked => l10n.aiBlocked,
       AiProblem.tooShort => l10n.memoryTooShort,
       AiProblem.offline => backendErrorText(l10n, BackendError.offline),
-      AiProblem.noConsent || AiProblem.failed => l10n.aiFailed,
+      AiProblem.noConsent => l10n.aiNeedsConsent,
+      AiProblem.failed => l10n.aiFailed,
     };
   }
   if (error is BackendException) return backendErrorText(l10n, error.error);

@@ -3362,6 +3362,12 @@ abstract class AppLocalizations {
   /// **'The AI is not answering right now. Please try again in a few minutes.'**
   String get aiFailed;
 
+  /// No description provided for @aiNeedsConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read and agree to the AI notice first, then try again.'**
+  String get aiNeedsConsent;
+
   /// No description provided for @aiConsentTitle.
   ///
   /// In en, this message translates to:
@@ -3731,13 +3737,13 @@ abstract class AppLocalizations {
   /// No description provided for @memoryBookHint.
   ///
   /// In en, this message translates to:
-  /// **'Tell a story from your life and keep it for your family'**
+  /// **'Remember and keep the stories of your life'**
   String get memoryBookHint;
 
   /// No description provided for @memoryBookIntro.
   ///
   /// In en, this message translates to:
-  /// **'Your AI friend asks gentle questions about your life, one at a time, then writes your story in your own words. Your stories are private unless you share one.'**
+  /// **'Gentle questions help you remember and keep the stories of your life. A small memory exercise you can do any day, and share with family if you wish. Your stories are private unless you share one.'**
   String get memoryBookIntro;
 
   /// No description provided for @memoryNew.
@@ -4075,6 +4081,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take the heart back'**
   String get heartTakeBack;
+
+  /// No description provided for @memoryNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Things you often talk about'**
+  String get memoryNotesTitle;
+
+  /// No description provided for @memoryEventsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Life events you mentioned'**
+  String get memoryEventsTitle;
+
+  /// No description provided for @memoryNotesMentions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Talked about once} other{Talked about {count} times}}'**
+  String memoryNotesMentions(int count);
+
+  /// No description provided for @memoryTellThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell this story'**
+  String get memoryTellThis;
+
+  /// No description provided for @memoryNoteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get memoryNoteRemove;
+
+  /// No description provided for @memoryNoteRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this note?'**
+  String get memoryNoteRemoveTitle;
+
+  /// No description provided for @memoryNoteRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Babushka will delete it and will not note it again.'**
+  String get memoryNoteRemoveBody;
+
+  /// No description provided for @memoryNotesOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes of what you talk about'**
+  String get memoryNotesOffTitle;
+
+  /// No description provided for @memoryNotesOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Babushka can keep notes of the people, places and life events you talk about with your AI friend, to help you remember and to suggest stories. Only you can see them. You can turn this off at any time, and the notes are deleted.'**
+  String get memoryNotesOffBody;
+
+  /// No description provided for @memoryNotesTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on memory notes'**
+  String get memoryNotesTurnOn;
+
+  /// No description provided for @memoryNotesTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off memory notes'**
+  String get memoryNotesTurnOff;
+
+  /// No description provided for @memoryNotesOffConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off memory notes?'**
+  String get memoryNotesOffConfirmTitle;
+
+  /// No description provided for @memoryNotesOffConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All your notes will be deleted. Your saved stories stay.'**
+  String get memoryNotesOffConfirmBody;
+
+  /// No description provided for @memoryNotesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes yet. As you talk with your AI friend, the people, places and life events you mention will appear here.'**
+  String get memoryNotesEmpty;
+
+  /// No description provided for @memoryNotesHow.
+  ///
+  /// In en, this message translates to:
+  /// **'These notes are found by simple word rules, not by the AI, so some may be wrong. Remove any you do not want. Only you can see them.'**
+  String get memoryNotesHow;
+
+  /// No description provided for @noteThemeCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking and food'**
+  String get noteThemeCooking;
+
+  /// No description provided for @noteThemeFaith.
+  ///
+  /// In en, this message translates to:
+  /// **'Faith and prayer'**
+  String get noteThemeFaith;
+
+  /// No description provided for @noteThemeWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get noteThemeWork;
+
+  /// No description provided for @noteThemeSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School days'**
+  String get noteThemeSchool;
+
+  /// No description provided for @noteThemeFestivals.
+  ///
+  /// In en, this message translates to:
+  /// **'Festivals'**
+  String get noteThemeFestivals;
+
+  /// No description provided for @noteThemeHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get noteThemeHealth;
+
+  /// No description provided for @noteThemeGarden.
+  ///
+  /// In en, this message translates to:
+  /// **'Gardening'**
+  String get noteThemeGarden;
+
+  /// No description provided for @noteThemeTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get noteThemeTravel;
+
+  /// No description provided for @noteThemeFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get noteThemeFamily;
+
+  /// No description provided for @noteThemeMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music and songs'**
+  String get noteThemeMusic;
+
+  /// No description provided for @eventMarriage.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting married'**
+  String get eventMarriage;
+
+  /// No description provided for @eventBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'A birth in the family'**
+  String get eventBirth;
+
+  /// No description provided for @eventMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving home'**
+  String get eventMoved;
+
+  /// No description provided for @eventWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Working life'**
+  String get eventWork;
+
+  /// No description provided for @eventRetired.
+  ///
+  /// In en, this message translates to:
+  /// **'Retiring'**
+  String get eventRetired;
+
+  /// No description provided for @eventSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get eventSchool;
+
+  /// No description provided for @eventLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Losing someone dear'**
+  String get eventLoss;
+
+  /// No description provided for @eventFestival.
+  ///
+  /// In en, this message translates to:
+  /// **'A festival'**
+  String get eventFestival;
+
+  /// No description provided for @eventYear.
+  ///
+  /// In en, this message translates to:
+  /// **'In {year}'**
+  String eventYear(int year);
+
+  /// No description provided for @eventAge.
+  ///
+  /// In en, this message translates to:
+  /// **'At age {age}'**
+  String eventAge(int age);
+
+  /// No description provided for @eventQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'You said: “{quote}”'**
+  String eventQuote(String quote);
+
+  /// No description provided for @memoryRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember more about this'**
+  String get memoryRemember;
+
+  /// No description provided for @memoryRememberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember more'**
+  String get memoryRememberTitle;
+
+  /// No description provided for @memoryRevisitReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is your story with what you remembered. Read it or listen to it, fix anything, then update your story.'**
+  String get memoryRevisitReviewHint;
+
+  /// No description provided for @memoryUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update my story'**
+  String get memoryUpdate;
+
+  /// No description provided for @memoryKeepOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the story as it was'**
+  String get memoryKeepOld;
+
+  /// No description provided for @memorySkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this question'**
+  String get memorySkip;
+
+  /// No description provided for @memorySkipSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'I would rather skip this question.'**
+  String get memorySkipSaid;
 }
 
 class _AppLocalizationsDelegate

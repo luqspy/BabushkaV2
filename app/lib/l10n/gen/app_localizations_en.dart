@@ -2007,6 +2007,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The AI is not answering right now. Please try again in a few minutes.';
 
   @override
+  String get aiNeedsConsent =>
+      'Please read and agree to the AI notice first, then try again.';
+
+  @override
   String get aiConsentTitle => 'Before you use the AI';
 
   @override
@@ -2226,12 +2230,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memoryBook => 'My memory book';
 
   @override
-  String get memoryBookHint =>
-      'Tell a story from your life and keep it for your family';
+  String get memoryBookHint => 'Remember and keep the stories of your life';
 
   @override
   String get memoryBookIntro =>
-      'Your AI friend asks gentle questions about your life, one at a time, then writes your story in your own words. Your stories are private unless you share one.';
+      'Gentle questions help you remember and keep the stories of your life. A small memory exercise you can do any day, and share with family if you wish. Your stories are private unless you share one.';
 
   @override
   String get memoryNew => 'Tell a new story';
@@ -2451,4 +2454,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get heartTakeBack => 'Take the heart back';
+
+  @override
+  String get memoryNotesTitle => 'Things you often talk about';
+
+  @override
+  String get memoryEventsTitle => 'Life events you mentioned';
+
+  @override
+  String memoryNotesMentions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Talked about $count times',
+      one: 'Talked about once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memoryTellThis => 'Tell this story';
+
+  @override
+  String get memoryNoteRemove => 'Remove';
+
+  @override
+  String get memoryNoteRemoveTitle => 'Remove this note?';
+
+  @override
+  String get memoryNoteRemoveBody =>
+      'Babushka will delete it and will not note it again.';
+
+  @override
+  String get memoryNotesOffTitle => 'Notes of what you talk about';
+
+  @override
+  String get memoryNotesOffBody =>
+      'Babushka can keep notes of the people, places and life events you talk about with your AI friend, to help you remember and to suggest stories. Only you can see them. You can turn this off at any time, and the notes are deleted.';
+
+  @override
+  String get memoryNotesTurnOn => 'Turn on memory notes';
+
+  @override
+  String get memoryNotesTurnOff => 'Turn off memory notes';
+
+  @override
+  String get memoryNotesOffConfirmTitle => 'Turn off memory notes?';
+
+  @override
+  String get memoryNotesOffConfirmBody =>
+      'All your notes will be deleted. Your saved stories stay.';
+
+  @override
+  String get memoryNotesEmpty =>
+      'No notes yet. As you talk with your AI friend, the people, places and life events you mention will appear here.';
+
+  @override
+  String get memoryNotesHow =>
+      'These notes are found by simple word rules, not by the AI, so some may be wrong. Remove any you do not want. Only you can see them.';
+
+  @override
+  String get noteThemeCooking => 'Cooking and food';
+
+  @override
+  String get noteThemeFaith => 'Faith and prayer';
+
+  @override
+  String get noteThemeWork => 'Work';
+
+  @override
+  String get noteThemeSchool => 'School days';
+
+  @override
+  String get noteThemeFestivals => 'Festivals';
+
+  @override
+  String get noteThemeHealth => 'Health';
+
+  @override
+  String get noteThemeGarden => 'Gardening';
+
+  @override
+  String get noteThemeTravel => 'Travel';
+
+  @override
+  String get noteThemeFamily => 'Family';
+
+  @override
+  String get noteThemeMusic => 'Music and songs';
+
+  @override
+  String get eventMarriage => 'Getting married';
+
+  @override
+  String get eventBirth => 'A birth in the family';
+
+  @override
+  String get eventMoved => 'Moving home';
+
+  @override
+  String get eventWork => 'Working life';
+
+  @override
+  String get eventRetired => 'Retiring';
+
+  @override
+  String get eventSchool => 'School';
+
+  @override
+  String get eventLoss => 'Losing someone dear';
+
+  @override
+  String get eventFestival => 'A festival';
+
+  @override
+  String eventYear(int year) {
+    return 'In $year';
+  }
+
+  @override
+  String eventAge(int age) {
+    return 'At age $age';
+  }
+
+  @override
+  String eventQuote(String quote) {
+    return 'You said: “$quote”';
+  }
+
+  @override
+  String get memoryRemember => 'Remember more about this';
+
+  @override
+  String get memoryRememberTitle => 'Remember more';
+
+  @override
+  String get memoryRevisitReviewHint =>
+      'Here is your story with what you remembered. Read it or listen to it, fix anything, then update your story.';
+
+  @override
+  String get memoryUpdate => 'Update my story';
+
+  @override
+  String get memoryKeepOld => 'Keep the story as it was';
+
+  @override
+  String get memorySkip => 'Skip this question';
+
+  @override
+  String get memorySkipSaid => 'I would rather skip this question.';
 }
