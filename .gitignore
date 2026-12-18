@@ -14,3 +14,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.iml
+
+# Mascot source art (large; kept on the team drive). See design/mascot/README.md
+design/mascot/raw/
+design/mascot/cutout/
