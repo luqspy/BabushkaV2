@@ -46,6 +46,12 @@ class PhoneSpeechListener implements SpeechListener {
   void Function(ListenProblem?)? _onDone;
   ListenProblem? _problem;
 
+  /// Set while listening with a named language: if the phone then says that
+  /// language is unavailable, listening starts again in the phone's default
+  /// language instead of giving up.
+  Future<void> Function()? _tryDefault;
+  bool _switching = false;
+
   /// The best recognition language for each app language, most preferred
   /// first. Malaysian English understands local names and words best.
   static const _preferred = {
@@ -54,12 +60,20 @@ class PhoneSpeechListener implements SpeechListener {
   };
 
   void _finish() {
+    _tryDefault = null;
     final done = _onDone;
     _onDone = null;
     done?.call(_problem);
   }
 
   void _onError(SpeechRecognitionError e) {
+    final retry = _tryDefault;
+    if (retry != null && _languageErrors.contains(e.errorMsg)) {
+      _tryDefault = null;
+      _switching = true;
+      retry().whenComplete(() => _switching = false);
+      return;
+    }
     _problem = switch (e.errorMsg) {
       'error_no_match' || 'error_speech_timeout' => ListenProblem.noSpeech,
       'error_permission' ||
@@ -71,24 +85,52 @@ class PhoneSpeechListener implements SpeechListener {
     if (e.permanent) _finish();
   }
 
+  static const _languageErrors = {
+    'error_language_not_supported',
+    'error_language_unavailable',
+  };
+
   void _onStatus(String status) {
-    if (status == SpeechToText.doneStatus) _finish();
+    // The first attempt ending is not the end while the default is starting.
+    if (status == SpeechToText.doneStatus && !_switching) _finish();
   }
 
-  /// The phone's locale id for [languageCode], or null when it has none.
+  /// The phone's own id for [languageCode] (exactly as the phone wrote it,
+  /// e.g. `ms_MY` or `ms-MY`), or null when its list does not show one.
+  ///
+  /// Many phones (Android 13 and later, emulators, desktops) give an empty or
+  /// partial list even though they can recognise the language, so null does
+  /// not mean "cannot": see [listenLocales] (Sprint 5.6).
   Future<String?> _localeFor(String languageCode) async {
-    final have = [
-      for (final l in await _speech.locales())
-        l.localeId.replaceAll('-', '_').toLowerCase(),
-    ];
+    List<LocaleName> have;
+    try {
+      have = await _speech.locales();
+    } catch (_) {
+      return null;
+    }
+    return pickLocale(languageCode, [for (final l in have) l.localeId]);
+  }
+
+  /// The best of [available] for [languageCode], keeping the phone's own
+  /// spelling of the id. Visible for tests.
+  static String? pickLocale(String languageCode, List<String> available) {
+    String key(String id) => id.replaceAll('-', '_').toLowerCase();
     for (final want in _preferred[languageCode] ?? [languageCode]) {
-      final w = want.toLowerCase();
-      for (final id in have) {
-        if (id == w || id.startsWith('${w}_')) return id;
+      final w = key(want);
+      for (final id in available) {
+        final k = key(id);
+        if (k == w || k.startsWith('${w}_')) return id;
       }
     }
     return null;
   }
+
+  /// The ids to try, in order: the one the phone listed; otherwise the usual
+  /// id for the language, then the phone's default language (null).
+  static List<String?> listenLocales(String languageCode, String? listed) => [
+    if (listed != null) listed else _preferred[languageCode]!.first,
+    null,
+  ];
 
   @override
   Future<void> start({
@@ -112,32 +154,50 @@ class PhoneSpeechListener implements SpeechListener {
           return;
         }
       }
-      final locale = await _localeFor(languageCode);
-      if (locale == null) {
-        onDone(ListenProblem.unavailable);
-        return;
-      }
+      final listed = await _localeFor(languageCode);
       _onDone = onDone;
-      await _speech.listen(
-        onResult: (SpeechRecognitionResult r) => onWords(r.recognizedWords),
-        listenOptions: SpeechListenOptions(
-          localeId: locale,
-          listenMode: ListenMode.dictation,
-          partialResults: true,
-          cancelOnError: true,
-          // Older people often pause to think: wait a while before stopping.
-          pauseFor: const Duration(seconds: 6),
-          listenFor: const Duration(minutes: 2),
-        ),
-      );
+      final tries = listenLocales(languageCode, listed);
+      for (final (i, locale) in tries.indexed) {
+        try {
+          _tryDefault = locale == null
+              ? null
+              : () => _listen(null, onWords).catchError((Object _) {
+                  _problem = ListenProblem.unavailable;
+                  _finish();
+                });
+          await _listen(locale, onWords);
+          return;
+        } catch (_) {
+          // This id was refused: try the next (finally the phone's default).
+          if (i == tries.length - 1) break;
+        }
+      }
+      _tryDefault = null;
+      _onDone = null;
+      onDone(ListenProblem.unavailable);
     } catch (_) {
       _onDone = null;
       onDone(ListenProblem.failed);
     }
   }
 
+  Future<void> _listen(String? locale, void Function(String) onWords) =>
+      _speech.listen(
+        onResult: (SpeechRecognitionResult r) => onWords(r.recognizedWords),
+        listenOptions: SpeechListenOptions(
+          localeId: locale,
+          listenMode: ListenMode.dictation,
+          partialResults: true,
+          cancelOnError: true,
+          // Older people often pause to think: wait before stopping.
+          pauseFor: const Duration(seconds: 6),
+          listenFor: const Duration(minutes: 2),
+        ),
+      );
+
   @override
   Future<void> stop() async {
+    _tryDefault = null;
     try {
       await _speech.stop();
     } finally {
