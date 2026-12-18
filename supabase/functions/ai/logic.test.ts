@@ -2,9 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  candidateText, companionFlag, crisisReply, maskPrivateNumbers, memoryAskPrompt,
+  candidateText, companionFlag, crisisReply, geminiAttempts, maskPrivateNumbers, memoryAskPrompt,
   memoryWritePrompt, pickNudgePerson, readCompanion, readCompanionNudge, readHelper,
-  readJson, readMemoryAsk, readMemoryStory, readScam, scamUserText, soundsLikeCrisis,
+  readJson, readMemoryAsk, readMemoryStory, readScam, retryableStatus, scamUserText,
+  soundsLikeCrisis,
 } from './logic.ts';
 
 test('crisis phrases in English and Malay, any case or spacing', () => {
@@ -116,4 +117,18 @@ test('nudge: reads the wish and picks only linked people', () => {
   assert.equal(pickNudgePerson(people, 'Ali')?.name, 'Aminah binti Siti');
   assert.equal(pickNudgePerson(people, '')?.name, 'Aminah binti Siti');
   assert.equal(pickNudgePerson([], 'Aminah'), null);
+});
+
+test('busy Gemini: the main model three times, then the fallback once', () => {
+  const tries = geminiAttempts('main-model', 'spare-model');
+  assert.deepEqual(tries.map((t) => t.model), ['main-model', 'main-model', 'main-model', 'spare-model']);
+  assert.deepEqual(tries.map((t) => t.waitMs), [0, 1000, 3000, 0]);
+  // No fallback, or the same model: no fourth try.
+  assert.equal(geminiAttempts('main-model', '').length, 3);
+  assert.equal(geminiAttempts('main-model', 'main-model').length, 3);
+});
+
+test('only busy, quota and server errors are tried again', () => {
+  for (const s of [408, 429, 500, 502, 503, 504]) assert.equal(retryableStatus(s), true, String(s));
+  for (const s of [400, 401, 403, 404]) assert.equal(retryableStatus(s), false, String(s));
 });

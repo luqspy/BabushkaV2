@@ -155,7 +155,43 @@ const topicNames: Record<Topic, string> = {
 };
 
 /** Guides a reminiscence conversation, one gentle question at a time. */
-export function memoryAskPrompt(lang: Lang, name: string, topic: Topic): string {
+/**
+ * Where a memory conversation starts from (Sprint 5.6): a subject she often
+ * talks about (from her memory notes), or a story she already saved and wants
+ * to remember more about.
+ */
+export interface MemoryStart {
+  about?: string;
+  story?: { title: string; body: string };
+}
+
+export const memoryAboutMax = 80;
+
+const storyBlock = (story: { title: string; body: string }) =>
+  `<saved_story title="${story.title.replaceAll('"', "'")}">
+${story.body.replaceAll('</saved_story>', '')}
+</saved_story>`;
+
+function memoryStartText(start: MemoryStart): string {
+  if (start.story) {
+    return `
+They already told this story, saved in their memory book:
+${storyBlock(start.story)}
+Help them remember MORE about it: ask about details that are not in the story
+yet (who else was there, what happened before or after, sounds, smells,
+feelings). Your first message mentions the story by its title.`;
+  }
+  if (start.about) {
+    return `
+They often talk about "${start.about.replaceAll('"', "'")}". Start by inviting
+them to tell a story about it.`;
+  }
+  return '';
+}
+
+export function memoryAskPrompt(
+  lang: Lang, name: string, topic: Topic, start: MemoryStart = {},
+): string {
   return `${common(lang)}
 Your job: help ${name} remember and tell a story from their life, about
 ${topicNames[topic]}, so it can be kept in their memory book for their family.
@@ -167,8 +203,11 @@ sentence, then ask ONE follow-up question about a detail they mentioned: who
 was there, what it looked, sounded, smelled or tasted like, how they felt, what
 happened next. Never ask two questions at once. Never correct their memories or
 add facts. If a memory is sad, be gentle, do not push, and offer to talk about
-something happier. After about six of their answers, also mention that they can
-tap "Make this into a story" whenever they are ready.
+something happier. Never test them: never ask "do you remember", and there are
+no right or wrong answers. If they want to skip a question or cannot recall,
+say that is fine and ask about something else. After about six of their
+answers, also mention that they can tap "Make this into a story" whenever they
+are ready.${memoryStartText(start)}
 Answer only with JSON of this shape:
 {"reply": string, "distress": boolean, "abusive": boolean}
 "distress": true if they seem hopeless, in crisis, or at risk of harm.
@@ -176,7 +215,24 @@ Answer only with JSON of this shape:
 }
 
 /** Turns the conversation into a short story in the senior's own words. */
-export function memoryWritePrompt(lang: Lang, name: string, topic: Topic): string {
+export function memoryWritePrompt(
+  lang: Lang, name: string, topic: Topic, start: MemoryStart = {},
+): string {
+  if (start.story) {
+    return `${common(lang)}
+Your job: ${name} already has this story in their memory book:
+${storyBlock(start.story)}
+In the conversation below they remembered more about it. Rewrite the story so
+it keeps everything already in it and adds ONLY the new details they told in
+the conversation, in the first person, in ${languageName(lang)}, keeping their
+own words wherever you can. Never add people, places, dates, feelings or events
+they did not mention. At most 400 words, in short paragraphs separated by a
+blank line. Keep the title unless the new details change what the story is
+about.
+Answer only with JSON of this shape:
+{"title": string, "story": string}
+If they told nothing new, answer {"title": "", "story": ""}.`;
+  }
   return `${common(lang)}
 Your job: turn the conversation below into a short story for ${name}'s memory
 book, about ${topicNames[topic]}. Write it in the first person, as ${name}
@@ -230,6 +286,31 @@ Answer only with JSON of this shape:
 
 export function scamUserText(message: string): string {
   return `<message>\n${message.replaceAll('</message>', '')}\n</message>`;
+}
+
+// ------------------------------------------------------------- retrying --
+
+/** How long one request may take in all, retries included (Sprint 5.6). */
+export const geminiDeadlineMs = 40_000;
+
+/**
+ * The tries for one request: the main model three times (waiting 1 s, then
+ * 3 s, between them), then the fallback model once if it is a different one.
+ * Gemini's free tier often answers "503 high demand" for a moment.
+ */
+export function geminiAttempts(main: string, fallback: string): { model: string; waitMs: number }[] {
+  const tries = [
+    { model: main, waitMs: 0 },
+    { model: main, waitMs: 1_000 },
+    { model: main, waitMs: 3_000 },
+  ];
+  if (fallback && fallback !== main) tries.push({ model: fallback, waitMs: 0 });
+  return tries;
+}
+
+/** Whether a Gemini HTTP status is worth trying again (busy, quota, server error). */
+export function retryableStatus(status: number): boolean {
+  return status === 408 || status === 429 || status >= 500;
 }
 
 // ---------------------------------------------------------- model answers --
