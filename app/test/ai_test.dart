@@ -235,7 +235,10 @@ void main() {
       await open(tester, f, '/senior/companion');
       expect(find.text('Morning, Siti!'), findsOneWidget);
       expect(
-        find.bySemanticsLabel(RegExp(r'^AI friend, 10:00.*Morning, Siti!')),
+        // On another day the date comes first ("Dec 14, 10:00").
+        find.bySemanticsLabel(
+          RegExp(r'^AI friend, (Dec 14, )?10:00.*Morning, Siti!'),
+        ),
         findsOneWidget,
       );
       await tapText(tester, 'Delete this chat');

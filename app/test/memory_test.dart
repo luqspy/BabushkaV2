@@ -4,6 +4,9 @@ import 'package:babushka/core/models/user_role.dart';
 import 'package:babushka/core/routing/router.dart';
 import 'package:babushka/core/settings/settings_controller.dart';
 import 'package:babushka/core/speech/listener.dart';
+import 'package:babushka/features/ai/ai_shared.dart';
+import 'package:babushka/features/ai/memory_notes.dart';
+import 'package:babushka/l10n/gen/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -113,7 +116,259 @@ String addStory(Family f, {bool shared = false}) {
   return id;
 }
 
+/// Sprint 5.6: Siti has said yes to memory notes, and has some.
+void addNotes(Family f, {bool consent = true}) {
+  if (consent) {
+    f.backend.consents.add((f.siti.id, ConsentType.memoryNotes, true));
+  }
+  f.backend.addNotes(
+    topics: [
+      TopicNote(
+        id: 1,
+        key: 'theme:cooking',
+        kind: NoteKind.theme,
+        label: 'cooking',
+        mentions: 5,
+        score: 5,
+        lastAt: tenAm,
+      ),
+      TopicNote(
+        id: 2,
+        key: 'place:muar',
+        kind: NoteKind.place,
+        label: 'Muar',
+        mentions: 3,
+        score: 3,
+        lastAt: tenAm,
+      ),
+      // Said only once: not shown yet.
+      TopicNote(
+        id: 3,
+        key: 'phrase:kain batik',
+        kind: NoteKind.phrase,
+        label: 'kain batik',
+        mentions: 1,
+        score: 1,
+        lastAt: tenAm,
+      ),
+    ],
+    events: [
+      LifeEventNote(
+        id: 1,
+        type: LifeEventType.marriage,
+        year: 1968,
+        age: 19,
+        quote: 'Saya kahwin di Muar pada tahun 1968.',
+        lastAt: tenAm,
+      ),
+    ],
+  );
+}
+
 void main() {
+  group('Sprint 5.6 fixes', () {
+    test('speech: keeps the phone\'s own spelling of the language', () {
+      expect(PhoneSpeechListener.pickLocale('ms', ['en-US', 'ms-MY']), 'ms-MY');
+      expect(PhoneSpeechListener.pickLocale('en', ['en_MY', 'en_US']), 'en_MY');
+      expect(PhoneSpeechListener.pickLocale('ms', []), isNull);
+    });
+
+    test(
+      'speech: listens anyway when the phone does not list the language',
+      () {
+        expect(PhoneSpeechListener.listenLocales('ms', null), ['ms_MY', null]);
+        expect(PhoneSpeechListener.listenLocales('en', 'en-GB'), [
+          'en-GB',
+          null,
+        ]);
+      },
+    );
+
+    test('no consent on the server asks her to agree, not "not answering"', () {
+      final l10n = lookupAppLocalizations(const Locale('en'));
+      final text = aiErrorText(l10n, const AiException(AiProblem.noConsent));
+      expect(text, contains('agree to the AI notice'));
+      expect(text, isNot(contains('not answering')));
+    });
+
+    test('notes: shown after two mentions, strongest first; old ones fade', () {
+      TopicNote note(int id, double score, int daysAgo) => TopicNote(
+        id: id,
+        key: 'theme:$id',
+        kind: NoteKind.theme,
+        label: '$id',
+        mentions: 2,
+        score: score,
+        lastAt: tenAm.subtract(Duration(days: daysAgo)),
+      );
+      final notes = MemoryNotes(
+        topics: [note(1, 4, 60), note(2, 2, 0), note(3, 3, 0)],
+        events: const [],
+      );
+      // 4 points 60 days ago are worth 1 today.
+      expect(notes.shownTopics(tenAm).map((t) => t.id), [3, 2, 1]);
+      expect(notes.topics.first.scoreAt(tenAm), closeTo(1, 0.01));
+    });
+  });
+
+  group('memory notes', () {
+    testWidgets('off until she turns them on; then empty at first', (
+      tester,
+    ) async {
+      final f = Family();
+      await open(tester, f, '/senior/memories');
+      expect(find.text('Notes of what you talk about'), findsOneWidget);
+      await tapText(tester, 'Turn on memory notes');
+      expect(f.backend.consents.last, (
+        f.siti.id,
+        ConsentType.memoryNotes,
+        true,
+      ));
+      expect(find.textContaining('No notes yet'), findsOneWidget);
+      expect(find.text('Turn off memory notes'), findsOneWidget);
+    });
+
+    testWidgets('topics said twice and life events, in her words', (
+      tester,
+    ) async {
+      final f = Family();
+      addNotes(f);
+      await open(tester, f, '/senior/memories');
+      expect(find.text('Things you often talk about'), findsOneWidget);
+      expect(find.text('Cooking and food'), findsOneWidget);
+      expect(find.text('Talked about 5 times'), findsOneWidget);
+      expect(find.text('Muar'), findsOneWidget);
+      expect(find.text('kain batik'), findsNothing);
+      expect(find.text('Life events you mentioned'), findsOneWidget);
+      expect(find.text('Getting married'), findsOneWidget);
+      expect(find.text('In 1968 · At age 19'), findsOneWidget);
+      expect(find.textContaining('Saya kahwin di Muar'), findsOneWidget);
+      expect(find.textContaining('not by the AI'), findsOneWidget);
+    });
+
+    testWidgets('notes added while she chats appear when she comes back', (
+      tester,
+    ) async {
+      final f = Family();
+      final c = await open(tester, f, '/senior/memories');
+      await tapText(tester, 'Turn on memory notes');
+      expect(find.textContaining('No notes yet'), findsOneWidget);
+      await go(tester, c, '/senior/companion');
+      // Noted by the server while she talks, with no change event.
+      f.backend.eventNotes.add(
+        LifeEventNote(
+          id: 9,
+          type: LifeEventType.work,
+          quote: 'Dulu saya kerja di kilang getah.',
+          lastAt: tenAm,
+        ),
+      );
+      await go(tester, c, '/senior/memories');
+      expect(find.text('Working life'), findsOneWidget);
+    });
+
+    testWidgets('Tell this story starts on that subject, no topic list', (
+      tester,
+    ) async {
+      final f = Family();
+      addNotes(f);
+      final c = await open(tester, f, '/senior/memories');
+      await tapOn(tester, find.text('Tell this story').first);
+      expect(location(c), '/senior/memories/new');
+      expect(find.text('What would you like to remember?'), findsNothing);
+      expect(f.backend.memoryRequests.last, 'food|0|');
+      expect(f.backend.memoryStarts.last.about, 'Cooking and food');
+      expect(find.text('What do you remember about it?'), findsOneWidget);
+    });
+
+    testWidgets('Remove asks first, then the note is gone', (tester) async {
+      final f = Family();
+      addNotes(f);
+      await open(tester, f, '/senior/memories');
+      await tapOn(tester, find.text('Remove').first);
+      expect(find.text('Remove this note?'), findsOneWidget);
+      await tapText(tester, 'Cancel');
+      expect(f.backend.topicNotes, hasLength(3));
+      await tapOn(tester, find.text('Remove').first);
+      await tapOn(tester, find.widgetWithText(FilledButton, 'Remove'));
+      expect(f.backend.topicNotes.map((n) => n.id), isNot(contains(1)));
+      expect(find.text('Cooking and food'), findsNothing);
+    });
+
+    testWidgets('turning notes off asks first and deletes them all', (
+      tester,
+    ) async {
+      final f = Family();
+      addNotes(f);
+      await open(tester, f, '/senior/memories');
+      await tapText(tester, 'Turn off memory notes');
+      expect(
+        find.textContaining('All your notes will be deleted'),
+        findsOneWidget,
+      );
+      await tapOn(
+        tester,
+        find.widgetWithText(FilledButton, 'Turn off memory notes'),
+      );
+      expect(f.backend.topicNotes, isEmpty);
+      expect(f.backend.eventNotes, isEmpty);
+      expect(find.text('Turn on memory notes'), findsOneWidget);
+    });
+  });
+
+  group('remembering more', () {
+    testWidgets('Skip this question passes on it without a wrong answer', (
+      tester,
+    ) async {
+      final f = Family();
+      await open(tester, f, '/senior/memories/new');
+      await tapOn(tester, find.byIcon(Icons.celebration_rounded));
+      await tapText(tester, 'Skip this question');
+      expect(
+        f.backend.memoryRequests.last,
+        'festivals|1|I would rather skip this question.',
+      );
+    });
+
+    testWidgets('adds new details to a saved story, which is updated', (
+      tester,
+    ) async {
+      final f = Family();
+      final id = addStory(f);
+      final c = await open(tester, f, '/senior/memories/$id');
+      await tapText(tester, 'Remember more about this');
+      expect(location(c), '/senior/memories/new');
+      expect(f.backend.memoryStarts.last.story?.id, id);
+      expect(find.text('Hari Raya in Kelantan'), findsWidgets);
+      await type(tester, 'My sister Ani helped with the ketupat.');
+      await tapText(tester, 'Send');
+      await tapText(tester, 'Make this into a story');
+      expect(find.textContaining('with what you remembered'), findsOneWidget);
+      expect(find.text('Keep the story as it was'), findsOneWidget);
+      await tapText(tester, 'Update my story');
+      expect(location(c), '/senior/memories/$id');
+      final story = f.backend.stories.single;
+      expect(story.body, contains('Mak sewed new baju kurung'));
+      expect(story.body, contains('My sister Ani helped with the ketupat.'));
+    });
+
+    testWidgets('keeping the story as it was changes nothing', (tester) async {
+      final f = Family();
+      final id = addStory(f);
+      final c = await open(tester, f, '/senior/memories/$id');
+      await tapText(tester, 'Remember more about this');
+      await type(tester, 'It rained that year.');
+      await tapText(tester, 'Send');
+      await tapText(tester, 'Make this into a story');
+      await tapText(tester, 'Keep the story as it was');
+      expect(location(c), '/senior/memories/$id');
+      expect(
+        f.backend.stories.single.body,
+        'Mak sewed new baju kurung for us.',
+      );
+    });
+  });
+
   group('talk or type', () {
     testWidgets('spoken words fill the box after typed ones; nothing is sent '
         'until Send', (tester) async {
@@ -457,6 +712,7 @@ void main() {
     final id = addStory(f, shared: true);
     f.backend.storyHearts[id] = {f.aminah.id};
     f.backend.nudgeNext = Nudge(caregiverId: f.aminah.id, name: 'Aminah');
+    addNotes(f);
     final mic = FakeListener();
     final c = await pumpApp(
       tester,
@@ -493,6 +749,19 @@ void main() {
     await check('review');
     await go(tester, c, '/senior/memories/$id');
     await check('story');
+    // Sprint 5.6: a story from a note, and remembering more.
+    await go(
+      tester,
+      c,
+      tellStoryRoute(MemoryTopic.food, 'Rendang for Hari Raya'),
+    );
+    await check('story from a note');
+    await go(tester, c, '/senior/memories/new?story=$id');
+    await check('remember more');
+    await type(tester, 'My sister Ani helped with the ketupat.');
+    await tapText(tester, ms ? 'Hantar' : 'Send');
+    await tapText(tester, ms ? 'Jadikan kisah' : 'Make this into a story');
+    await check('remember more: review');
     await go(tester, c, '/settings');
     await check('settings');
 

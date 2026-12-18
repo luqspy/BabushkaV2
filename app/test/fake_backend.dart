@@ -194,6 +194,11 @@ class FakeBackend with FakeAi implements Backend {
   Future<void> recordConsent(ConsentType type, {required bool granted}) async {
     _maybeFail();
     consents.add((currentUserId!, type, granted));
+    // Like the database trigger: saying no deletes every memory note.
+    if (type == ConsentType.memoryNotes && !granted) {
+      topicNotes.clear();
+      eventNotes.clear();
+    }
   }
 
   @override
@@ -1083,9 +1088,11 @@ class FakeBackend with FakeAi implements Backend {
     required List<MemoryTurn> history,
     required String text,
     required String language,
+    MemoryStart start = const MemoryStart(),
   }) async {
     await _aiGate('memory', text, language);
     memoryRequests.add('${topic.name}|${history.length}|${text.trim()}');
+    memoryStarts.add(start);
     if (_crisis('memory', text)) {
       return AiReply(
         text: FakeAi.crisisReply,
@@ -1102,6 +1109,7 @@ class FakeBackend with FakeAi implements Backend {
     MemoryTopic topic, {
     required List<MemoryTurn> history,
     required String language,
+    MemoryStart start = const MemoryStart(),
   }) async {
     await _aiGate('memory', '', language);
     if (!aiConfigured) throw const AiException(AiProblem.notConfigured);
@@ -1110,6 +1118,13 @@ class FakeBackend with FakeAi implements Backend {
         if (t.fromSenior) t.text,
     ];
     if (told.isEmpty) throw const AiException(AiProblem.tooShort);
+    // Remembering more: the saved story with what she added.
+    if (start.story case final story?) {
+      return StoryDraft(
+        title: story.title,
+        body: [story.body, ...told].join('\n\n'),
+      );
+    }
     return StoryDraft(title: storyTitle, body: told.join('\n\n'));
   }
 
@@ -1240,6 +1255,32 @@ class FakeBackend with FakeAi implements Backend {
 
   @override
   Stream<void> storyChanges() => _storyEvents.stream;
+
+  @override
+  Future<MemoryNotes> fetchMemoryNotes() async {
+    _maybeFail();
+    return MemoryNotes(
+      topics: List.of(topicNotes),
+      events: List.of(eventNotes),
+    );
+  }
+
+  @override
+  Future<void> removeTopicNote(int id) async {
+    _maybeFail();
+    topicNotes.removeWhere((n) => n.id == id);
+    _noteEvents.add(null);
+  }
+
+  @override
+  Future<void> removeEventNote(int id) async {
+    _maybeFail();
+    eventNotes.removeWhere((n) => n.id == id);
+    _noteEvents.add(null);
+  }
+
+  @override
+  Stream<void> noteChanges() => _noteEvents.stream;
 }
 
 /// Sprint 5: the AI features, scripted. Mirrors the Edge Function's checks
@@ -1281,6 +1322,24 @@ mixin FakeAi {
 
   /// Memory requests: 'topic|earlier turns|answer'.
   final memoryRequests = <String>[];
+
+  /// Where each memory request started from (Sprint 5.6).
+  final memoryStarts = <MemoryStart>[];
+
+  /// Sprint 5.6: her memory notes (in the app, written by the server).
+  final topicNotes = <TopicNote>[];
+  final eventNotes = <LifeEventNote>[];
+  final _noteEvents = StreamController<void>.broadcast();
+
+  /// Like the server: only kept while she has said yes.
+  void addNotes({
+    List<TopicNote> topics = const [],
+    List<LifeEventNote> events = const [],
+  }) {
+    topicNotes.addAll(topics);
+    eventNotes.addAll(events);
+    _noteEvents.add(null);
+  }
 
   /// The AI friend's question after [turns] earlier turns.
   String Function(int turns) memoryQuestion = (turns) =>

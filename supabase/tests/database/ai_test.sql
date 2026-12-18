@@ -19,7 +19,8 @@ begin
 end $$;
 
 -- Quota (called by the Edge Function with the service role) ------------------------
-select is(public.ai_limits(), '{"per_minute": 6, "per_day": 60}'::jsonb, 'limits');
+-- Sprint 5.6 raised the per-minute limit from 6 to 10.
+select is(public.ai_limits(), '{"per_minute": 10, "per_day": 60}'::jsonb, 'limits');
 select is(
   public.ai_take_quota('11111111-1111-4111-8111-111111111111', 'companion') ->> 'ok',
   'true', 'the first request is allowed');
@@ -28,10 +29,10 @@ select is(
     where user_id = '11111111-1111-4111-8111-111111111111'),
   1, 'and counted, without its text');
 select public.ai_take_quota('11111111-1111-4111-8111-111111111111', 'scam_check')
-  from generate_series(1, 5);
+  from generate_series(1, 9);
 select is(
   public.ai_take_quota('11111111-1111-4111-8111-111111111111', 'course_helper') ->> 'ok',
-  'false', 'a seventh request in a minute is refused, whatever the feature');
+  'false', 'an eleventh request in a minute is refused, whatever the feature');
 select ok(
   (public.ai_take_quota('11111111-1111-4111-8111-111111111111', 'companion')
      ->> 'retry_after_seconds')::int between 1 and 60,
@@ -39,13 +40,13 @@ select ok(
 select is(
   (select count(*)::int from public.ai_requests
     where user_id = '11111111-1111-4111-8111-111111111111'),
-  6, 'refused requests are not counted');
+  10, 'refused requests are not counted');
 
 -- The daily limit counts the last 24 hours.
 update public.ai_requests set created_at = now() - interval '2 hours';
 insert into public.ai_requests (user_id, mode, created_at)
   select '11111111-1111-4111-8111-111111111111', 'companion', now() - interval '3 hours'
-    from generate_series(1, 54);
+    from generate_series(1, 50);
 select is(
   public.ai_take_quota('11111111-1111-4111-8111-111111111111', 'companion') ->> 'ok',
   'false', 'the sixty-first request in a day is refused');
