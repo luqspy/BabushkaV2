@@ -40,6 +40,11 @@ Assumptions, to adjust once the course deadlines are confirmed:
   dates will be adjusted as the team sees fit.
   It was built on 14 December (`S5.5-T01` … `T08` done; the cited reminiscence studies
   are in `docs/research/REMINISCENCE_EVIDENCE.md`).
+- Sprint 5.6 (reliable AI friend and memory notes: Gemini retries, Speak fixed, "Remember
+  more", memory notes found by fixed rules) was added on 15 December after testing Sprint
+  5.5 (tasks `S5.6-T01` … `S5.6-T09`, plan in `docs/sprints/SPRINT_5_6_PLAN.md`), owned by
+  Luqmaan. It takes one week, so Sprints 6–8 moved back another week. It was built on
+  15 December (report in `docs/sprints/SPRINT_5_6.md`).
 - Sprints 3, 4 and 6 only depend on Sprint 1, so with the team working in parallel they can
   overlap; the dates below are the sequential worst case.
 
@@ -51,10 +56,11 @@ Assumptions, to adjust once the course deadlines are confirmed:
 | 3 | Geofencing & Map | Raza | 14 Jan 2027 | 27 Jan 2027 (built 11 Dec 2026) |
 | 4 | Learning | Leena | 28 Jan 2027 | 10 Feb 2027 (built 13 Dec 2026) |
 | 5 | AI | Numaan | 11 Feb 2027 | 24 Feb 2027 (built 14 Dec 2026) |
-| 5.5 | AI friend extensions | Luqmaan | 25 Feb 2027 | 3 Mar 2027 |
-| 6 | Messaging | Numaan | 4 Mar 2027 | 17 Mar 2027 |
-| 7 | Admin Web | Luqmaan | 18 Mar 2027 | 31 Mar 2027 |
-| 8 | Integration & QA | Whole team | 1 Apr 2027 | 14 Apr 2027 |
+| 5.5 | AI friend extensions | Luqmaan | 25 Feb 2027 | 3 Mar 2027 (built 14 Dec 2026) |
+| 5.6 | Reliable AI friend and memory notes | Luqmaan | 4 Mar 2027 | 10 Mar 2027 (built 15 Dec 2026) |
+| 6 | Messaging | Numaan | 11 Mar 2027 | 24 Mar 2027 |
+| 7 | Admin Web | Luqmaan | 25 Mar 2027 | 7 Apr 2027 |
+| 8 | Integration & QA | Whole team | 8 Apr 2027 | 21 Apr 2027 |
 
 ```mermaid
 gantt
@@ -69,7 +75,8 @@ gantt
   Sprint 4 Learning          :s4, after s3, 14d
   Sprint 5 AI                :s5, after s4, 14d
   Sprint 5.5 AI friend extras :s55, after s5, 7d
-  Sprint 6 Messaging         :s6, after s55, 14d
+  Sprint 5.6 AI fixes, notes  :s56, after s55, 7d
+  Sprint 6 Messaging         :s6, after s56, 14d
   Sprint 7 Admin Web         :s7, after s6, 14d
   section Release
   Sprint 8 Integration & QA  :s8, after s7, 14d

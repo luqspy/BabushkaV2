@@ -68,6 +68,16 @@ S5.5-T06,5.5,Nudge card in the AI friend,Luqmaan,2026-12-14,2026-12-14,done,S5.5
 S5.5-T07,5.5,Sprint 5.5 tests,Luqmaan,2026-12-14,2026-12-14,done,S5.5-T03;S5.5-T04;S5.5-T05;S5.5-T06
 S5.5-T08,5.5,Sprint 5.5 report with reminiscence evidence,Luqmaan,2026-12-14,2026-12-14,done,S5.5-T07
 S5.5,5.5,AI friend extensions (talk or type; memory book; nudges toward family),Luqmaan,2027-02-25,2027-03-03,planned,S5
-S6,6,Messaging (family chat; channels; realtime; report and block; moderation queue),Numaan,2027-03-04,2027-03-17,planned,S1-T08
-S7,7,Admin web (analytics; user management; course CMS; moderation; audit log),Luqmaan,2027-03-18,2027-03-31,planned,S4;S6
-S8,8,Integration and QA (accessibility pass; BM review; tests; demo data; guides; APK),Whole team,2027-04-01,2027-04-14,planned,S2;S3;S5;S5.5;S7
+S5.6-T01,5.6,Gemini retries fallback model and failure logging,Luqmaan,2026-12-15,2026-12-15,done,S5.5-T02
+S5.6-T02,5.6,Consent message and per-minute AI limit of 10,Luqmaan,2026-12-15,2026-12-15,done,S5.6-T01
+S5.6-T03,5.6,Speech listener language fixes,Luqmaan,2026-12-15,2026-12-15,done,S5.5-T03
+S5.6-T04,5.6,Memory notes algorithm (rules; no AI) with tests,Luqmaan,2026-12-15,2026-12-15,done,
+S5.6-T05,5.6,Migration for memory notes and consent,Luqmaan,2026-12-15,2026-12-15,done,S5.5-T01
+S5.6-T06,5.6,Edge Function records memory notes,Luqmaan,2026-12-15,2026-12-15,done,S5.6-T04;S5.6-T05
+S5.6-T07,5.6,Memory book wording; Remember more; notes screens,Luqmaan,2026-12-15,2026-12-15,done,S5.6-T05;S5.6-T06
+S5.6-T08,5.6,Sprint 5.6 tests,Luqmaan,2026-12-15,2026-12-15,done,S5.6-T01;S5.6-T02;S5.6-T03;S5.6-T04;S5.6-T05;S5.6-T06;S5.6-T07
+S5.6-T09,5.6,Sprint 5.6 report,Luqmaan,2026-12-15,2026-12-15,done,S5.6-T08
+S5.6,5.6,Reliable AI friend and memory notes (retries; speech fix; remember more; memory notes),Luqmaan,2027-03-04,2027-03-10,planned,S5.5
+S6,6,Messaging (family chat; channels; realtime; report and block; moderation queue),Numaan,2027-03-11,2027-03-24,planned,S1-T08
+S7,7,Admin web (analytics; user management; course CMS; moderation; audit log),Luqmaan,2027-03-25,2027-04-07,planned,S4;S6
+S8,8,Integration and QA (accessibility pass; BM review; tests; demo data; guides; APK),Whole team,2027-04-08,2027-04-21,planned,S2;S3;S5;S5.5;S5.6;S7

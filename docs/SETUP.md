@@ -94,6 +94,8 @@ the key on the server. Without a key they say "The AI helper is not switched on 
    ```
 
    Optional: `GEMINI_MODEL=` another Gemini model id (default `gemini-3.5-flash-lite`).
+   Optional: `GEMINI_FALLBACK_MODEL=` the model tried once when the main one is busy
+   after 3 tries (default `gemini-3.1-flash-lite`; set it empty to turn the fallback off).
 3. Serve the function with the key, in its own terminal, while you try the AI features:
 
    ```powershell
