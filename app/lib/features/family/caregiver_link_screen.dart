@@ -10,7 +10,7 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/busy_button.dart';
 import '../../core/widgets/code_input.dart';
 import '../../core/widgets/error_panel.dart';
-import '../../core/widgets/illustration.dart';
+import '../../core/widgets/mascot.dart';
 import '../../l10n/gen/app_localizations.dart';
 
 /// Caregiver: type the senior's 6-digit code (or scan their QR code on a
@@ -74,7 +74,7 @@ class _CaregiverLinkScreenState extends ConsumerState<CaregiverLinkScreen> {
     final name = _linkedName;
     if (name != null) {
       return AppPage(
-        hero: const ClayIcon(Illustration.oyen, size: 132),
+        hero: const Mascot(MascotPose.idle, size: 132),
         title: l10n.linkedTo(name),
         children: [
           Text(l10n.linkedToBody(name), style: text.bodyLarge),

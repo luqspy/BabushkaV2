@@ -7,7 +7,7 @@ import '../../l10n/gen/app_localizations.dart';
 
 /// Senior bottom bar, after Grab's: flat and full width, every item an icon
 /// with its word underneath (G10, G16), the current one in green on a mint
-/// pill. The AI friend item shows Oyen, the mascot.
+/// pill. The AI friend item shows Kuro, the mascot.
 class SeniorNavBar extends StatelessWidget {
   const SeniorNavBar({
     super.key,

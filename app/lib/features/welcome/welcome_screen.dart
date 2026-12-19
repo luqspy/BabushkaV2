@@ -7,10 +7,10 @@ import '../../core/models/user_role.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/info_panel.dart';
-import '../../core/widgets/illustration.dart';
+import '../../core/widgets/mascot.dart';
 import '../../l10n/gen/app_localizations.dart';
 
-/// Entry screen, laid out like an onboarding page: Oyen the mascot, a large
+/// Entry screen, laid out like an onboarding page: Kuro the mascot, a large
 /// title, one line, then two full-width buttons.
 ///
 /// With a server: "Create an account" and "I already have an account"
@@ -28,7 +28,7 @@ class WelcomeScreen extends ConsumerWidget {
         title: l10n.appTitle,
         semanticTitle: l10n.welcomeTitle,
         subtitle: l10n.welcomeSubtitle,
-        hero: const ClayIcon(Illustration.oyen, size: 168),
+        hero: const Mascot(MascotPose.wave, size: 168),
         children: [
           FilledButton(
             onPressed: () => context.push('/sign-up'),
@@ -47,7 +47,7 @@ class WelcomeScreen extends ConsumerWidget {
       title: l10n.appTitle,
       semanticTitle: l10n.welcomeTitle,
       subtitle: l10n.welcomeSubtitle,
-      hero: const ClayIcon(Illustration.oyen, size: 168),
+      hero: const Mascot(MascotPose.wave, size: 168),
       children: [
         // One filled and one outlined full-width button, as in Grab's
         // onboarding; the senior path is the primary one.

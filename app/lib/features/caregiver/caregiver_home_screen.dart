@@ -12,9 +12,9 @@ import '../../core/reminders/reminders.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
-import '../../core/widgets/illustration.dart';
 import '../../core/widgets/info_panel.dart';
 import '../../core/widgets/tappable_card.dart';
+import '../../core/widgets/mascot.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../ai/shared_stories.dart';
 import '../ai/support_alert.dart';
@@ -333,7 +333,7 @@ class _EmptyState extends StatelessWidget {
     final colors = BabushkaColors.of(context);
     return AppPage(
       title: l10n.caregiverGreeting,
-      hero: const ClayIcon(Illustration.oyen, size: 132),
+      hero: const Mascot(MascotPose.idle, size: 132),
       children: [
         Semantics(
           header: true,
