@@ -10,6 +10,7 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/busy_button.dart';
 import '../../core/widgets/error_panel.dart';
 import '../../core/widgets/info_panel.dart';
+import '../../core/widgets/mascot.dart';
 import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'learning_format.dart';
@@ -189,6 +190,16 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 4),
+              // Kuro cheers a right answer and kindly encourages another try.
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Mascot(
+                  solved ? MascotPose.happy : MascotPose.encourage,
+                  size: Mascot.inlineSize,
+                  hideWhenCrowded: true,
+                ),
+              ),
+              const SizedBox(height: 8),
               InfoPanel(
                 icon: solved
                     ? Icons.check_circle_rounded
@@ -347,6 +358,7 @@ class _ResultView extends StatelessWidget {
     return AppPage(
       lead: course.title.of(lang),
       title: l10n.lessonFinished,
+      hero: const Mascot(MascotPose.happy, hideWhenCrowded: true),
       children: [
         Text(summary, style: text.bodyLarge),
         const SizedBox(height: AppTokens.gap),

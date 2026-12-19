@@ -7,6 +7,7 @@ import '../../core/backend/backend.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
+import '../../core/widgets/mascot.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../learn/learning_format.dart';
 import '../learn/learning_logic.dart';
@@ -134,6 +135,7 @@ class _HelperState extends ConsumerState<_Helper> {
 
     return AppPage(
       title: l10n.helperTitle,
+      hero: const Mascot(MascotPose.idle, hideWhenCrowded: true),
       children: [
         Text(l10n.helperIntro(widget.lessonTitle), style: text.bodyLarge),
         const SizedBox(height: AppTokens.gap * 1.5),
@@ -150,6 +152,8 @@ class _HelperState extends ConsumerState<_Helper> {
             liveRegion: true,
             child: Row(
               children: [
+                const Mascot(MascotPose.thinking, size: Mascot.inlineSize),
+                const SizedBox(width: 12),
                 const SizedBox.square(
                   dimension: 28,
                   child: CircularProgressIndicator(strokeWidth: 3),

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
+import '../../core/widgets/mascot.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'learning_format.dart';
 import 'learning_logic.dart';
@@ -44,6 +45,7 @@ class _LessonScreenState extends State<LessonScreen> {
         return AppPage(
           lead: l10n.lessonOf(lesson.position, course.lessons.length),
           title: lesson.title.of(lang),
+          hero: const Mascot(MascotPose.teaching, hideWhenCrowded: true),
           children: [
             ReadAloudButton(
               // Reading starts with the title, as a person would.
