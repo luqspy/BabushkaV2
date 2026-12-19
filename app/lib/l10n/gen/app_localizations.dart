@@ -3203,7 +3203,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiNotice.
   ///
   /// In en, this message translates to:
-  /// **'I am a computer program, not a person. I cannot give medical advice. In an emergency, press SOS.'**
+  /// **'I\'m Kuro, your AI friend. I am a computer program, not a person. I cannot give medical advice. In an emergency, press SOS.'**
   String get aiNotice;
 
   /// No description provided for @companionStarters.

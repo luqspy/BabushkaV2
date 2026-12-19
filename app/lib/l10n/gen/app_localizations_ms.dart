@@ -1911,7 +1911,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get aiNotice =>
-      'Saya program komputer, bukan manusia. Saya tidak boleh memberi nasihat perubatan. Dalam kecemasan, tekan SOS.';
+      'Saya Kuro, kawan AI anda. Saya program komputer, bukan manusia. Saya tidak boleh memberi nasihat perubatan. Dalam kecemasan, tekan SOS.';
 
   @override
   String get companionStarters => 'Tidak pasti mahu cakap apa? Tekan satu:';

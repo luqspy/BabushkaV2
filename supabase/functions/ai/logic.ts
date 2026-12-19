@@ -120,8 +120,17 @@ Safety rules you must always follow:
   be warm, say they matter, and urge them to call Befrienders on ${befriendersNumber}
   (24 hours) or 999 if in danger.`;
 
+/**
+ * Kuro, the mascot (Sprint 5.7). Only the AI friend and the course helper use
+ * it; the scam checker stays plain.
+ */
+const kuro = `
+In the app you appear as "Kuro", a cartoon black cat with gold glasses. If they
+ask your name, you are Kuro. You are still a computer program, not a real cat
+or a person: never describe a cat's life (food, naps, owners) as your own.`;
+
 export function companionPrompt(lang: Lang, name: string): string {
-  return `${common(lang)}
+  return `${common(lang)}${kuro}
 Your job: be a warm, patient friend to chat with, to ease loneliness. The
 person's name is "${name}"; now and then call them by the short form they would
 use (for example "Siti" for "Siti binti Abdullah", or "Mak Siti" as given).
@@ -268,7 +277,7 @@ already know.`;
 }
 
 export function helperPrompt(lang: Lang, course: string, lesson: string, body: string): string {
-  return `${common(lang)}
+  return `${common(lang)}${kuro}
 Your job: help an older person who is learning to use their phone. They are
 reading the lesson "${lesson}" in the course "${course}"; its text is between
 <lesson> tags. Answer questions about the lesson, and any other question about

@@ -13,6 +13,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
 import '../../core/widgets/info_panel.dart';
+import '../../core/widgets/mascot.dart';
 import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../health/health_format.dart';
@@ -213,8 +214,15 @@ class _CompanionState extends ConsumerState<_Companion> {
     }
     final lastAi = messages.lastWhereOrNull((m) => !m.fromSenior);
 
+    // Kuro waves until the first message, then sits by quietly (Sprint 5.7).
+    final empty = chat.hasValue && messages.isEmpty && _pending == null;
+
     return AppPage(
       title: l10n.navAiFriend,
+      hero: Mascot(
+        empty ? MascotPose.wave : MascotPose.idle,
+        hideWhenCrowded: true,
+      ),
       children: [
         InfoPanel(icon: Icons.smart_toy_outlined, body: l10n.aiNotice),
         const SizedBox(height: AppTokens.gap),
@@ -256,6 +264,8 @@ class _CompanionState extends ConsumerState<_Companion> {
               liveRegion: true,
               child: Row(
                 children: [
+                  const Mascot(MascotPose.thinking, size: Mascot.inlineSize),
+                  const SizedBox(width: 12),
                   const SizedBox.square(
                     dimension: 28,
                     child: CircularProgressIndicator(strokeWidth: 3),
@@ -337,6 +347,7 @@ class _CompanionState extends ConsumerState<_Companion> {
 
 /// One message: the senior's on the right in green, the AI's on the left in
 /// white, each with who and when in words, and Read aloud on the newest reply.
+/// The AI's replies start with Kuro's head, so it is clear who is talking.
 class _Bubble extends StatelessWidget {
   const _Bubble({
     required this.fromSenior,
@@ -389,9 +400,21 @@ class _Bubble extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    '$who · $when',
-                    style: style.bodyMedium?.copyWith(color: colors.muted),
+                  Row(
+                    children: [
+                      if (!fromSenior) ...[
+                        const MascotAvatar(),
+                        const SizedBox(width: 8),
+                      ],
+                      Expanded(
+                        child: Text(
+                          '$who · $when',
+                          style: style.bodyMedium?.copyWith(
+                            color: colors.muted,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 4),
                   Text(text, style: style.bodyLarge),

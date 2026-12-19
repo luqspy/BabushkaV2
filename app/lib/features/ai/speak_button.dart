@@ -4,13 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/speech/listener.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/info_panel.dart';
+import '../../core/widgets/mascot.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../learn/learning_format.dart';
 
 /// "Speak": the phone turns what she says into words in [controller], after
 /// anything already typed. Tap to start, tap again to stop (no press and
 /// hold, which is hard with a tremor). Nothing is sent: she checks the words
-/// and taps Send herself.
+/// and taps Send herself. While listening, Kuro shows the listening pose
+/// beside the words "Listening…" (Sprint 5.7).
 class SpeakButton extends ConsumerStatefulWidget {
   const SpeakButton({super.key, required this.controller, this.enabled = true});
 
@@ -93,10 +95,7 @@ class _SpeakButtonState extends ConsumerState<SpeakButton> {
             liveRegion: true,
             child: Row(
               children: [
-                Icon(
-                  Icons.graphic_eq_rounded,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+                const Mascot(MascotPose.listening, size: Mascot.inlineSize),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(l10n.speakListening, style: text.bodyLarge),

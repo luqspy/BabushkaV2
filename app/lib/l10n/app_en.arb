@@ -1199,7 +1199,7 @@
   "badgeEarnedOn": "Earned on {date}",
   "@badgeEarnedOn": {"placeholders": {"date": {"type": "String"}}},
   "noBadgesYet": "None yet. Finish your first lesson to earn one.",
-  "aiNotice": "I am a computer program, not a person. I cannot give medical advice. In an emergency, press SOS.",
+  "aiNotice": "I'm Kuro, your AI friend. I am a computer program, not a person. I cannot give medical advice. In an emergency, press SOS.",
   "companionStarters": "Not sure what to say? Tap one:",
   "starterLonely": "I feel lonely today",
   "starterCheerful": "Tell me something cheerful",
