@@ -122,7 +122,7 @@ is used: no logo, wordmark, mascots, illustrations or exact colours.
 | 4 | **Settings as chips.** Text size and colour options as rounded chips; the selected one is solid green with a tick and the word "Selected" | Colour is never the only signal (G23). One chip per row when the text is large |
 | 5 | **Welcome as onboarding.** Mascot, large title, one line, then a filled "I am a senior" and an outlined "I look after someone" button | Administrator stays a quiet text button; the preview notice stays |
 
-**Mascot: Oyen.** An orange *kampung* cat (in Malaysia, "oyen" is the everyday name for a
+**Mascot: Oyen** (replaced by Kuro in Sprint 5.7, see below). An orange *kampung* cat (in Malaysia, "oyen" is the everyday name for a
 ginger cat). Original artwork, drawn as SVG with AI assistance for this project. It appears
 on the welcome screen, the caregiver's empty state and as the AI friend's icon, so the AI
 companion has a friendly face while every screen still says plainly that it is an AI
@@ -156,3 +156,30 @@ signature. The team approved each change individually.
 **Declined by the team:** white "I'm OK" card with a green edge, neutral info panels, the
 "I'm OK" card overlapping the band, a centred welcome title, a plain admin link, and a floor
 shadow under Oyen.
+
+## Kuro replaces Oyen (Sprint 5.7)
+
+**What.** Kuro, a black cat with round gold reading glasses and a cream flower scarf, is now the
+app's only mascot. Kuro is on the welcome screen, the caregiver's empty and linked screens,
+the AI friend (nav item, home tile, page top, next to each reply, beside "writing…" and
+"Listening…") and the courses (top of a lesson, the quiz feedback, Lesson done, the lesson
+helper). Oyen's SVGs are deleted.
+
+**Why.** Luqmaan asked for a mascot for the AI friend and the courses, the way many Malaysian
+campaigns and apps use one. Two cats would make it unclear who the helper is, so the team chose
+one. The design comes from Luqmaan's own club mascot; the artwork was generated with Gemini
+(see `design/mascot/README.md`).
+
+| Rule | Why |
+|------|-----|
+| Decoration only: excluded from screen readers; the words beside Kuro always say what is happening | A pose must never be the only signal (G10, G23) |
+| Never floats over content: it sits above the page title or in a row beside text | A corner overlay would cover messages and buttons at Extra large text |
+| Hidden on phones under 400dp wide at Extra large text (page top and quiz) | The words get the room (G4); the welcome and caregiver pictures keep Oyen's behaviour |
+| No looping animation; a 250 ms cross-fade on pose change, none with reduced motion | Constant motion distracts older users |
+| Not on SOS, medicine, check-in or the scam checker | A playful face could make a warning feel less serious |
+| The notice says "I'm Kuro, your AI friend. I am a computer program, not a person." The AI is told its name but never to describe a cat's life as its own | A cartoon face must not blur that the friend is a program |
+| Flat "2.5D" style, not a realistic clay figurine | The first, realistic version looked uncanny |
+| The avatar sits on a pale amber circle | Black fur would disappear on dark surfaces |
+
+The scarf's blue and terracotta are not theme colours. They are kept as part of the character,
+like the clay icons' own colours, and appear only in the pictures.

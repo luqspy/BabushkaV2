@@ -45,6 +45,11 @@ Assumptions, to adjust once the course deadlines are confirmed:
   5.5 (tasks `S5.6-T01` … `S5.6-T09`, plan in `docs/sprints/SPRINT_5_6_PLAN.md`), owned by
   Luqmaan. It takes one week, so Sprints 6–8 moved back another week. It was built on
   15 December (report in `docs/sprints/SPRINT_5_6.md`).
+- Sprint 5.7 (Kuro, a cat mascot for the AI friend and the courses, replacing Oyen) was
+  added on 17 December (tasks `S5.7-T01` … `S5.7-T06`, plan in
+  `docs/sprints/SPRINT_5_7_PLAN.md`), owned by Luqmaan. It takes one week, so Sprints 6–8
+  moved back another week. It was built on 17 December (report in
+  `docs/sprints/SPRINT_5_7.md`).
 - Sprints 3, 4 and 6 only depend on Sprint 1, so with the team working in parallel they can
   overlap; the dates below are the sequential worst case.
 
@@ -58,9 +63,10 @@ Assumptions, to adjust once the course deadlines are confirmed:
 | 5 | AI | Numaan | 11 Feb 2027 | 24 Feb 2027 (built 14 Dec 2026) |
 | 5.5 | AI friend extensions | Luqmaan | 25 Feb 2027 | 3 Mar 2027 (built 14 Dec 2026) |
 | 5.6 | Reliable AI friend and memory notes | Luqmaan | 4 Mar 2027 | 10 Mar 2027 (built 15 Dec 2026) |
-| 6 | Messaging | Numaan | 11 Mar 2027 | 24 Mar 2027 |
-| 7 | Admin Web | Luqmaan | 25 Mar 2027 | 7 Apr 2027 |
-| 8 | Integration & QA | Whole team | 8 Apr 2027 | 21 Apr 2027 |
+| 5.7 | Mascot (Kuro) | Luqmaan | 11 Mar 2027 | 17 Mar 2027 (built 17 Dec 2026) |
+| 6 | Messaging | Numaan | 18 Mar 2027 | 31 Mar 2027 |
+| 7 | Admin Web | Luqmaan | 1 Apr 2027 | 14 Apr 2027 |
+| 8 | Integration & QA | Whole team | 15 Apr 2027 | 28 Apr 2027 |
 
 ```mermaid
 gantt
@@ -76,7 +82,8 @@ gantt
   Sprint 5 AI                :s5, after s4, 14d
   Sprint 5.5 AI friend extras :s55, after s5, 7d
   Sprint 5.6 AI fixes, notes  :s56, after s55, 7d
-  Sprint 6 Messaging         :s6, after s56, 14d
+  Sprint 5.7 Mascot Kuro      :s57, after s56, 7d
+  Sprint 6 Messaging         :s6, after s57, 14d
   Sprint 7 Admin Web         :s7, after s6, 14d
   section Release
   Sprint 8 Integration & QA  :s8, after s7, 14d
