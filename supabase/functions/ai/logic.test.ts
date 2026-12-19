@@ -2,10 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  candidateText, companionFlag, crisisReply, geminiAttempts, maskPrivateNumbers, memoryAskPrompt,
+  candidateText, companionFlag, companionPrompt, crisisReply, geminiAttempts, maskPrivateNumbers, memoryAskPrompt,
   memoryWritePrompt, pickNudgePerson, readCompanion, readCompanionNudge, readHelper,
-  readJson, readMemoryAsk, readMemoryStory, readScam, retryableStatus, scamUserText,
-  soundsLikeCrisis,
+  helperPrompt, readJson, readMemoryAsk, readMemoryStory, readScam, retryableStatus,
+  scamPrompt, scamUserText, soundsLikeCrisis,
 } from './logic.ts';
 
 test('crisis phrases in English and Malay, any case or spacing', () => {
@@ -131,4 +131,13 @@ test('busy Gemini: the main model three times, then the fallback once', () => {
 test('only busy, quota and server errors are tried again', () => {
   for (const s of [408, 429, 500, 502, 503, 504]) assert.equal(retryableStatus(s), true, String(s));
   for (const s of [400, 401, 403, 404]) assert.equal(retryableStatus(s), false, String(s));
+});
+
+test('the AI friend and course helper know they are Kuro; the scam checker does not', () => {
+  for (const lang of ['en', 'ms'] as const) {
+    assert.match(companionPrompt(lang, 'Siti'), /"Kuro"/);
+    assert.match(helperPrompt(lang, 'Course', 'Lesson', 'Body'), /"Kuro"/);
+    assert.match(companionPrompt(lang, 'Siti'), /still a computer program/);
+    assert.doesNotMatch(scamPrompt(lang), /Kuro/);
+  }
 });
