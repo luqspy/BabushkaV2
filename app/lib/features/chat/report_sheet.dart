@@ -12,13 +12,14 @@ Future<bool> showReportSheet(
   BuildContext context, {
   required String name,
   required Future<void> Function(ReportCategory, String?) onSend,
+  String? title,
 }) async =>
     await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (_) => _ReportSheet(name: name, onSend: onSend),
+      builder: (_) => _ReportSheet(name: name, onSend: onSend, title: title),
     ) ==
     true;
 
@@ -31,9 +32,12 @@ String reportCategoryText(AppLocalizations l10n, ReportCategory c) =>
     };
 
 class _ReportSheet extends StatefulWidget {
-  const _ReportSheet({required this.name, required this.onSend});
+  const _ReportSheet({required this.name, required this.onSend, this.title});
 
   final String name;
+
+  /// "Report this message" unless given (e.g. "Report Pak Ali").
+  final String? title;
   final Future<void> Function(ReportCategory, String?) onSend;
 
   @override
@@ -94,7 +98,10 @@ class _ReportSheetState extends State<_ReportSheet> {
         children: [
           Semantics(
             header: true,
-            child: Text(l10n.reportTitle, style: text.titleLarge),
+            child: Text(
+              widget.title ?? l10n.reportTitle,
+              style: text.titleLarge,
+            ),
           ),
           const SizedBox(height: 8),
           Text(l10n.reportIntro(widget.name), style: text.bodyLarge),
