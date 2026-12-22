@@ -20,6 +20,7 @@ import '../health/health_providers.dart';
 import '../location/location_providers.dart';
 import '../location/location_section.dart';
 import '../ai/shared_stories.dart';
+import '../chat/chat_providers.dart';
 import '../ai/support_alert.dart';
 import 'remove_link_dialog.dart';
 
@@ -178,6 +179,23 @@ class _Summary extends ConsumerWidget {
       shared.isEmpty ? l10n.sharesNothing : l10n.sharesList(shared.join(', ')),
     );
 
+    // Family chat with her (Sprint 6): new messages, else the last one.
+    final chat = ref
+        .watch(conversationsProvider)
+        .value
+        ?.where((c) => c.otherId == link.seniorId)
+        .firstOrNull;
+    final chatStatus = (chat?.unread ?? 0) > 0
+        ? StatusLabel(
+            icon: Icons.mark_chat_unread_rounded,
+            text: l10n.chatUnread(chat!.unread),
+            color: Theme.of(context).colorScheme.primary,
+          )
+        : muted(
+            Icons.chat_bubble_outline_rounded,
+            chat == null ? l10n.chatNoMessages : chatPreview(l10n, chat),
+          );
+
     Widget section(
       IconData icon,
       BadgeTone tone,
@@ -218,6 +236,13 @@ class _Summary extends ConsumerWidget {
             SupportAlertCard(link: link, alert: alert),
             const SizedBox(height: AppTokens.gap * 1.5),
           ],
+        section(
+          Icons.chat_rounded,
+          BadgeTone.teal,
+          l10n.chatWithName(link.otherName),
+          chatStatus,
+          'chat',
+        ),
         section(
           Icons.waving_hand_rounded,
           BadgeTone.amber,
