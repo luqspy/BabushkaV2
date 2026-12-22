@@ -12,7 +12,9 @@ import 'ai_shared.dart';
 /// feels lonely: the AI friend leads her back to her family instead of
 /// keeping her talking. At most once a day (decided by the server). Only
 /// family already linked to her are suggested; with nobody linked, it offers
-/// her family code instead. "Not now" simply closes it.
+/// her family code instead. Besides calling, she can send a message: Family
+/// chat opens with a short draft that she edits and sends herself (Sprint 6);
+/// the AI never sends anything. "Not now" simply closes it.
 class NudgeCard extends ConsumerWidget {
   const NudgeCard({super.key, required this.nudge, required this.onClose});
 
@@ -34,6 +36,7 @@ class NudgeCard extends ConsumerWidget {
     final String title;
     final String body;
     final Widget? action;
+    Widget? message;
     if (nudge.caregiverId == null || name == null) {
       title = l10n.nudgeLinkTitle;
       body = l10n.nudgeLinkBody;
@@ -58,6 +61,20 @@ class NudgeCard extends ConsumerWidget {
               icon: const Icon(Icons.call_rounded),
               label: Text(l10n.nudgeCall(name)),
             );
+      final caregiverId = nudge.caregiverId!;
+      message = OutlinedButton.icon(
+        onPressed: () {
+          onClose();
+          context.push(
+            Uri(
+              path: '/senior/chat/$caregiverId',
+              queryParameters: {'draft': l10n.nudgeDraft(name)},
+            ).toString(),
+          );
+        },
+        icon: const Icon(Icons.chat_rounded),
+        label: Text(l10n.nudgeMessage(name)),
+      );
     }
 
     return Semantics(
@@ -88,6 +105,8 @@ class NudgeCard extends ConsumerWidget {
             const SizedBox(height: AppTokens.gap),
             ?action,
             if (action != null) const SizedBox(height: 12),
+            ?message,
+            if (message != null) const SizedBox(height: 12),
             OutlinedButton(onPressed: onClose, child: Text(l10n.notNow)),
           ],
         ),

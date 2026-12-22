@@ -17,7 +17,7 @@ import 'memory_book.dart';
 
 // Family side of the memory book (Sprint 5.5): only the stories the senior
 // chose to share with this family member, newest first. They can read or
-// listen, and send a heart. Replying in words comes with Family chat.
+// listen, send a heart, or reply in Family chat (Sprint 6).
 
 /// Stories [seniorId] shared with the signed-in family member.
 final sharedStoriesProvider = FutureProvider.family<List<SharedStory>, String>((
@@ -150,7 +150,8 @@ class SharedStoriesScreen extends ConsumerWidget {
   }
 }
 
-/// One shared story: read or listen, and a heart. Opening it marks it read.
+/// One shared story: read or listen, a heart, and a reply in Family chat.
+/// Opening it marks it read.
 class SharedStoryScreen extends ConsumerStatefulWidget {
   const SharedStoryScreen({
     super.key,
@@ -263,6 +264,19 @@ class _SharedStoryScreenState extends ConsumerState<SharedStoryScreen> {
             icon: const Icon(Icons.favorite_rounded),
             label: Text(_busy ? l10n.saving : l10n.heartSend(name)),
           ),
+        const SizedBox(height: 12),
+        // A reply goes to Family chat with the story's title, so she knows
+        // what it is about. The caregiver writes the rest and sends it.
+        OutlinedButton.icon(
+          onPressed: () => context.push(
+            Uri(
+              path: '/caregiver/senior/${widget.seniorId}/chat',
+              queryParameters: {'draft': l10n.storyReplyDraft(story.title)},
+            ).toString(),
+          ),
+          icon: const Icon(Icons.chat_rounded),
+          label: Text(l10n.storyReply),
+        ),
       ],
     );
   }

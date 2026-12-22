@@ -8,6 +8,10 @@ import '../../features/auth/consent_screen.dart';
 import '../../features/auth/needs_account_screen.dart';
 import '../../features/auth/starting_screen.dart';
 import '../../features/caregiver/caregiver_home_screen.dart';
+import '../../features/chat/blocked_people_screen.dart';
+import '../../features/chat/chat_screen.dart';
+import '../../features/chat/family_chat_screen.dart';
+import '../../features/chat/groups_screen.dart';
 import '../../features/checkin/checkin_screen.dart';
 import '../../features/family/caregiver_link_screen.dart';
 import '../../features/family/caregiver_senior_screen.dart';
@@ -207,6 +211,33 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          // Messaging (Sprint 6): family chat, groups, people she blocked.
+          needsAccount(
+            'chat',
+            (_, _) => const FamilyChatScreen(),
+            routes: [
+              needsAccount(
+                ':otherId',
+                (_, state) => ChatScreen.family(
+                  otherId: state.pathParameters['otherId']!,
+                  draft: state.uri.queryParameters['draft'],
+                ),
+              ),
+            ],
+          ),
+          needsAccount(
+            'groups',
+            (_, _) => const GroupsScreen(),
+            routes: [
+              needsAccount(
+                ':channelId',
+                (_, state) => ChatScreen.group(
+                  channelId: state.pathParameters['channelId']!,
+                ),
+              ),
+            ],
+          ),
+          needsAccount('blocked', (_, _) => const BlockedPeopleScreen()),
           needsAccount('medicine', (_, _) => const MedicineTodayScreen()),
           needsAccount(
             'medicine/list',
@@ -246,6 +277,13 @@ final routerProvider = Provider<GoRouter>((ref) {
               seniorId: state.pathParameters['seniorId']!,
             ),
             routes: [
+              GoRoute(
+                path: 'chat',
+                builder: (_, state) => ChatScreen.family(
+                  otherId: state.pathParameters['seniorId']!,
+                  draft: state.uri.queryParameters['draft'],
+                ),
+              ),
               GoRoute(
                 path: 'checkin',
                 builder: (_, state) => CaregiverCheckInScreen(
