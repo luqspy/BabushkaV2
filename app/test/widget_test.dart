@@ -168,25 +168,23 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('an unbuilt feature explains itself and has a way back', (
-      tester,
-    ) async {
+    testWidgets('without a server, a feature explains itself and has a '
+        'way back', (tester) async {
       await pumpApp(tester);
       await openSeniorHome(tester);
 
+      // Family chat is built (Sprint 6), but this preview has no server.
       await reveal(tester, find.text('Family chat'));
       await tester.tap(find.text('Family chat'));
       await tester.pumpAndSettle();
-      expect(find.text('Not ready yet'), findsOneWidget);
-      expect(find.textContaining('planned for Sprint 6'), findsOneWidget);
-      expect(find.textContaining('friendly groups'), findsOneWidget);
+      expect(find.text('Needs an account'), findsOneWidget);
+      expect(find.textContaining('not connected to the server'), findsOne);
 
-      // Big labelled Back button at the bottom.
-      await tester.tap(find.text('Back').last);
+      await tester.tap(find.text('Back').first);
       await tester.pumpAndSettle();
       // Back on home, at the same scroll position as before.
       expect(find.text('Family chat'), findsOneWidget);
-      expect(find.text('Not ready yet'), findsNothing);
+      expect(find.text('Needs an account'), findsNothing);
     });
   });
 
