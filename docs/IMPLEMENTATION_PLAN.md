@@ -53,8 +53,10 @@ Each sprint ends with a deliverables report and a stop for review.
 | 4 | **Learning** | Course catalogue, large-text lesson player with TTS, quizzes, progress, badges, seeded courses (Device Basics, Scam Safety, WhatsApp, Online Banking, plus Booking a Ride and Groceries Online from the proposal's everyday needs) |
 | 5 | **AI** | Emotional-support companion, "Is this a scam?" checker, course helper; guardrails (no medical advice, distress → Befrienders hotline + caregiver alert), rate limits |
 | 5.5 | **AI friend extensions** | Talk or type (speech input, replies read aloud), Memory book (guided life-story sessions, stories the senior can share with chosen family), nudges toward family (call now; message after Sprint 6). Plan: `docs/sprints/SPRINT_5_5_PLAN.md`, report: `SPRINT_5_5.md` |
+| 5.6 | **Reliable AI friend and memory notes** | Gemini retries, Speak fixed, "Remember more", memory notes found by fixed rules (no health claims). Plan: `docs/sprints/SPRINT_5_6_PLAN.md`, report: `SPRINT_5_6.md` |
 | 5.7 | **Mascot** | Kuro, a black cat with gold glasses, replaces Oyen and gives the AI friend and the courses one face: poses for waving, listening, thinking, teaching, cheering and encouraging. Decoration only. Plan: `docs/sprints/SPRINT_5_7_PLAN.md`, report: `SPRINT_5_7.md` |
-| 6 | **Messaging** | Family 1:1 chat, interest channels, realtime, unread badges, report/block, moderation queue |
+| 6 | **Messaging** | Family 1:1 chat, interest channels ("Groups"), realtime, unread badges, report/block, moderation queue. Plan: `docs/sprints/SPRINT_6_PLAN.md`, report: `SPRINT_6.md` |
+| 6.1 | **Friends and live chat details** | Friend requests between older people (accept before any private chat), typing indicator, Sent / Delivered / Seen, a Messages inbox. Plan: `docs/sprints/SPRINT_6_1_PLAN.md` |
 | 7 | **Admin Web** | Dashboard analytics, user management, course CMS, moderation tools, audit log viewer |
 | 8 | **Integration & QA** | Accessibility pass (font scale, contrast, TTS), BM translations, unit/widget/integration tests, demo data, user/caregiver/admin guides, APK build |
 
@@ -65,7 +67,7 @@ owns their module across sprints:
 
 | Member | Module | Sprints |
 |--------|--------|---------|
-| Luqmaan Hyder Bhat | Admin & Auth; AI friend extensions; mascot | 1, 5.5–5.7, 7 |
+| Luqmaan Hyder Bhat | Admin & Auth; AI friend extensions; mascot; friends | 1, 5.5–5.7, 6.1, 7 |
 | Parisa Abbas | Health Tracker | 2 |
 | Raza Momin | Geofencing & Map | 3 |
 | Leena Khan | Courses & Learning | 4 |

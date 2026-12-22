@@ -85,6 +85,16 @@ S5.7-T05,5.7,Sprint 5.7 tests,Luqmaan,2026-12-17,2026-12-17,done,S5.7-T03;S5.7-T
 S5.7-T06,5.7,Sprint 5.7 report and design notes,Luqmaan,2026-12-17,2026-12-17,done,S5.7-T05
 S5.6,5.6,Reliable AI friend and memory notes (retries; speech fix; remember more; memory notes),Luqmaan,2027-03-04,2027-03-10,planned,S5.5
 S5.7,5.7,Mascot Kuro for the AI friend and courses (replaces Oyen),Luqmaan,2027-03-11,2027-03-17,planned,S5.6
-S6,6,Messaging (family chat; channels; realtime; report and block; moderation queue),Numaan,2027-03-18,2027-03-31,planned,S1-T08
-S7,7,Admin web (analytics; user management; course CMS; moderation; audit log),Luqmaan,2027-04-01,2027-04-14,planned,S4;S6
-S8,8,Integration and QA (accessibility pass; BM review; tests; demo data; guides; APK),Whole team,2027-04-15,2027-04-28,planned,S2;S3;S5;S5.5;S5.6;S5.7;S7
+S6-T01,6,Messaging migration (clean text; rate limit; blocks; bans; removal; reports; moderation; inbox and channel functions) and database tests,Numaan,2026-12-19,2026-12-19,done,S5.7
+S6-T02,6,Chat models and backend (Supabase and fake),Numaan,2026-12-19,2026-12-19,done,S6-T01
+S6-T03,6,Family chat list and chat screen (senior),Numaan,2026-12-19,2026-12-19,done,S6-T02
+S6-T04,6,Family chat for caregivers,Numaan,2026-12-19,2026-12-19,done,S6-T03
+S6-T05,6,Groups: list; join; leave; group chat,Numaan,2026-12-19,2026-12-19,done,S6-T03
+S6-T06,6,Report; block; People you blocked; moderation queue on the admin web,Numaan,2026-12-19,2026-12-19,done,S6-T02
+S6-T07,6,Unread counts; AI nudge message; story reply; routes,Numaan,2026-12-19,2026-12-19,done,S6-T03
+S6-T08,6,Sprint 6 widget tests,Numaan,2026-12-19,2026-12-19,done,S6-T03;S6-T04;S6-T05;S6-T06;S6-T07
+S6-T09,6,Sprint 6 report and docs,Numaan,2026-12-19,2026-12-19,done,S6-T08
+S6,6,Messaging (family chat; channels; realtime; report and block; moderation queue),Numaan,2027-03-18,2027-03-31,done,S1-T08
+S6.1,6.1,Friends and live chat details (friend requests; typing; Sent/Delivered/Seen; inbox),Luqmaan,2027-04-01,2027-04-07,planned,S6
+S7,7,Admin web (analytics; user management; course CMS; moderation; audit log),Luqmaan,2027-04-08,2027-04-21,planned,S4;S6;S6.1
+S8,8,Integration and QA (accessibility pass; BM review; tests; demo data; guides; APK),Whole team,2027-04-22,2027-05-05,planned,S2;S3;S5;S5.5;S5.6;S5.7;S7

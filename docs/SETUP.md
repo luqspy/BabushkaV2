@@ -248,6 +248,25 @@ Serve the `ai` function with the Gemini key, as for Sprint 5.
   once a day; to see it again, run `delete from ai_nudges;` in Supabase Studio.
 - To clear it all: `delete from memory_stories; delete from ai_nudges;`
 
+### Trying Sprint 6 (messaging)
+
+If your local database was set up before 19 December, add the new migration without
+wiping your data: `npx supabase migration up`.
+
+- **Family chat:** sign in as Mak Siti (012-000 0001) → **Family chat** → **Aminah** →
+  write and **Send**. In a second browser window (or a private window), sign in as Aminah
+  (012-000 0002) → **Mak Siti** → **Chat with Mak Siti**. Messages appear in the other
+  window without a refresh. Nobody gets a notification; the chat says so.
+- **Groups:** as Mak Siti → **Groups**. She is already in Phone & tech tips and Hobbies &
+  recipes; **Join this group** adds her to the others. Tap any message for Copy, Remove
+  (her own), Report or Block.
+- **Moderation:** sign in as `admin@demo.babushka.test` on the web build. Reports appear
+  in the moderation queue with **Remove message**, **Remove and stop them writing in
+  groups** and **Dismiss, nothing wrong**.
+- To clear it all: `delete from reports; delete from removed_messages; delete from
+  channel_bans; delete from user_blocks; delete from messages;` (the channels and the
+  memberships from the seed stay).
+
 ## Project layout
 
 ```
@@ -256,7 +275,7 @@ app/lib/
   features/    one folder per module: welcome, senior, caregiver, admin, settings, ...
   l10n/        app_en.arb, app_ms.arb (+ generated code in l10n/gen)
 supabase/
-  migrations/  identity → learning → health → location → communication
+  migrations/  identity → learning → health → location → communication → messaging
   seed.sql     demo users, courses (EN/BM), channels
   tests/       pgTAP row-level security tests
 ```

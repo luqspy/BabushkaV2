@@ -50,6 +50,13 @@ Assumptions, to adjust once the course deadlines are confirmed:
   `docs/sprints/SPRINT_5_7_PLAN.md`), owned by Luqmaan. It takes one week, so Sprints 6–8
   moved back another week. It was built on 17 December (report in
   `docs/sprints/SPRINT_5_7.md`).
+- Sprint 6 (Messaging: family chat, groups, report and block, the moderation queue) was
+  built on 19 December (tasks `S6-T01` … `S6-T09`, plan and report in
+  `docs/sprints/SPRINT_6_PLAN.md` and `SPRINT_6.md`).
+- Sprint 6.1 (friend requests between older people, typing indicator, Sent / Delivered /
+  Seen, and a Messages inbox) was added on 19 December at Luqmaan's request, to follow
+  family chat (plan in `docs/sprints/SPRINT_6_1_PLAN.md`), owned by Luqmaan. It takes one
+  week, so Sprints 7 and 8 moved back another week.
 - Sprints 3, 4 and 6 only depend on Sprint 1, so with the team working in parallel they can
   overlap; the dates below are the sequential worst case.
 
@@ -64,9 +71,10 @@ Assumptions, to adjust once the course deadlines are confirmed:
 | 5.5 | AI friend extensions | Luqmaan | 25 Feb 2027 | 3 Mar 2027 (built 14 Dec 2026) |
 | 5.6 | Reliable AI friend and memory notes | Luqmaan | 4 Mar 2027 | 10 Mar 2027 (built 15 Dec 2026) |
 | 5.7 | Mascot (Kuro) | Luqmaan | 11 Mar 2027 | 17 Mar 2027 (built 17 Dec 2026) |
-| 6 | Messaging | Numaan | 18 Mar 2027 | 31 Mar 2027 |
-| 7 | Admin Web | Luqmaan | 1 Apr 2027 | 14 Apr 2027 |
-| 8 | Integration & QA | Whole team | 15 Apr 2027 | 28 Apr 2027 |
+| 6 | Messaging | Numaan | 18 Mar 2027 | 31 Mar 2027 (built 19 Dec 2026) |
+| 6.1 | Friends and live chat details | Luqmaan | 1 Apr 2027 | 7 Apr 2027 |
+| 7 | Admin Web | Luqmaan | 8 Apr 2027 | 21 Apr 2027 |
+| 8 | Integration & QA | Whole team | 22 Apr 2027 | 5 May 2027 |
 
 ```mermaid
 gantt
@@ -84,7 +92,8 @@ gantt
   Sprint 5.6 AI fixes, notes  :s56, after s55, 7d
   Sprint 5.7 Mascot Kuro      :s57, after s56, 7d
   Sprint 6 Messaging         :s6, after s57, 14d
-  Sprint 7 Admin Web         :s7, after s6, 14d
+  Sprint 6.1 Friends, live chat :s61, after s6, 7d
+  Sprint 7 Admin Web         :s7, after s61, 14d
   section Release
   Sprint 8 Integration & QA  :s8, after s7, 14d
 ```
