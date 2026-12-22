@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,7 +17,11 @@ import '../ai/ai_shared.dart';
 import 'chat_providers.dart';
 import 'report_sheet.dart';
 
-/// One chat: a family chat (senior and linked caregiver) or a group.
+/// One chat: a family chat (senior and linked caregiver), a chat between two
+/// friends (Sprint 6.1), or a group.
+///
+/// In one-to-one chats she sees "Aminah is typing…" and, under her latest
+/// message, Sent, Delivered or Seen, always as an icon and a word.
 ///
 /// Messages arrive by themselves (Realtime). Every message is a button:
 /// tapping it (never holding or swiping) opens its options: copy, remove
@@ -23,7 +29,7 @@ import 'report_sheet.dart';
 /// says "Sending…"; one that failed says "Not sent. Tap to try again." and
 /// keeps its words (G15).
 class ChatScreen extends ConsumerWidget {
-  /// The family chat with linked family member [otherId]. [draft] starts
+  /// The chat with linked family member or friend [otherId]. [draft] starts
   /// the text box (a nudge from the AI friend, or a reply to a story); she
   /// edits it and sends it herself.
   const ChatScreen.family({super.key, required String otherId, this.draft})
@@ -73,6 +79,12 @@ class ChatScreen extends ConsumerWidget {
             ?.where((c) => c.otherId == otherId)
             .firstOrNull
             ?.otherName ??
+        ref
+            .watch(friendsProvider)
+            .value
+            ?.where((f) => f.id == otherId)
+            .firstOrNull
+            ?.name ??
         l10n.tileChat;
     if (id.hasValue) {
       return _Chat(
@@ -222,12 +234,57 @@ class _ChatState extends ConsumerState<_Chat> {
   String? _readUpTo;
   String? _shownUpTo;
 
+  // Typing (one-to-one chats only). Never stored anywhere.
+  StreamSubscription<ChatSignal>? _signals;
+  Timer? _typingTimer;
+  bool _otherTyping = false;
+  DateTime? _typingSentAt;
+
   bool get _isGroup => widget.kind == ConversationKind.channel;
 
   @override
+  void initState() {
+    super.initState();
+    if (!_isGroup) {
+      _signals = ref
+          .read(backendProvider)
+          ?.chatSignals(widget.conversationId)
+          .listen(_onSignal, onError: (Object _) {});
+      _controller.addListener(_onTextChanged);
+    }
+  }
+
+  @override
   void dispose() {
+    _signals?.cancel();
+    _typingTimer?.cancel();
     _controller.dispose();
     super.dispose();
+  }
+
+  /// "is typing…" shows for 5 seconds after their last signal, and goes as
+  /// soon as their message arrives or they close the chat.
+  void _onSignal(ChatSignal signal) {
+    if (!mounted) return;
+    _typingTimer?.cancel();
+    setState(() => _otherTyping = signal == ChatSignal.typing);
+    if (signal == ChatSignal.typing) {
+      _typingTimer = Timer(const Duration(seconds: 5), () {
+        if (mounted) setState(() => _otherTyping = false);
+      });
+    }
+  }
+
+  /// Tells the other person she is typing, at most once every 2 seconds.
+  void _onTextChanged() {
+    if (_controller.text.trim().isEmpty) return;
+    final now = DateTime.now();
+    final last = _typingSentAt;
+    if (last != null && now.difference(last) < const Duration(seconds: 2)) {
+      return;
+    }
+    _typingSentAt = now;
+    _backend.sendTyping(widget.conversationId).catchError((_) {});
   }
 
   Backend get _backend => ref.read(backendProvider)!;
@@ -253,6 +310,11 @@ class _ChatState extends ConsumerState<_Chat> {
     if (newest != _shownUpTo) {
       _shownUpTo = newest;
       _showComposer();
+      // Their message arrived: they have stopped typing.
+      if (_otherTyping && messages.last.senderId != _backend.currentUserId) {
+        _typingTimer?.cancel();
+        setState(() => _otherTyping = false);
+      }
     }
     if (newest == null || newest == _readUpTo) return;
     _readUpTo = newest;
@@ -315,6 +377,47 @@ class _ChatState extends ConsumerState<_Chat> {
       ) ==
       true;
 
+  /// A result she must read stays until she closes it (not a timed toast).
+  Future<void> _tell(String words) => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      content: Text(words),
+      actions: [
+        FilledButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(AppLocalizations.of(context).done),
+        ),
+      ],
+    ),
+  );
+
+  /// A one-to-one chat between two older people: friends, not family.
+  bool _isFriendChat(Map<String, ChatPerson> people) {
+    if (_isGroup) return false;
+    final me = people[_backend.currentUserId];
+    final other = people.values
+        .where((p) => p.id != _backend.currentUserId)
+        .firstOrNull;
+    return (me?.isOlder ?? false) && (other?.isOlder ?? false);
+  }
+
+  Future<void> _befriend(ChatPerson person) async {
+    final l10n = AppLocalizations.of(context);
+    try {
+      final result = await _backend.requestFriend(person.id);
+      ref.invalidate(chatPeopleProvider(widget.conversationId));
+      ref.invalidate(friendsProvider);
+      if (!mounted) return;
+      await _tell(switch (result) {
+        FriendRequestResult.sent => l10n.friendSentTo(person.name),
+        FriendRequestResult.accepted => l10n.friendNowFriends(person.name),
+        FriendRequestResult.refused => l10n.friendRefused(person.name),
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
   Future<void> _run(Future<void> Function() action, {String? done}) async {
     try {
       await action();
@@ -328,10 +431,17 @@ class _ChatState extends ConsumerState<_Chat> {
     }
   }
 
-  Future<void> _options(Message m, ChatPerson? sender) async {
+  Future<void> _options(
+    Message m,
+    ChatPerson? sender, {
+    required bool friendChat,
+  }) async {
     final l10n = AppLocalizations.of(context);
     final mine = m.senderId == ref.read(backendProvider)?.currentUserId;
     final other = !mine && sender != null;
+    // Report and Block are for groups and friends. Family are linked by her
+    // own code; removing the link is the way out there.
+    final safety = _isGroup || friendChat;
     final choice = await showModalBottomSheet<_Option>(
       context: context,
       isScrollControlled: true,
@@ -364,10 +474,20 @@ class _ChatState extends ConsumerState<_Chat> {
                   Icons.delete_outline_rounded,
                   l10n.messageRemove,
                 ),
-              if (_isGroup && other && !m.removed)
+              if (_isGroup &&
+                  other &&
+                  sender.canBefriend &&
+                  sender.friendship != FriendState.friend &&
+                  sender.friendship != FriendState.outgoing)
+                (
+                  _Option.befriend,
+                  Icons.person_add_alt_1_rounded,
+                  l10n.groupAddFriend(sender.name),
+                ),
+              if (safety && other && !m.removed)
                 (_Option.report, Icons.flag_outlined, l10n.messageReport),
               // Moderators keep groups safe, so their posts stay visible.
-              if (_isGroup && other && !sender.blocked && !sender.isModerator)
+              if (safety && other && !sender.blocked && !sender.isModerator)
                 (
                   _Option.block,
                   Icons.block_rounded,
@@ -423,6 +543,8 @@ class _ChatState extends ConsumerState<_Chat> {
         }
       case _Option.block:
         await _block(sender!);
+      case _Option.befriend:
+        await _befriend(sender!);
     }
   }
 
@@ -485,7 +607,10 @@ class _ChatState extends ConsumerState<_Chat> {
     }
   }
 
-  String? _cannotPostText(AppLocalizations l10n) {
+  String? _cannotPostText(
+    AppLocalizations l10n,
+    Map<String, ChatPerson> people,
+  ) {
     final summary = ref
         .watch(conversationsProvider)
         .value
@@ -493,9 +618,35 @@ class _ChatState extends ConsumerState<_Chat> {
         .firstOrNull;
     if (summary == null || summary.canPost) return null;
     if (_isGroup) return l10n.chatCantSendBanned;
-    return widget.stillLinked
-        ? l10n.chatCantSendBlocked
-        : l10n.chatCantSendLink;
+    final other = people.values
+        .where((p) => p.id != _backend.currentUserId)
+        .firstOrNull;
+    if ((other?.blocked ?? false) || widget.stillLinked) {
+      return l10n.chatCantSendBlocked;
+    }
+    // Between two older people it was a friendship (a block ends one too).
+    if (_isFriendChat(people)) return l10n.chatCantSendFriend;
+    return l10n.chatCantSendLink;
+  }
+
+  /// Sent, Delivered or "Seen 10:42" for her latest message.
+  Widget? _status(
+    AppLocalizations l10n,
+    Message m,
+    ChatMarks? marks,
+    DateTime now,
+  ) {
+    if (marks == null) return null;
+    final (icon, words, strong) = !marks.readAt.isBefore(m.at)
+        ? (
+            Icons.done_all_rounded,
+            l10n.chatStatusSeen(chatTimeText(context, marks.readAt, now)),
+            true,
+          )
+        : !marks.deliveredAt.isBefore(m.at)
+        ? (Icons.done_all_rounded, l10n.chatStatusDelivered, false)
+        : (Icons.done_rounded, l10n.chatStatusSent, false);
+    return _StatusLine(icon: icon, words: words, strong: strong);
   }
 
   @override
@@ -516,7 +667,19 @@ class _ChatState extends ConsumerState<_Chat> {
         if (mounted) _seen(list);
       });
     }
-    final cannotPost = _cannotPostText(l10n);
+    final cannotPost = _cannotPostText(l10n, people);
+    final friendChat = _isFriendChat(people);
+    final marks = _isGroup
+        ? null
+        : ref.watch(chatMarksProvider(widget.conversationId)).value;
+    // The status shows under her latest message only, as WhatsApp does.
+    final latestMine = _outgoing.isNotEmpty
+        ? null
+        : list.where((m) => m.senderId == me && !m.removed).lastOrNull;
+    final otherName =
+        widget.otherName ??
+        people.values.where((p) => p.id != me).firstOrNull?.name ??
+        widget.title;
 
     return AppPage(
       title: widget.title,
@@ -560,8 +723,14 @@ class _ChatState extends ConsumerState<_Chat> {
               when: chatTimeText(context, m.at, now),
               text: m.removed ? l10n.chatRemoved : m.body,
               removed: m.removed,
-              onTap: () => _options(m, people[m.senderId]),
+              onTap: () =>
+                  _options(m, people[m.senderId], friendChat: friendChat),
             ),
+            if (m == latestMine)
+              if (_status(l10n, m, marks, now) case final status?) ...[
+                const SizedBox(height: 4),
+                status,
+              ],
             const SizedBox(height: 12),
           ],
           for (final o in _outgoing) ...[
@@ -573,6 +742,10 @@ class _ChatState extends ConsumerState<_Chat> {
               failed: o.error != null,
               onTap: o.error == null ? null : () => _send(o),
             ),
+            const SizedBox(height: 12),
+          ],
+          if (_otherTyping && cannotPost == null) ...[
+            _TypingLine(name: otherName),
             const SizedBox(height: 12),
           ],
         ],
@@ -607,7 +780,7 @@ class _ChatState extends ConsumerState<_Chat> {
   }
 }
 
-enum _Option { copy, remove, report, block }
+enum _Option { copy, remove, report, block, befriend }
 
 /// One message. Hers on the right in green, others' on the left in white,
 /// each with who and when in words. The whole bubble is one button.
@@ -720,6 +893,132 @@ class _Bubble extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "Seen 10:42" under her latest message: a tick icon and the words, right
+/// aligned under her bubble. Seen is bold, so it never relies on colour.
+class _StatusLine extends StatelessWidget {
+  const _StatusLine({
+    required this.icon,
+    required this.words,
+    required this.strong,
+  });
+
+  final IconData icon;
+  final String words;
+  final bool strong;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = BabushkaColors.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final color = strong ? scheme.primary : colors.muted;
+    final style = Theme.of(context).textTheme.bodyMedium?.copyWith(
+      color: color,
+      fontWeight: strong ? FontWeight.w700 : null,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(left: AppTokens.gap * 2),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Icon(icon, size: 22, color: color),
+          const SizedBox(width: 6),
+          Flexible(child: Text(words, style: style)),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Aminah is typing…" with three dots that fade in turn. The words always
+/// show; the dots stay still when the phone asks for less motion.
+class _TypingLine extends StatefulWidget {
+  const _TypingLine({required this.name});
+
+  final String name;
+
+  @override
+  State<_TypingLine> createState() => _TypingLineState();
+}
+
+class _TypingLineState extends State<_TypingLine>
+    with SingleTickerProviderStateMixin {
+  late final _dots = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1200),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _dots
+        ..stop()
+        ..value = 1;
+    } else if (!_dots.isAnimating) {
+      _dots.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _dots.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = BabushkaColors.of(context);
+    final words = l10n.chatTyping(widget.name);
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: words,
+      excludeSemantics: true,
+      child: Row(
+        children: [
+          AnimatedBuilder(
+            animation: _dots,
+            builder: (context, _) => Row(
+              children: [
+                for (var i = 0; i < 3; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: Opacity(
+                      opacity: _dots.isAnimating
+                          ? 0.3 +
+                                0.7 *
+                                    (1 -
+                                        ((_dots.value * 3 - i) % 3).clamp(0, 1))
+                          : 1,
+                      child: Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: colors.muted,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              words,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyLarge?.copyWith(color: colors.muted),
+            ),
+          ),
+        ],
       ),
     );
   }
