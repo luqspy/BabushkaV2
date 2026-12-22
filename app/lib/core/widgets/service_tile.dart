@@ -48,6 +48,8 @@ class ServiceTile extends StatelessWidget {
     required this.description,
     required this.onTap,
     this.tone = BadgeTone.teal,
+    this.status,
+    this.statusText,
   });
 
   final Illustration illustration;
@@ -56,19 +58,25 @@ class ServiceTile extends StatelessWidget {
   final VoidCallback onTap;
   final BadgeTone tone;
 
+  /// A line under the title, e.g. "2 new messages" (icon and words), with
+  /// [statusText] for screen readers.
+  final Widget? status;
+  final String? statusText;
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final colors = BabushkaColors.of(context);
     return TappableCard(
       onTap: onTap,
-      semanticLabel: '$title. $description',
+      semanticLabel: [title, ?statusText, description].join('. '),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           IllustrationTile(illustration, size: 88, tone: tone),
           const SizedBox(height: 12),
           Text(title, style: text.titleLarge),
+          if (status != null) ...[const SizedBox(height: 4), status!],
           const SizedBox(height: 4),
           Text(
             description,

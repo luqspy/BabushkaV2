@@ -17,7 +17,8 @@ import '../health/health_format.dart';
 import '../health/health_logic.dart';
 import '../health/health_providers.dart';
 import '../location/location_logic.dart';
-import '../planned/planned_feature.dart';
+import '../chat/chat_providers.dart';
+import '../chat/unread_status.dart';
 import 'senior_nav_bar.dart';
 
 /// Senior home: one short list in order of importance (G1, G4, G8).
@@ -42,6 +43,10 @@ class SeniorHomeScreen extends ConsumerWidget {
     // Who can see where the senior is: always on the home screen, so
     // location is never shared without the senior seeing it (skill §10).
     final sharing = sharingWith(ref.watch(linksProvider).value ?? const []);
+    // New messages show on Family chat and Groups (Sprint 6).
+    final unread = unreadCounts(
+      ref.watch(conversationsProvider).value ?? const [],
+    );
 
     final entries = [
       (
@@ -50,6 +55,7 @@ class SeniorHomeScreen extends ConsumerWidget {
         l10n.tileMedicine,
         l10n.tileMedicineHint,
         Icons.medication_rounded,
+        0,
       ),
       (
         '/senior/learn',
@@ -57,13 +63,15 @@ class SeniorHomeScreen extends ConsumerWidget {
         l10n.tileLearn,
         l10n.tileLearnHint,
         Icons.menu_book_rounded,
+        0,
       ),
       (
-        PlannedFeature.familyChat.path,
+        '/senior/chat',
         Illustration.familyChat,
         l10n.tileChat,
         l10n.tileChatHint,
-        PlannedFeature.familyChat.icon,
+        Icons.chat_rounded,
+        unread.family,
       ),
       (
         '/senior/companion',
@@ -71,6 +79,7 @@ class SeniorHomeScreen extends ConsumerWidget {
         l10n.tileCompanion,
         l10n.tileCompanionHint,
         Icons.forum_rounded,
+        0,
       ),
     ];
     final checkInHint = checkIn?.state == CheckInState.done
@@ -131,12 +140,17 @@ class SeniorHomeScreen extends ConsumerWidget {
             if (!twoColumns) {
               return Column(
                 children: [
-                  for (final (path, art, title, hint, icon) in entries) ...[
+                  for (final (path, art, title, hint, icon, count)
+                      in entries) ...[
                     ActionCard(
                       icon: icon,
                       leading: IllustrationTile(art),
                       title: title,
                       description: hint,
+                      status: count > 0 ? UnreadStatus(count) : null,
+                      semanticLabel: count > 0
+                          ? [title, l10n.chatUnread(count), hint].join('. ')
+                          : null,
                       onTap: () => open(path),
                     ),
                     const SizedBox(height: AppTokens.gap),
@@ -158,6 +172,12 @@ class SeniorHomeScreen extends ConsumerWidget {
                               illustration: entries[j].$2,
                               title: entries[j].$3,
                               description: entries[j].$4,
+                              status: entries[j].$6 > 0
+                                  ? UnreadStatus(entries[j].$6)
+                                  : null,
+                              statusText: entries[j].$6 > 0
+                                  ? l10n.chatUnread(entries[j].$6)
+                                  : null,
                               onTap: () => open(entries[j].$1),
                             ),
                           ),
@@ -171,6 +191,20 @@ class SeniorHomeScreen extends ConsumerWidget {
             );
           },
         ),
+        ActionCard(
+          icon: Icons.groups_rounded,
+          tone: BadgeTone.sky,
+          title: l10n.groupsTitle,
+          description: l10n.groupsHint,
+          status: unread.groups > 0 ? UnreadStatus(unread.groups) : null,
+          semanticLabel: [
+            l10n.groupsTitle,
+            if (unread.groups > 0) l10n.chatUnread(unread.groups),
+            l10n.groupsHint,
+          ].join('. '),
+          onTap: () => open('/senior/groups'),
+        ),
+        const SizedBox(height: AppTokens.gap),
         ActionCard(
           icon: Icons.diversity_1_rounded,
           title: l10n.myFamily,
