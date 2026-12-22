@@ -4339,6 +4339,498 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I would rather skip this question.'**
   String get memorySkipSaid;
+
+  /// No description provided for @chatFamilyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to your family here. Only you and that person can read your chat.'**
+  String get chatFamilyIntro;
+
+  /// No description provided for @chatNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody in your family is linked yet. Show them your family code so they can join you.'**
+  String get chatNoFamily;
+
+  /// No description provided for @chatNoMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get chatNoMessages;
+
+  /// No description provided for @chatUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new message} other{{count} new messages}}'**
+  String chatUnread(int count);
+
+  /// No description provided for @chatLastFromMe.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {text}'**
+  String chatLastFromMe(String text);
+
+  /// No description provided for @chatRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Message removed'**
+  String get chatRemoved;
+
+  /// No description provided for @chatSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get chatSending;
+
+  /// No description provided for @chatNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Tap to try again.'**
+  String get chatNotSent;
+
+  /// No description provided for @chatMessageSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{who}, {when}. {text}'**
+  String chatMessageSemantics(String who, String when, String text);
+
+  /// No description provided for @chatCantSendBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t send messages here, because one of you has blocked the other.'**
+  String get chatCantSendBlocked;
+
+  /// No description provided for @chatCantSendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer linked, so you can\'t send messages here. You can still read them.'**
+  String get chatCantSendLink;
+
+  /// No description provided for @chatCantSendBanned.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t write in groups any more, because of a report to the Babushka team. You can still read.'**
+  String get chatCantSendBanned;
+
+  /// No description provided for @chatNoAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Babushka can\'t send notifications yet. {name} sees your message the next time they open the app.'**
+  String chatNoAlerts(String name);
+
+  /// No description provided for @chatWithName.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with {name}'**
+  String chatWithName(String name);
+
+  /// No description provided for @chatWithNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {name} a message'**
+  String chatWithNameHint(String name);
+
+  /// No description provided for @messageOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Message options'**
+  String get messageOptions;
+
+  /// No description provided for @messageCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the words'**
+  String get messageCopy;
+
+  /// No description provided for @messageCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get messageCopied;
+
+  /// No description provided for @messageRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove my message'**
+  String get messageRemove;
+
+  /// No description provided for @messageRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this message?'**
+  String get messageRemoveTitle;
+
+  /// No description provided for @messageRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone will see “Message removed” instead.'**
+  String get messageRemoveBody;
+
+  /// No description provided for @messageRemoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get messageRemoveAction;
+
+  /// No description provided for @messageReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this message'**
+  String get messageReport;
+
+  /// No description provided for @blockPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}'**
+  String blockPerson(String name);
+
+  /// No description provided for @blockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}?'**
+  String blockTitle(String name);
+
+  /// No description provided for @blockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see their messages, and they can\'t send you messages. They won\'t be told. You can unblock them later in People you blocked.'**
+  String blockBody(String name);
+
+  /// No description provided for @blockAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockAction;
+
+  /// No description provided for @blockDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is blocked.'**
+  String blockDone(String name);
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this message'**
+  String get reportTitle;
+
+  /// No description provided for @reportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The Babushka team will read your report. {name} won\'t be told who sent it. What is wrong?'**
+  String reportIntro(String name);
+
+  /// No description provided for @reportScam.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks for money, codes or bank details'**
+  String get reportScam;
+
+  /// No description provided for @reportRude.
+  ///
+  /// In en, this message translates to:
+  /// **'Rude or hurtful'**
+  String get reportRude;
+
+  /// No description provided for @reportUnwanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Unwanted or too many messages'**
+  String get reportUnwanted;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportOther;
+
+  /// No description provided for @reportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else to tell us? (you can leave this empty)'**
+  String get reportNote;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get reportSend;
+
+  /// No description provided for @reportPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose what is wrong.'**
+  String get reportPick;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Your report was sent to the Babushka team.'**
+  String get reportSent;
+
+  /// No description provided for @groupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get groupsTitle;
+
+  /// No description provided for @groupsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with other members about things you enjoy'**
+  String get groupsHint;
+
+  /// No description provided for @groupsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups are for Babushka members to chat about things they enjoy. Everyone in a group can read what you write.'**
+  String get groupsIntro;
+
+  /// No description provided for @groupsSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Never share codes, passwords or bank details in a group. If someone asks, report the message.'**
+  String get groupsSafety;
+
+  /// No description provided for @groupsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no groups yet.'**
+  String get groupsNone;
+
+  /// No description provided for @groupMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No members yet} =1{1 member} other{{count} members}}'**
+  String groupMembers(int count);
+
+  /// No description provided for @groupJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join this group'**
+  String get groupJoin;
+
+  /// No description provided for @groupJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in this group'**
+  String get groupJoined;
+
+  /// No description provided for @groupLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this group'**
+  String get groupLeave;
+
+  /// No description provided for @groupLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {name}?'**
+  String groupLeaveTitle(String name);
+
+  /// No description provided for @groupLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can join again at any time.'**
+  String get groupLeaveBody;
+
+  /// No description provided for @groupLeaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get groupLeaveAction;
+
+  /// No description provided for @groupWriteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to the group'**
+  String get groupWriteHint;
+
+  /// No description provided for @blockedPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People you blocked'**
+  String get blockedPeople;
+
+  /// No description provided for @blockedPeopleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See who you blocked, or unblock someone'**
+  String get blockedPeopleHint;
+
+  /// No description provided for @blockedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t blocked anyone.'**
+  String get blockedNone;
+
+  /// No description provided for @blockedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked on {date}'**
+  String blockedSince(String date);
+
+  /// No description provided for @unblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblock;
+
+  /// No description provided for @unblockDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is unblocked.'**
+  String unblockDone(String name);
+
+  /// No description provided for @nudgeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {name} a message'**
+  String nudgeMessage(String name);
+
+  /// No description provided for @nudgeDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}, I was thinking of you.'**
+  String nudgeDraft(String name);
+
+  /// No description provided for @storyReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply in Family chat'**
+  String get storyReply;
+
+  /// No description provided for @storyReplyDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'About your story “{title}”: '**
+  String storyReplyDraft(String title);
+
+  /// No description provided for @errChatBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This message can\'t be sent, because one of you has blocked the other, or you can\'t write in groups any more.'**
+  String get errChatBlocked;
+
+  /// No description provided for @errTooManyMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve sent a lot of messages in one minute. Please wait a moment, then try again.'**
+  String get errTooManyMessages;
+
+  /// No description provided for @errMessageInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'A message can have up to 1,000 letters. Please make it shorter.'**
+  String get errMessageInvalid;
+
+  /// No description provided for @errChatNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only send messages to family you are linked with.'**
+  String get errChatNotAllowed;
+
+  /// No description provided for @modEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports right now.'**
+  String get modEmpty;
+
+  /// No description provided for @modOpenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing waiting} =1{1 report waiting} other{{count} reports waiting}}'**
+  String modOpenCount(int count);
+
+  /// No description provided for @modReportedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {name}'**
+  String modReportedBy(String name);
+
+  /// No description provided for @modAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent by {name}'**
+  String modAbout(String name);
+
+  /// No description provided for @modInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'In the group {group}'**
+  String modInGroup(String group);
+
+  /// No description provided for @modInFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'In a family chat'**
+  String get modInFamily;
+
+  /// No description provided for @modTheirWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporter\'s note: {note}'**
+  String modTheirWords(String note);
+
+  /// No description provided for @modAlreadyRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'This message is already removed.'**
+  String get modAlreadyRemoved;
+
+  /// No description provided for @modRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove message'**
+  String get modRemove;
+
+  /// No description provided for @modBan.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove and stop them writing in groups'**
+  String get modBan;
+
+  /// No description provided for @modDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss, nothing wrong'**
+  String get modDismiss;
+
+  /// No description provided for @modHandledRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Handled: message removed'**
+  String get modHandledRemoved;
+
+  /// No description provided for @modHandledBanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Handled: removed, and stopped from writing in groups'**
+  String get modHandledBanned;
+
+  /// No description provided for @modHandledDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Handled: dismissed'**
+  String get modHandledDismissed;
+
+  /// No description provided for @modWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a decision'**
+  String get modWaiting;
+
+  /// No description provided for @groupMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is no longer available.'**
+  String get groupMissing;
+
+  /// No description provided for @groupsSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all groups'**
+  String get groupsSeeAll;
 }
 
 class _AppLocalizationsDelegate

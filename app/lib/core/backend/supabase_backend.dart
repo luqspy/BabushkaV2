@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import '../models/user_role.dart';
 import 'ai_models.dart';
 import 'backend.dart';
+import 'chat_models.dart';
 import 'health_models.dart';
 import 'learning_models.dart';
 import 'location_models.dart';
@@ -1134,6 +1135,242 @@ class SupabaseBackend implements Backend {
     return controller.stream;
   }
 
+  // ---------------------------------------------------------- Sprint 6 --
+
+  @override
+  Future<List<ConversationSummary>> fetchConversations() => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('my_conversations');
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        ConversationSummary(
+          id: r['conversation_id'] as String,
+          kind: ConversationKind.fromName(r['kind'] as String),
+          title: r['title'] == null ? null : LocalText.fromJson(r['title']),
+          topic: r['topic'] as String?,
+          otherId: r['other_id'] as String?,
+          otherName: r['other_name'] as String?,
+          lastBody: r['last_body'] as String?,
+          lastAt: r['last_at'] == null ? null : _instant(r['last_at']),
+          lastFromMe: r['last_from_me'] as bool? ?? false,
+          lastRemoved: r['last_removed'] as bool? ?? false,
+          unread: (r['unread'] as num? ?? 0).toInt(),
+          canPost: r['can_post'] as bool? ?? false,
+        ),
+    ];
+  });
+
+  @override
+  Future<String> openFamilyChat(String otherId) => _guard(
+    () => _client.rpc<String>(
+      'get_or_create_direct_conversation',
+      params: {'p_other': otherId},
+    ),
+  );
+
+  @override
+  Future<List<Message>> fetchMessages(
+    String conversationId, {
+    int limit = 100,
+  }) => _guard(() async {
+    final rows = await _client
+        .from('messages')
+        .select('id, conversation_id, sender_id, body, created_at, deleted_at')
+        .eq('conversation_id', conversationId)
+        .order('created_at', ascending: false)
+        .limit(limit);
+    return [
+      for (final r in rows.reversed)
+        Message(
+          id: r['id'] as String,
+          conversationId: r['conversation_id'] as String,
+          senderId: r['sender_id'] as String?,
+          body: r['body'] as String,
+          at: _instant(r['created_at']),
+          removed: r['deleted_at'] != null,
+        ),
+    ];
+  });
+
+  @override
+  Future<List<ChatPerson>> fetchPeople(String conversationId) =>
+      _guard(() async {
+        final rows = await _client.rpc<List<dynamic>>(
+          'conversation_people',
+          params: {'p_conversation': conversationId},
+        );
+        return [
+          for (final r in rows.cast<Map<String, dynamic>>())
+            ChatPerson(
+              id: r['user_id'] as String,
+              name: r['name'] as String,
+              isModerator: r['is_moderator'] as bool? ?? false,
+              blocked: r['blocked'] as bool? ?? false,
+            ),
+        ];
+      });
+
+  @override
+  Future<void> sendMessage(String conversationId, String text) => _guard(
+    () => _client.from('messages').insert({
+      'conversation_id': conversationId,
+      'sender_id': currentUserId,
+      'body': text,
+    }),
+  );
+
+  @override
+  Future<void> markRead(String conversationId) => _guard(
+    () => _client.rpc<void>(
+      'mark_read',
+      params: {'p_conversation': conversationId},
+    ),
+  );
+
+  @override
+  Stream<void> chatChanges() {
+    final me = currentUserId;
+    if (me == null) return const Stream.empty();
+    late final sb.RealtimeChannel channel;
+    final controller = StreamController<void>(
+      onCancel: () => _client.removeChannel(channel),
+    );
+    void notify(sb.PostgresChangePayload _) => controller.add(null);
+    // Row-level security limits both tables to rows this user may see.
+    channel = _client.channel('chat:$me:${_channelCount++}');
+    for (final table in ['messages', 'conversation_members']) {
+      channel.onPostgresChanges(
+        event: sb.PostgresChangeEvent.all,
+        schema: 'public',
+        table: table,
+        callback: notify,
+      );
+    }
+    channel.subscribe();
+    return controller.stream;
+  }
+
+  @override
+  Future<List<Channel>> fetchChannels() => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('list_channels');
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        Channel(
+          id: r['id'] as String,
+          title: LocalText.fromJson(r['title']),
+          description: LocalText.fromJson(r['description']),
+          topic: r['topic'] as String? ?? '',
+          members: (r['members'] as num).toInt(),
+          joined: r['joined'] as bool,
+        ),
+    ];
+  });
+
+  @override
+  Future<void> joinChannel(String channelId) => _guard(
+    () => _client.from('conversation_members').insert({
+      'conversation_id': channelId,
+      'user_id': currentUserId,
+    }),
+  );
+
+  @override
+  Future<void> leaveChannel(String channelId) => _guard(
+    () => _client
+        .from('conversation_members')
+        .delete()
+        .eq('conversation_id', channelId)
+        .eq('user_id', currentUserId!),
+  );
+
+  @override
+  Future<void> removeMessage(String messageId) => _guard(
+    () => _client.rpc<void>('remove_message', params: {'p_message': messageId}),
+  );
+
+  @override
+  Future<void> report({
+    String? messageId,
+    String? userId,
+    String? conversationId,
+    required ReportCategory category,
+    String? note,
+  }) => _guard(() {
+    final words = note?.trim() ?? '';
+    return _client.from('reports').insert({
+      'reporter_id': currentUserId,
+      'message_id': messageId,
+      'reported_user_id': userId,
+      'conversation_id': conversationId,
+      'category': category.name,
+      'reason': words.isEmpty ? category.name : words,
+    });
+  });
+
+  @override
+  Future<void> block(String userId) => _guard(
+    () => _client.from('user_blocks').upsert({
+      'blocker_id': currentUserId,
+      'blocked_id': userId,
+    }, ignoreDuplicates: true),
+  );
+
+  @override
+  Future<void> unblock(String userId) => _guard(
+    () => _client
+        .from('user_blocks')
+        .delete()
+        .eq('blocker_id', currentUserId!)
+        .eq('blocked_id', userId),
+  );
+
+  @override
+  Future<List<BlockedPerson>> fetchBlocked() => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('my_blocks');
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        BlockedPerson(
+          id: r['user_id'] as String,
+          name: r['name'] as String,
+          since: _instant(r['created_at']),
+        ),
+    ];
+  });
+
+  @override
+  Future<List<ModerationItem>> fetchModerationQueue() => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('moderation_queue');
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        ModerationItem(
+          id: r['id'] as String,
+          category: ReportCategory.values.firstWhere(
+            (c) => c.name == r['category'],
+            orElse: () => ReportCategory.other,
+          ),
+          reason: r['reason'] as String,
+          open: r['status'] == 'open',
+          action: r['action'] as String?,
+          createdAt: _instant(r['created_at']),
+          reporterName: r['reporter_name'] as String?,
+          reportedName: r['reported_name'] as String?,
+          messageBody: r['message_body'] as String?,
+          messageAt: r['message_at'] == null ? null : _instant(r['message_at']),
+          messageRemoved: r['message_removed'] as bool? ?? false,
+          channelTitle: r['conversation_kind'] == 'channel'
+              ? LocalText.fromJson(r['conversation_title'])
+              : null,
+        ),
+    ];
+  });
+
+  @override
+  Future<void> moderate(String reportId, ModerationAction action) => _guard(
+    () => _client.rpc<void>(
+      'moderate_report',
+      params: {'p_report': reportId, 'p_action': action.name},
+    ),
+  );
+
   /// Calls the `ai` Edge Function and turns its errors into [AiException]s.
   Future<T> _ai<T>(
     Map<String, dynamic> body,
@@ -1182,6 +1419,10 @@ class SupabaseBackend implements Backend {
       throw BackendException(switch (e.code) {
         'P0002' => BackendError.pairingCodeInvalid,
         'P0001' => BackendError.tooManyAttempts,
+        'BB001' => BackendError.blocked,
+        'BB002' => BackendError.tooManyMessages,
+        'BB003' => BackendError.messageInvalid,
+        'BB004' => BackendError.notAllowed,
         _ => BackendError.unknown,
       }, e.message);
     } on BackendException {

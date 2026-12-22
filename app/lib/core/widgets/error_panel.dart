@@ -40,6 +40,10 @@ String backendErrorText(
   BackendError.pairingCodeInvalid => l10n.errPairingInvalid,
   BackendError.tooManyAttempts => l10n.errTooManyAttempts,
   BackendError.weakPassword => l10n.errWeakPassword,
+  BackendError.blocked => l10n.errChatBlocked,
+  BackendError.tooManyMessages => l10n.errTooManyMessages,
+  BackendError.messageInvalid => l10n.errMessageInvalid,
+  BackendError.notAllowed => l10n.errChatNotAllowed,
   BackendError.offline => l10n.errOffline,
   BackendError.unknown => l10n.errUnknown,
 };

@@ -130,6 +130,19 @@ enum BackendError {
   /// The password is too short or too common.
   weakPassword,
 
+  /// One of the two people blocked the other, or she may not post in
+  /// channels (Sprint 6).
+  blocked,
+
+  /// More than 30 messages in a minute.
+  tooManyMessages,
+
+  /// A message with no words, or more than 1,000 characters.
+  messageInvalid,
+
+  /// Messaging someone who is not (or no longer) linked family.
+  notAllowed,
+
   /// No connection to the server.
   offline,
   unknown,

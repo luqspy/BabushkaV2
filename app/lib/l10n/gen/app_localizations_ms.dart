@@ -2605,4 +2605,334 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get memorySkipSaid => 'Saya mahu langkau soalan ini.';
+
+  @override
+  String get chatFamilyIntro =>
+      'Tulis kepada keluarga anda di sini. Hanya anda dan orang itu boleh membaca perbualan anda.';
+
+  @override
+  String get chatNoFamily =>
+      'Belum ada ahli keluarga yang dipautkan. Tunjukkan kod keluarga anda supaya mereka boleh menyertai anda.';
+
+  @override
+  String get chatNoMessages => 'Belum ada mesej';
+
+  @override
+  String chatUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mesej baharu',
+      one: '1 mesej baharu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatLastFromMe(String text) {
+    return 'Anda: $text';
+  }
+
+  @override
+  String get chatRemoved => 'Mesej dibuang';
+
+  @override
+  String get chatSending => 'Menghantar…';
+
+  @override
+  String get chatNotSent => 'Tidak dihantar. Ketik untuk cuba lagi.';
+
+  @override
+  String chatMessageSemantics(String who, String when, String text) {
+    return '$who, $when. $text';
+  }
+
+  @override
+  String get chatCantSendBlocked =>
+      'Anda tidak boleh menghantar mesej di sini, kerana salah seorang daripada anda telah menyekat yang lain.';
+
+  @override
+  String get chatCantSendLink =>
+      'Anda tidak lagi dipautkan, jadi anda tidak boleh menghantar mesej di sini. Anda masih boleh membacanya.';
+
+  @override
+  String get chatCantSendBanned =>
+      'Anda tidak boleh menulis dalam kumpulan lagi, kerana laporan kepada pasukan Babushka. Anda masih boleh membaca.';
+
+  @override
+  String chatNoAlerts(String name) {
+    return 'Babushka belum boleh menghantar pemberitahuan. $name akan melihat mesej anda apabila membuka aplikasi nanti.';
+  }
+
+  @override
+  String chatWithName(String name) {
+    return 'Berbual dengan $name';
+  }
+
+  @override
+  String chatWithNameHint(String name) {
+    return 'Hantar mesej kepada $name';
+  }
+
+  @override
+  String get messageOptions => 'Pilihan mesej';
+
+  @override
+  String get messageCopy => 'Salin perkataan';
+
+  @override
+  String get messageCopied => 'Disalin';
+
+  @override
+  String get messageRemove => 'Buang mesej saya';
+
+  @override
+  String get messageRemoveTitle => 'Buang mesej ini?';
+
+  @override
+  String get messageRemoveBody =>
+      'Semua orang akan melihat “Mesej dibuang” sebagai gantinya.';
+
+  @override
+  String get messageRemoveAction => 'Buang';
+
+  @override
+  String get messageReport => 'Laporkan mesej ini';
+
+  @override
+  String blockPerson(String name) {
+    return 'Sekat $name';
+  }
+
+  @override
+  String blockTitle(String name) {
+    return 'Sekat $name?';
+  }
+
+  @override
+  String blockBody(String name) {
+    return 'Anda tidak akan melihat mesej mereka, dan mereka tidak boleh menghantar mesej kepada anda. Mereka tidak akan diberitahu. Anda boleh nyahsekat mereka kemudian dalam Orang yang anda sekat.';
+  }
+
+  @override
+  String get blockAction => 'Sekat';
+
+  @override
+  String blockDone(String name) {
+    return '$name telah disekat.';
+  }
+
+  @override
+  String get reportTitle => 'Laporkan mesej ini';
+
+  @override
+  String reportIntro(String name) {
+    return 'Pasukan Babushka akan membaca laporan anda. $name tidak akan diberitahu siapa yang menghantarnya. Apakah masalahnya?';
+  }
+
+  @override
+  String get reportScam => 'Meminta wang, kod atau butiran bank';
+
+  @override
+  String get reportRude => 'Kasar atau menyakitkan hati';
+
+  @override
+  String get reportUnwanted => 'Tidak diingini atau terlalu banyak mesej';
+
+  @override
+  String get reportOther => 'Perkara lain';
+
+  @override
+  String get reportNote =>
+      'Ada apa-apa lagi untuk diberitahu? (boleh dibiarkan kosong)';
+
+  @override
+  String get reportSend => 'Hantar laporan';
+
+  @override
+  String get reportPick => 'Sila pilih apakah masalahnya.';
+
+  @override
+  String get reportSent =>
+      'Terima kasih. Laporan anda telah dihantar kepada pasukan Babushka.';
+
+  @override
+  String get groupsTitle => 'Kumpulan';
+
+  @override
+  String get groupsHint =>
+      'Berbual dengan ahli lain tentang perkara yang anda suka';
+
+  @override
+  String get groupsIntro =>
+      'Kumpulan adalah untuk ahli Babushka berbual tentang perkara yang mereka suka. Semua orang dalam kumpulan boleh membaca apa yang anda tulis.';
+
+  @override
+  String get groupsSafety =>
+      'Jangan sekali-kali kongsi kod, kata laluan atau butiran bank dalam kumpulan. Jika seseorang meminta, laporkan mesej itu.';
+
+  @override
+  String get groupsNone => 'Belum ada kumpulan.';
+
+  @override
+  String groupMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ahli',
+      one: '1 ahli',
+      zero: 'Belum ada ahli',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupJoin => 'Sertai kumpulan ini';
+
+  @override
+  String get groupJoined => 'Anda dalam kumpulan ini';
+
+  @override
+  String get groupLeave => 'Tinggalkan kumpulan ini';
+
+  @override
+  String groupLeaveTitle(String name) {
+    return 'Tinggalkan $name?';
+  }
+
+  @override
+  String get groupLeaveBody =>
+      'Anda boleh menyertai semula pada bila-bila masa.';
+
+  @override
+  String get groupLeaveAction => 'Tinggalkan';
+
+  @override
+  String get groupWriteHint => 'Tulis kepada kumpulan';
+
+  @override
+  String get blockedPeople => 'Orang yang anda sekat';
+
+  @override
+  String get blockedPeopleHint =>
+      'Lihat siapa yang anda sekat, atau nyahsekat seseorang';
+
+  @override
+  String get blockedNone => 'Anda belum menyekat sesiapa.';
+
+  @override
+  String blockedSince(String date) {
+    return 'Disekat pada $date';
+  }
+
+  @override
+  String get unblock => 'Nyahsekat';
+
+  @override
+  String unblockDone(String name) {
+    return '$name telah dinyahsekat.';
+  }
+
+  @override
+  String nudgeMessage(String name) {
+    return 'Hantar mesej kepada $name';
+  }
+
+  @override
+  String nudgeDraft(String name) {
+    return 'Hai $name, saya teringat kepada awak.';
+  }
+
+  @override
+  String get storyReply => 'Balas dalam Sembang keluarga';
+
+  @override
+  String storyReplyDraft(String title) {
+    return 'Tentang kisah anda “$title”: ';
+  }
+
+  @override
+  String get errChatBlocked =>
+      'Mesej ini tidak boleh dihantar, kerana salah seorang daripada anda telah menyekat yang lain, atau anda tidak boleh menulis dalam kumpulan lagi.';
+
+  @override
+  String get errTooManyMessages =>
+      'Anda telah menghantar banyak mesej dalam satu minit. Sila tunggu sebentar, kemudian cuba lagi.';
+
+  @override
+  String get errMessageInvalid =>
+      'Mesej boleh mempunyai sehingga 1,000 huruf. Sila pendekkan.';
+
+  @override
+  String get errChatNotAllowed =>
+      'Anda hanya boleh menghantar mesej kepada keluarga yang dipautkan dengan anda.';
+
+  @override
+  String get modEmpty => 'Tiada laporan buat masa ini.';
+
+  @override
+  String modOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count laporan menunggu',
+      one: '1 laporan menunggu',
+      zero: 'Tiada yang menunggu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String modReportedBy(String name) {
+    return 'Dilaporkan oleh $name';
+  }
+
+  @override
+  String modAbout(String name) {
+    return 'Dihantar oleh $name';
+  }
+
+  @override
+  String modInGroup(String group) {
+    return 'Dalam kumpulan $group';
+  }
+
+  @override
+  String get modInFamily => 'Dalam sembang keluarga';
+
+  @override
+  String modTheirWords(String note) {
+    return 'Nota pelapor: $note';
+  }
+
+  @override
+  String get modAlreadyRemoved => 'Mesej ini sudah dibuang.';
+
+  @override
+  String get modRemove => 'Buang mesej';
+
+  @override
+  String get modBan => 'Buang dan halang mereka menulis dalam kumpulan';
+
+  @override
+  String get modDismiss => 'Tolak, tiada masalah';
+
+  @override
+  String get modHandledRemoved => 'Selesai: mesej dibuang';
+
+  @override
+  String get modHandledBanned =>
+      'Selesai: dibuang, dan dihalang menulis dalam kumpulan';
+
+  @override
+  String get modHandledDismissed => 'Selesai: ditolak';
+
+  @override
+  String get modWaiting => 'Menunggu keputusan';
+
+  @override
+  String get groupMissing => 'Kumpulan ini tidak lagi tersedia.';
+
+  @override
+  String get groupsSeeAll => 'Lihat semua kumpulan';
 }

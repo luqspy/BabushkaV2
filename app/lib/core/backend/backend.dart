@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'ai_models.dart';
+import 'chat_models.dart';
 import 'health_models.dart';
 import 'learning_models.dart';
 import 'location_models.dart';
@@ -244,6 +245,70 @@ abstract interface class Backend {
 
   /// Fires when a note is added or changes.
   Stream<void> noteChanges();
+
+  // ---------------------------------------------------------- Sprint 6 --
+  // Messaging: family chat between a linked senior and caregiver, and
+  // interest channels for seniors. Who may read, send, join or report is
+  // decided in the database (`can_post`, row-level security); refusals come
+  // back as [BackendError.blocked], [BackendError.notAllowed],
+  // [BackendError.tooManyMessages] or [BackendError.messageInvalid].
+
+  /// Her family chats and joined channels, newest first, with unread counts.
+  Future<List<ConversationSummary>> fetchConversations();
+
+  /// Opens (or starts) the family chat with linked family member [otherId].
+  Future<String> openFamilyChat(String otherId);
+
+  /// The newest [limit] messages in a chat she belongs to, oldest first.
+  /// Messages from people she blocked are left out.
+  Future<List<Message>> fetchMessages(String conversationId, {int limit = 100});
+
+  /// The people in a chat she belongs to (names only).
+  Future<List<ChatPerson>> fetchPeople(String conversationId);
+
+  /// Sends [text]; the server trims it and checks it has 1 to 1,000
+  /// characters.
+  Future<void> sendMessage(String conversationId, String text);
+
+  /// She has seen everything in the chat up to now.
+  Future<void> markRead(String conversationId);
+
+  /// Fires when a message she may see arrives or is removed, or when she
+  /// joins, leaves or reads a chat.
+  Stream<void> chatChanges();
+
+  /// Every public channel, with whether she has joined.
+  Future<List<Channel>> fetchChannels();
+
+  /// Senior only.
+  Future<void> joinChannel(String channelId);
+
+  Future<void> leaveChannel(String channelId);
+
+  /// Her own message, or any message in a channel she moderates.
+  Future<void> removeMessage(String messageId);
+
+  /// Sends a report to the admin about a message or a person.
+  Future<void> report({
+    String? messageId,
+    String? userId,
+    String? conversationId,
+    required ReportCategory category,
+    String? note,
+  });
+
+  Future<void> block(String userId);
+
+  Future<void> unblock(String userId);
+
+  /// The people she blocked, newest first.
+  Future<List<BlockedPerson>> fetchBlocked();
+
+  /// Admin only: reports, open ones first.
+  Future<List<ModerationItem>> fetchModerationQueue();
+
+  /// Admin only.
+  Future<void> moderate(String reportId, ModerationAction action);
 }
 
 /// Null in preview builds without server details (see `Env.hasBackend`);

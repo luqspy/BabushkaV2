@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:babushka/core/backend/ai_models.dart';
 import 'package:babushka/core/backend/backend.dart';
+import 'package:babushka/core/backend/chat_models.dart';
 import 'package:babushka/core/backend/health_models.dart';
 import 'package:babushka/core/backend/learning_models.dart';
 import 'package:babushka/core/backend/location_models.dart';
@@ -1281,6 +1282,474 @@ class FakeBackend with FakeAi implements Backend {
 
   @override
   Stream<void> noteChanges() => _noteEvents.stream;
+
+  // ---------------------------------------------------------- Sprint 6 --
+  // Messaging, with the database's rules: members only, family chat only
+  // between linked people, blocks both ways, seniors only in channels,
+  // bans, 1 to 1,000 characters, 30 a minute.
+
+  final conversations = <String, FakeConversation>{};
+
+  /// Per conversation: user id → their membership.
+  final members = <String, Map<String, FakeMember>>{};
+
+  /// Every message, in the order sent.
+  final messages = <Message>[];
+  final _messageSeq = <String, int>{};
+  var _seq = 0;
+
+  /// (blocker, blocked) → when.
+  final blocks = <(String, String), DateTime>{};
+  final channelBans = <String>{};
+  final reports = <FakeReport>[];
+  final _chatEvents = StreamController<void>.broadcast();
+
+  /// The admin made a channel (as in supabase/seed.sql).
+  String addChannel(String topic, String en, {String? ms, String? about}) {
+    final id = 'channel-${_nextId++}';
+    conversations[id] = FakeConversation(
+      id: id,
+      kind: ConversationKind.channel,
+      topic: topic,
+      title: LocalText({'en': en, 'ms': ?ms}),
+      description: LocalText({'en': about ?? '$en description'}),
+    );
+    members[id] = {};
+    return id;
+  }
+
+  /// [user] joins [channelId] on their own phone.
+  void joinFromElsewhere(
+    FakeUser user,
+    String channelId, {
+    bool moderator = false,
+  }) {
+    members[channelId]![user.id] = FakeMember(
+      readSeq: _seq,
+      isModerator: moderator,
+    );
+    _chatEvents.add(null);
+  }
+
+  /// [user] sends [text] from their own phone (same rules as [sendMessage]).
+  Message postFromElsewhere(FakeUser user, String conversationId, String text) {
+    final me = currentUserId;
+    currentUserId = user.id;
+    try {
+      return _post(conversationId, text);
+    } finally {
+      currentUserId = me;
+    }
+  }
+
+  bool _isLinked(String a, String b) => links.any(
+    (l) =>
+        (l.seniorId == a && l.caregiverId == b) ||
+        (l.seniorId == b && l.caregiverId == a),
+  );
+
+  bool _blockedBetween(String a, String b) =>
+      blocks.containsKey((a, b)) || blocks.containsKey((b, a));
+
+  bool _iBlocked(String? user) =>
+      user != null && blocks.containsKey((currentUserId!, user));
+
+  bool _isMember(String conversationId) =>
+      members[conversationId]?.containsKey(currentUserId) ?? false;
+
+  String? _partner(String conversationId) => members[conversationId]?.keys
+      .where((u) => u != currentUserId)
+      .firstOrNull;
+
+  bool _canPost(String conversationId) {
+    final c = conversations[conversationId];
+    if (c == null || !_isMember(conversationId)) return false;
+    if (c.kind == ConversationKind.direct) {
+      final other = _partner(conversationId);
+      return other != null &&
+          _isLinked(currentUserId!, other) &&
+          !_blockedBetween(currentUserId!, other);
+    }
+    return !channelBans.contains(currentUserId) &&
+        me.role != UserRole.caregiver;
+  }
+
+  List<Message> _visible(String conversationId) => [
+    for (final m in messages)
+      if (m.conversationId == conversationId && !_iBlocked(m.senderId)) m,
+  ];
+
+  Message _post(String conversationId, String text) {
+    final clean = text
+        .replaceAll(RegExp(r'[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]'), '')
+        .replaceAll('\r\n', '\n')
+        .replaceAll(RegExp(r'\n{3,}'), '\n\n')
+        .trim();
+    if (clean.isEmpty || clean.length > 1000) {
+      throw const BackendException(BackendError.messageInvalid);
+    }
+    final c = conversations[conversationId];
+    if (c == null || !_isMember(conversationId)) {
+      throw const BackendException(BackendError.notAllowed);
+    }
+    if (!_canPost(conversationId)) {
+      final other = _partner(conversationId);
+      throw BackendException(
+        c.kind == ConversationKind.direct &&
+                other != null &&
+                !_blockedBetween(currentUserId!, other)
+            ? BackendError.notAllowed
+            : BackendError.blocked,
+      );
+    }
+    final recent = messages.where(
+      (m) =>
+          m.senderId == currentUserId &&
+          _now().difference(m.at) < const Duration(minutes: 1),
+    );
+    if (recent.length >= 30) {
+      throw const BackendException(BackendError.tooManyMessages);
+    }
+    final message = Message(
+      id: 'message-${_nextId++}',
+      conversationId: conversationId,
+      senderId: currentUserId,
+      body: clean,
+      at: _now(),
+    );
+    messages.add(message);
+    _messageSeq[message.id] = ++_seq;
+    _chatEvents.add(null);
+    return message;
+  }
+
+  @override
+  Future<List<ConversationSummary>> fetchConversations() async {
+    _maybeFail();
+    final mine = [
+      for (final MapEntry(key: id, value: who) in members.entries)
+        if (who.containsKey(currentUserId)) conversations[id]!,
+    ];
+    final list = <(int, ConversationSummary)>[];
+    for (final c in mine) {
+      final visible = _visible(c.id);
+      final last = visible.lastOrNull;
+      final read = members[c.id]![currentUserId]!.readSeq;
+      final other = c.kind == ConversationKind.direct ? _partner(c.id) : null;
+      list.add((
+        last == null ? 0 : _messageSeq[last.id]!,
+        ConversationSummary(
+          id: c.id,
+          kind: c.kind,
+          title: c.title,
+          topic: c.topic,
+          otherId: other,
+          otherName: other == null ? null : users[other]?.name,
+          lastBody: last?.body,
+          lastAt: last?.at,
+          lastFromMe: last?.senderId == currentUserId,
+          lastRemoved: last?.removed ?? false,
+          unread: visible
+              .where(
+                (m) =>
+                    _messageSeq[m.id]! > read &&
+                    m.senderId != currentUserId &&
+                    !m.removed,
+              )
+              .length,
+          canPost: _canPost(c.id),
+        ),
+      ));
+    }
+    list.sort((a, b) => b.$1.compareTo(a.$1));
+    return [for (final (_, c) in list) c];
+  }
+
+  @override
+  Future<String> openFamilyChat(String otherId) async {
+    _maybeFail();
+    final me = currentUserId!;
+    for (final MapEntry(key: id, value: who) in members.entries) {
+      if (conversations[id]!.kind == ConversationKind.direct &&
+          who.containsKey(me) &&
+          who.containsKey(otherId)) {
+        return id;
+      }
+    }
+    if (_blockedBetween(me, otherId)) {
+      throw const BackendException(BackendError.blocked);
+    }
+    if (!_isLinked(me, otherId)) {
+      throw const BackendException(BackendError.notAllowed);
+    }
+    final id = 'chat-${_nextId++}';
+    conversations[id] = FakeConversation(id: id, kind: ConversationKind.direct);
+    members[id] = {
+      me: FakeMember(readSeq: _seq),
+      otherId: FakeMember(readSeq: _seq),
+    };
+    return id;
+  }
+
+  @override
+  Future<List<Message>> fetchMessages(
+    String conversationId, {
+    int limit = 100,
+  }) async {
+    _maybeFail();
+    if (!_isMember(conversationId)) return const [];
+    final visible = _visible(conversationId);
+    return visible.sublist(visible.length > limit ? visible.length - limit : 0);
+  }
+
+  @override
+  Future<List<ChatPerson>> fetchPeople(String conversationId) async {
+    _maybeFail();
+    if (!_isMember(conversationId)) return const [];
+    return [
+      for (final MapEntry(key: id, value: m)
+          in members[conversationId]!.entries)
+        ChatPerson(
+          id: id,
+          name: users[id]!.name,
+          isModerator: m.isModerator,
+          blocked: _iBlocked(id),
+        ),
+    ];
+  }
+
+  @override
+  Future<void> sendMessage(String conversationId, String text) async {
+    _maybeFail();
+    _post(conversationId, text);
+  }
+
+  @override
+  Future<void> markRead(String conversationId) async {
+    _maybeFail();
+    members[conversationId]?[currentUserId]?.readSeq = _seq;
+    _chatEvents.add(null);
+  }
+
+  @override
+  Stream<void> chatChanges() => _chatEvents.stream;
+
+  @override
+  Future<List<Channel>> fetchChannels() async {
+    _maybeFail();
+    return [
+      for (final c in conversations.values)
+        if (c.kind == ConversationKind.channel)
+          Channel(
+            id: c.id,
+            title: c.title!,
+            description: c.description!,
+            topic: c.topic!,
+            members: members[c.id]!.length,
+            joined: _isMember(c.id),
+          ),
+    ];
+  }
+
+  @override
+  Future<void> joinChannel(String channelId) async {
+    _maybeFail();
+    if (me.role == UserRole.caregiver) {
+      throw const BackendException(BackendError.unknown, 'seniors only');
+    }
+    members[channelId]![currentUserId!] = FakeMember(readSeq: _seq);
+    _chatEvents.add(null);
+  }
+
+  @override
+  Future<void> leaveChannel(String channelId) async {
+    _maybeFail();
+    members[channelId]!.remove(currentUserId);
+    _chatEvents.add(null);
+  }
+
+  @override
+  Future<void> removeMessage(String messageId) async {
+    _maybeFail();
+    final i = messages.indexWhere((m) => m.id == messageId);
+    final m = messages[i];
+    final moderator =
+        members[m.conversationId]?[currentUserId]?.isModerator ?? false;
+    if (m.senderId != currentUserId && !moderator) {
+      throw const BackendException(BackendError.unknown, 'not allowed');
+    }
+    messages[i] = Message(
+      id: m.id,
+      conversationId: m.conversationId,
+      senderId: m.senderId,
+      body: '-',
+      at: m.at,
+      removed: true,
+    );
+    _chatEvents.add(null);
+  }
+
+  @override
+  Future<void> report({
+    String? messageId,
+    String? userId,
+    String? conversationId,
+    required ReportCategory category,
+    String? note,
+  }) async {
+    _maybeFail();
+    reports.add(
+      FakeReport(
+        id: 'report-${_nextId++}',
+        reporterId: currentUserId!,
+        messageId: messageId,
+        userId: userId,
+        conversationId: conversationId,
+        category: category,
+        reason: (note?.trim().isNotEmpty ?? false)
+            ? note!.trim()
+            : category.name,
+        at: _now(),
+      ),
+    );
+  }
+
+  @override
+  Future<void> block(String userId) async {
+    _maybeFail();
+    blocks.putIfAbsent((currentUserId!, userId), _now);
+    _chatEvents.add(null);
+  }
+
+  @override
+  Future<void> unblock(String userId) async {
+    _maybeFail();
+    blocks.remove((currentUserId!, userId));
+    _chatEvents.add(null);
+  }
+
+  @override
+  Future<List<BlockedPerson>> fetchBlocked() async {
+    _maybeFail();
+    return [
+      for (final MapEntry(key: (blocker, blocked), value: at) in blocks.entries)
+        if (blocker == currentUserId)
+          BlockedPerson(id: blocked, name: users[blocked]!.name, since: at),
+    ].reversed.toList();
+  }
+
+  @override
+  Future<List<ModerationItem>> fetchModerationQueue() async {
+    _maybeFail();
+    if (me.role != UserRole.admin) {
+      throw const BackendException(BackendError.unknown, 'admin only');
+    }
+    final items = [
+      for (final r in reports.reversed)
+        () {
+          final m = messages.where((m) => m.id == r.messageId).firstOrNull;
+          final c = conversations[m?.conversationId ?? r.conversationId];
+          return ModerationItem(
+            id: r.id,
+            category: r.category,
+            reason: r.reason,
+            open: r.action == null,
+            action: r.action,
+            createdAt: r.at,
+            reporterName: users[r.reporterId]?.name,
+            reportedName: users[m?.senderId ?? r.userId]?.name,
+            messageBody: r.originalBody ?? m?.body,
+            messageAt: m?.at,
+            messageRemoved: m?.removed ?? false,
+            channelTitle: c?.kind == ConversationKind.channel ? c!.title : null,
+          );
+        }(),
+    ];
+    items.sort((a, b) => (a.open == b.open) ? 0 : (a.open ? -1 : 1));
+    return items;
+  }
+
+  @override
+  Future<void> moderate(String reportId, ModerationAction action) async {
+    _maybeFail();
+    if (me.role != UserRole.admin) {
+      throw const BackendException(BackendError.unknown, 'admin only');
+    }
+    final r = reports.firstWhere((r) => r.id == reportId);
+    final m = messages.where((m) => m.id == r.messageId).firstOrNull;
+    if (action != ModerationAction.dismiss && m != null) {
+      r.originalBody = m.body;
+      final i = messages.indexOf(m);
+      messages[i] = Message(
+        id: m.id,
+        conversationId: m.conversationId,
+        senderId: m.senderId,
+        body: '-',
+        at: m.at,
+        removed: true,
+      );
+    }
+    if (action == ModerationAction.ban) {
+      final who = m?.senderId ?? r.userId;
+      if (who != null) channelBans.add(who);
+    }
+    r.action = switch (action) {
+      ModerationAction.remove => 'removed',
+      ModerationAction.ban => 'banned',
+      ModerationAction.dismiss => 'dismissed',
+    };
+    _chatEvents.add(null);
+  }
+}
+
+class FakeConversation {
+  FakeConversation({
+    required this.id,
+    required this.kind,
+    this.topic,
+    this.title,
+    this.description,
+  });
+
+  final String id;
+  final ConversationKind kind;
+  final String? topic;
+  final LocalText? title;
+  final LocalText? description;
+}
+
+class FakeMember {
+  FakeMember({required this.readSeq, this.isModerator = false});
+
+  /// Messages up to this number have been read.
+  int readSeq;
+  final bool isModerator;
+}
+
+class FakeReport {
+  FakeReport({
+    required this.id,
+    required this.reporterId,
+    required this.category,
+    required this.reason,
+    required this.at,
+    this.messageId,
+    this.userId,
+    this.conversationId,
+  });
+
+  final String id;
+  final String reporterId;
+  final String? messageId;
+  final String? userId;
+  final String? conversationId;
+  final ReportCategory category;
+  final String reason;
+  final DateTime at;
+  String? action;
+
+  /// The words of a message the admin removed.
+  String? originalBody;
 }
 
 /// Sprint 5: the AI features, scripted. Mirrors the Edge Function's checks

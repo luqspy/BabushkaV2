@@ -2603,4 +2603,331 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memorySkipSaid => 'I would rather skip this question.';
+
+  @override
+  String get chatFamilyIntro =>
+      'Write to your family here. Only you and that person can read your chat.';
+
+  @override
+  String get chatNoFamily =>
+      'Nobody in your family is linked yet. Show them your family code so they can join you.';
+
+  @override
+  String get chatNoMessages => 'No messages yet';
+
+  @override
+  String chatUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new messages',
+      one: '1 new message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatLastFromMe(String text) {
+    return 'You: $text';
+  }
+
+  @override
+  String get chatRemoved => 'Message removed';
+
+  @override
+  String get chatSending => 'Sending…';
+
+  @override
+  String get chatNotSent => 'Not sent. Tap to try again.';
+
+  @override
+  String chatMessageSemantics(String who, String when, String text) {
+    return '$who, $when. $text';
+  }
+
+  @override
+  String get chatCantSendBlocked =>
+      'You can\'t send messages here, because one of you has blocked the other.';
+
+  @override
+  String get chatCantSendLink =>
+      'You are no longer linked, so you can\'t send messages here. You can still read them.';
+
+  @override
+  String get chatCantSendBanned =>
+      'You can\'t write in groups any more, because of a report to the Babushka team. You can still read.';
+
+  @override
+  String chatNoAlerts(String name) {
+    return 'Babushka can\'t send notifications yet. $name sees your message the next time they open the app.';
+  }
+
+  @override
+  String chatWithName(String name) {
+    return 'Chat with $name';
+  }
+
+  @override
+  String chatWithNameHint(String name) {
+    return 'Send $name a message';
+  }
+
+  @override
+  String get messageOptions => 'Message options';
+
+  @override
+  String get messageCopy => 'Copy the words';
+
+  @override
+  String get messageCopied => 'Copied';
+
+  @override
+  String get messageRemove => 'Remove my message';
+
+  @override
+  String get messageRemoveTitle => 'Remove this message?';
+
+  @override
+  String get messageRemoveBody =>
+      'Everyone will see “Message removed” instead.';
+
+  @override
+  String get messageRemoveAction => 'Remove';
+
+  @override
+  String get messageReport => 'Report this message';
+
+  @override
+  String blockPerson(String name) {
+    return 'Block $name';
+  }
+
+  @override
+  String blockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String blockBody(String name) {
+    return 'You won\'t see their messages, and they can\'t send you messages. They won\'t be told. You can unblock them later in People you blocked.';
+  }
+
+  @override
+  String get blockAction => 'Block';
+
+  @override
+  String blockDone(String name) {
+    return '$name is blocked.';
+  }
+
+  @override
+  String get reportTitle => 'Report this message';
+
+  @override
+  String reportIntro(String name) {
+    return 'The Babushka team will read your report. $name won\'t be told who sent it. What is wrong?';
+  }
+
+  @override
+  String get reportScam => 'Asks for money, codes or bank details';
+
+  @override
+  String get reportRude => 'Rude or hurtful';
+
+  @override
+  String get reportUnwanted => 'Unwanted or too many messages';
+
+  @override
+  String get reportOther => 'Something else';
+
+  @override
+  String get reportNote =>
+      'Anything else to tell us? (you can leave this empty)';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get reportPick => 'Please choose what is wrong.';
+
+  @override
+  String get reportSent =>
+      'Thank you. Your report was sent to the Babushka team.';
+
+  @override
+  String get groupsTitle => 'Groups';
+
+  @override
+  String get groupsHint => 'Chat with other members about things you enjoy';
+
+  @override
+  String get groupsIntro =>
+      'Groups are for Babushka members to chat about things they enjoy. Everyone in a group can read what you write.';
+
+  @override
+  String get groupsSafety =>
+      'Never share codes, passwords or bank details in a group. If someone asks, report the message.';
+
+  @override
+  String get groupsNone => 'There are no groups yet.';
+
+  @override
+  String groupMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+      zero: 'No members yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupJoin => 'Join this group';
+
+  @override
+  String get groupJoined => 'You are in this group';
+
+  @override
+  String get groupLeave => 'Leave this group';
+
+  @override
+  String groupLeaveTitle(String name) {
+    return 'Leave $name?';
+  }
+
+  @override
+  String get groupLeaveBody => 'You can join again at any time.';
+
+  @override
+  String get groupLeaveAction => 'Leave';
+
+  @override
+  String get groupWriteHint => 'Write to the group';
+
+  @override
+  String get blockedPeople => 'People you blocked';
+
+  @override
+  String get blockedPeopleHint => 'See who you blocked, or unblock someone';
+
+  @override
+  String get blockedNone => 'You haven\'t blocked anyone.';
+
+  @override
+  String blockedSince(String date) {
+    return 'Blocked on $date';
+  }
+
+  @override
+  String get unblock => 'Unblock';
+
+  @override
+  String unblockDone(String name) {
+    return '$name is unblocked.';
+  }
+
+  @override
+  String nudgeMessage(String name) {
+    return 'Send $name a message';
+  }
+
+  @override
+  String nudgeDraft(String name) {
+    return 'Hello $name, I was thinking of you.';
+  }
+
+  @override
+  String get storyReply => 'Reply in Family chat';
+
+  @override
+  String storyReplyDraft(String title) {
+    return 'About your story “$title”: ';
+  }
+
+  @override
+  String get errChatBlocked =>
+      'This message can\'t be sent, because one of you has blocked the other, or you can\'t write in groups any more.';
+
+  @override
+  String get errTooManyMessages =>
+      'You\'ve sent a lot of messages in one minute. Please wait a moment, then try again.';
+
+  @override
+  String get errMessageInvalid =>
+      'A message can have up to 1,000 letters. Please make it shorter.';
+
+  @override
+  String get errChatNotAllowed =>
+      'You can only send messages to family you are linked with.';
+
+  @override
+  String get modEmpty => 'No reports right now.';
+
+  @override
+  String modOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports waiting',
+      one: '1 report waiting',
+      zero: 'Nothing waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String modReportedBy(String name) {
+    return 'Reported by $name';
+  }
+
+  @override
+  String modAbout(String name) {
+    return 'Sent by $name';
+  }
+
+  @override
+  String modInGroup(String group) {
+    return 'In the group $group';
+  }
+
+  @override
+  String get modInFamily => 'In a family chat';
+
+  @override
+  String modTheirWords(String note) {
+    return 'Reporter\'s note: $note';
+  }
+
+  @override
+  String get modAlreadyRemoved => 'This message is already removed.';
+
+  @override
+  String get modRemove => 'Remove message';
+
+  @override
+  String get modBan => 'Remove and stop them writing in groups';
+
+  @override
+  String get modDismiss => 'Dismiss, nothing wrong';
+
+  @override
+  String get modHandledRemoved => 'Handled: message removed';
+
+  @override
+  String get modHandledBanned =>
+      'Handled: removed, and stopped from writing in groups';
+
+  @override
+  String get modHandledDismissed => 'Handled: dismissed';
+
+  @override
+  String get modWaiting => 'Waiting for a decision';
+
+  @override
+  String get groupMissing => 'This group is no longer available.';
+
+  @override
+  String get groupsSeeAll => 'See all groups';
 }
