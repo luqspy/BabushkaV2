@@ -1,22 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/backend/backend.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../planned/planned_feature.dart';
 import '../planned/planned_feature_notice.dart';
+import 'moderation_queue.dart';
 
 /// Admin console layout (Flutter Web). Desktop density is acceptable here, but
 /// navigation is still labelled and keyboard reachable. Sections are filled in
-/// Sprint 7; until then each explains what it will contain.
-class AdminShellScreen extends StatefulWidget {
+/// Sprint 7; until then each explains what it will contain. The moderation
+/// queue works from Sprint 6, once an admin is signed in.
+class AdminShellScreen extends ConsumerStatefulWidget {
   const AdminShellScreen({super.key});
 
   @override
-  State<AdminShellScreen> createState() => _AdminShellScreenState();
+  ConsumerState<AdminShellScreen> createState() => _AdminShellScreenState();
 }
 
-class _AdminShellScreenState extends State<AdminShellScreen> {
+class _AdminShellScreenState extends ConsumerState<AdminShellScreen> {
   static const _sections = [
     PlannedFeature.adminDashboard,
     PlannedFeature.adminUsers,
@@ -54,7 +58,11 @@ class _AdminShellScreenState extends State<AdminShellScreen> {
           alignment: AlignmentDirectional.centerStart,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: AppTokens.readingWidth),
-            child: PlannedFeatureNotice(feature: section),
+            child:
+                section == PlannedFeature.adminModeration &&
+                    ref.watch(backendProvider) != null
+                ? const ModerationQueue()
+                : PlannedFeatureNotice(feature: section),
           ),
         ),
       ],
