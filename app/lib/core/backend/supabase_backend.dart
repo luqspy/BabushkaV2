@@ -1155,6 +1155,7 @@ class SupabaseBackend implements Backend {
           lastRemoved: r['last_removed'] as bool? ?? false,
           unread: (r['unread'] as num? ?? 0).toInt(),
           canPost: r['can_post'] as bool? ?? false,
+          isFamily: r['is_family'] as bool? ?? false,
         ),
     ];
   });
@@ -1205,6 +1206,9 @@ class SupabaseBackend implements Backend {
               name: r['name'] as String,
               isModerator: r['is_moderator'] as bool? ?? false,
               blocked: r['blocked'] as bool? ?? false,
+              isOlder: r['is_senior'] as bool? ?? false,
+              friendship: FriendState.fromName(r['friendship'] as String?),
+              canBefriend: r['can_befriend'] as bool? ?? false,
             ),
         ];
       });
@@ -1235,9 +1239,9 @@ class SupabaseBackend implements Backend {
       onCancel: () => _client.removeChannel(channel),
     );
     void notify(sb.PostgresChangePayload _) => controller.add(null);
-    // Row-level security limits both tables to rows this user may see.
+    // Row-level security limits every table to rows this user may see.
     channel = _client.channel('chat:$me:${_channelCount++}');
-    for (final table in ['messages', 'conversation_members']) {
+    for (final table in ['messages', 'conversation_members', 'friendships']) {
       channel.onPostgresChanges(
         event: sb.PostgresChangeEvent.all,
         schema: 'public',
@@ -1371,6 +1375,151 @@ class SupabaseBackend implements Backend {
     ),
   );
 
+  // -------------------------------------------------------- Sprint 6.1 --
+
+  @override
+  Future<List<Friend>> fetchFriends() => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('my_friends');
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        if (FriendState.fromName(r['state'] as String?) case final state?)
+          Friend(
+            id: r['user_id'] as String,
+            name: r['name'] as String,
+            state: state,
+            since: _instant(r['since']),
+            sharedChannel: r['shared_channel'] == null
+                ? null
+                : LocalText.fromJson(r['shared_channel']),
+          ),
+    ];
+  });
+
+  @override
+  Future<FriendRequestResult> requestFriend(String userId) => _guard(
+    () async => FriendRequestResult.fromName(
+      await _client.rpc<String>(
+        'send_friend_request',
+        params: {'p_user': userId},
+      ),
+    ),
+  );
+
+  @override
+  Future<FriendRequestResult> requestFriendByPhone(String phone) => _guard(
+    () async => FriendRequestResult.fromName(
+      await _client.rpc<String>(
+        'send_friend_request_by_phone',
+        params: {'p_phone': phone},
+      ),
+    ),
+  );
+
+  @override
+  Future<void> answerFriendRequest(String userId, {required bool accept}) =>
+      _guard(
+        () => _client.rpc<void>(
+          'respond_friend_request',
+          params: {'p_user': userId, 'p_accept': accept},
+        ),
+      );
+
+  @override
+  Future<void> cancelFriendRequest(String userId) => _guard(
+    () =>
+        _client.rpc<void>('cancel_friend_request', params: {'p_user': userId}),
+  );
+
+  @override
+  Future<void> removeFriend(String userId) => _guard(
+    () => _client.rpc<void>('remove_friend', params: {'p_user': userId}),
+  );
+
+  @override
+  Future<bool> fetchFriendRequestsByPhone() => _guard(
+    () async => await _client.rpc<bool?>('friend_requests_by_phone') ?? true,
+  );
+
+  @override
+  Future<void> setFriendRequestsByPhone(bool allow) => _guard(
+    () => _client.rpc<void>(
+      'set_friend_requests_by_phone',
+      params: {'p_allow': allow},
+    ),
+  );
+
+  @override
+  Future<void> markDelivered() =>
+      _guard(() => _client.rpc<void>('mark_delivered'));
+
+  @override
+  Future<ChatMarks?> fetchMarks(String conversationId) => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>(
+      'chat_marks',
+      params: {'p_conversation': conversationId},
+    );
+    final r = rows.cast<Map<String, dynamic>>().firstOrNull;
+    if (r == null) return null;
+    return ChatMarks(
+      deliveredAt: _instant(r['delivered_at']),
+      readAt: _instant(r['read_at']),
+    );
+  });
+
+  /// Open typing channels, one per chat on screen.
+  final _typingRooms = <String, sb.RealtimeChannel>{};
+
+  @override
+  Stream<ChatSignal> chatSignals(String conversationId) {
+    // A private channel: Realtime asks the database (`may_signal`) whether
+    // she may join, so only the two people in an allowed chat hear it.
+    late final sb.RealtimeChannel room;
+    final controller = StreamController<ChatSignal>(
+      onCancel: () async {
+        if (_typingRooms[conversationId] == room) {
+          _typingRooms.remove(conversationId);
+        }
+        await _client.removeChannel(room);
+      },
+    );
+    room = _client.channel(
+      'typing:$conversationId',
+      opts: const sb.RealtimeChannelConfig(private: true),
+    );
+    room
+      ..onBroadcast(
+        event: 'typing',
+        callback: (_) => controller.add(ChatSignal.typing),
+      )
+      ..onPresenceLeave((_) => controller.add(ChatSignal.left))
+      ..subscribe((status, _) {
+        if (status == sb.RealtimeSubscribeStatus.subscribed) {
+          room.track({'online': true});
+        }
+      });
+    _typingRooms[conversationId] = room;
+    return controller.stream;
+  }
+
+  @override
+  Future<void> sendTyping(String conversationId) async {
+    final room = _typingRooms[conversationId];
+    // Only over the joined private room. Before it has joined, the library
+    // would fall back to a public REST broadcast, which the other person's
+    // private room never hears.
+    if (room == null || !room.canPush) return;
+    try {
+      // A new map each time: the library writes the event into it, and a
+      // const map would throw.
+      await room.sendBroadcastMessage(
+        event: 'typing',
+        payload: <String, dynamic>{},
+      );
+    } catch (_) {
+      // A missed typing signal does no harm.
+    }
+  }
+
   /// Calls the `ai` Edge Function and turns its errors into [AiException]s.
   Future<T> _ai<T>(
     Map<String, dynamic> body,
@@ -1423,6 +1572,7 @@ class SupabaseBackend implements Backend {
         'BB002' => BackendError.tooManyMessages,
         'BB003' => BackendError.messageInvalid,
         'BB004' => BackendError.notAllowed,
+        'BB006' => BackendError.tooManyFriendRequests,
         _ => BackendError.unknown,
       }, e.message);
     } on BackendException {

@@ -140,8 +140,11 @@ enum BackendError {
   /// A message with no words, or more than 1,000 characters.
   messageInvalid,
 
-  /// Messaging someone who is not (or no longer) linked family.
+  /// Messaging someone who is not (or no longer) linked family or a friend.
   notAllowed,
+
+  /// More than 10 friend requests in a day (Sprint 6.1).
+  tooManyFriendRequests,
 
   /// No connection to the server.
   offline,

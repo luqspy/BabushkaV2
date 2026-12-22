@@ -85,7 +85,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get tileLearn => 'Belajar';
 
   @override
-  String get tileChat => 'Sembang keluarga';
+  String get tileChat => 'Mesej';
 
   @override
   String get tileCompanion => 'Berbual dengan kawan';
@@ -185,7 +185,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get tileLearnHint => 'Pelajaran ringkas menggunakan telefon';
 
   @override
-  String get tileChatHint => 'Hantar mesej kepada keluarga';
+  String get tileChatHint => 'Bersembang dengan keluarga dan kawan';
 
   @override
   String get tileCompanionHint => 'Teman berbual apabila anda rasa sunyi';
@@ -2865,7 +2865,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get errChatNotAllowed =>
-      'Anda hanya boleh menghantar mesej kepada keluarga yang dipautkan dengan anda.';
+      'Anda hanya boleh menghantar mesej kepada keluarga yang dipautkan dengan anda, dan kepada kawan.';
 
   @override
   String get modEmpty => 'Tiada laporan buat masa ini.';
@@ -2935,4 +2935,199 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get groupsSeeAll => 'Lihat semua kumpulan';
+
+  @override
+  String get inboxIntro =>
+      'Hanya anda dan orang itu boleh membaca sembang anda.';
+
+  @override
+  String get inboxFamily => 'Keluarga';
+
+  @override
+  String get inboxFriends => 'Kawan';
+
+  @override
+  String get inboxNoFriends =>
+      'Belum ada kawan. Anda boleh meminta seseorang yang anda kenali dalam kumpulan, atau guna nombor telefon mereka.';
+
+  @override
+  String get friendsTitle => 'Kawan & permintaan';
+
+  @override
+  String get friendsCardHint => 'Tambah kawan dan jawab permintaan';
+
+  @override
+  String friendsAsking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orang meminta menjadi kawan anda',
+      one: '1 orang meminta menjadi kawan anda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String friendsIncomingHeader(int count) {
+    return 'Meminta menjadi kawan anda ($count)';
+  }
+
+  @override
+  String get friendsNoIncoming => 'Tiada permintaan buat masa ini.';
+
+  @override
+  String friendsListHeader(int count) {
+    return 'Kawan anda ($count)';
+  }
+
+  @override
+  String get friendsNoFriends =>
+      'Belum ada kawan. Minta seseorang melalui nombor telefon di bawah, atau daripada kumpulan.';
+
+  @override
+  String friendsOutgoingHeader(int count) {
+    return 'Menunggu jawapan ($count)';
+  }
+
+  @override
+  String get friendsNoOutgoing => 'Anda tidak menunggu sebarang jawapan.';
+
+  @override
+  String friendsShared(String group) {
+    return 'Anda berdua dalam $group';
+  }
+
+  @override
+  String get friendsSafety =>
+      'Terima hanya orang yang anda kenali, atau pernah berbual dalam kumpulan. Jangan sekali-kali menghantar wang atau kod kepada kawan baharu.';
+
+  @override
+  String get friendAccept => 'Terima';
+
+  @override
+  String get friendDecline => 'Tolak';
+
+  @override
+  String friendDeclineTitle(String name) {
+    return 'Tolak permintaan $name?';
+  }
+
+  @override
+  String friendDeclineBody(String name) {
+    return '$name tidak akan diberitahu.';
+  }
+
+  @override
+  String get friendMessage => 'Hantar mesej';
+
+  @override
+  String get friendMore => 'Lagi';
+
+  @override
+  String get friendRemove => 'Buang kawan';
+
+  @override
+  String friendRemoveTitle(String name) {
+    return 'Buang $name sebagai kawan?';
+  }
+
+  @override
+  String get friendRemoveBody =>
+      'Anda tidak lagi boleh berbalas mesej. Anda masih boleh membaca sembang lama.';
+
+  @override
+  String friendReport(String name) {
+    return 'Laporkan $name';
+  }
+
+  @override
+  String get friendCancel => 'Batalkan permintaan';
+
+  @override
+  String get friendAddHeader => 'Tambah kawan';
+
+  @override
+  String get friendAddBody =>
+      'Taip nombor telefon penuh kawan anda. Anda juga boleh meminta seseorang dalam kumpulan: ketik mesej mereka, kemudian Tambah kawan.';
+
+  @override
+  String get friendPhoneLabel => 'Nombor telefon mereka';
+
+  @override
+  String get friendSend => 'Hantar permintaan';
+
+  @override
+  String get friendPhoneEmpty => 'Taip nombor telefon dahulu.';
+
+  @override
+  String friendSentTo(String name) {
+    return 'Permintaan dihantar kepada $name. Anda boleh bersembang selepas mereka menerima.';
+  }
+
+  @override
+  String get friendSentPhone =>
+      'Permintaan dihantar. Anda boleh bersembang selepas mereka menerima.';
+
+  @override
+  String friendNowFriends(String name) {
+    return 'Anda dan $name kini berkawan.';
+  }
+
+  @override
+  String get friendNowFriendsPhone =>
+      'Anda kini berkawan. Anda akan menemui mereka di bawah Kawan anda.';
+
+  @override
+  String get friendRefusedPhone =>
+      'Kami tidak dapat menghantar permintaan ke nombor ini.';
+
+  @override
+  String friendRefused(String name) {
+    return 'Kami tidak dapat menghantar permintaan kepada $name.';
+  }
+
+  @override
+  String get friendWhoHeader =>
+      'Siapa boleh menghantar permintaan kawan kepada anda';
+
+  @override
+  String get friendWhoPhone =>
+      'Orang dalam kumpulan saya dan orang yang ada nombor saya';
+
+  @override
+  String get friendWhoGroups => 'Hanya orang dalam kumpulan saya';
+
+  @override
+  String get errTooManyFriendRequests =>
+      'Anda telah menghantar 10 permintaan kawan hari ini. Sila cuba lagi esok.';
+
+  @override
+  String groupAddFriend(String name) {
+    return 'Tambah $name sebagai kawan';
+  }
+
+  @override
+  String groupFriendAsked(String name) {
+    return 'Anda telah meminta $name menjadi kawan';
+  }
+
+  @override
+  String chatTyping(String name) {
+    return '$name sedang menaip…';
+  }
+
+  @override
+  String get chatStatusSent => 'Dihantar';
+
+  @override
+  String get chatStatusDelivered => 'Sampai';
+
+  @override
+  String chatStatusSeen(String time) {
+    return 'Dibaca $time';
+  }
+
+  @override
+  String get chatCantSendFriend =>
+      'Anda tidak lagi berkawan, jadi anda tidak boleh menghantar mesej di sini. Anda masih boleh membacanya.';
 }

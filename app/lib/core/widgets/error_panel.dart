@@ -44,6 +44,7 @@ String backendErrorText(
   BackendError.tooManyMessages => l10n.errTooManyMessages,
   BackendError.messageInvalid => l10n.errMessageInvalid,
   BackendError.notAllowed => l10n.errChatNotAllowed,
+  BackendError.tooManyFriendRequests => l10n.errTooManyFriendRequests,
   BackendError.offline => l10n.errOffline,
   BackendError.unknown => l10n.errUnknown,
 };

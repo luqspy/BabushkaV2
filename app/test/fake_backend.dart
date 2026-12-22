@@ -1366,9 +1366,7 @@ class FakeBackend with FakeAi implements Backend {
     if (c == null || !_isMember(conversationId)) return false;
     if (c.kind == ConversationKind.direct) {
       final other = _partner(conversationId);
-      return other != null &&
-          _isLinked(currentUserId!, other) &&
-          !_blockedBetween(currentUserId!, other);
+      return other != null && _mayMessage(currentUserId!, other);
     }
     return !channelBans.contains(currentUserId) &&
         me.role != UserRole.caregiver;
@@ -1394,6 +1392,7 @@ class FakeBackend with FakeAi implements Backend {
     }
     if (!_canPost(conversationId)) {
       final other = _partner(conversationId);
+      // Same order as the database: a block first, then family or friends.
       throw BackendException(
         c.kind == ConversationKind.direct &&
                 other != null &&
@@ -1449,15 +1448,18 @@ class FakeBackend with FakeAi implements Backend {
           lastAt: last?.at,
           lastFromMe: last?.senderId == currentUserId,
           lastRemoved: last?.removed ?? false,
-          unread: visible
-              .where(
-                (m) =>
-                    _messageSeq[m.id]! > read &&
-                    m.senderId != currentUserId &&
-                    !m.removed,
-              )
-              .length,
+          unread: c.kind == ConversationKind.direct && !_canPost(c.id)
+              ? 0
+              : visible
+                    .where(
+                      (m) =>
+                          _messageSeq[m.id]! > read &&
+                          m.senderId != currentUserId &&
+                          !m.removed,
+                    )
+                    .length,
           canPost: _canPost(c.id),
+          isFamily: other != null && _isLinked(currentUserId!, other),
         ),
       ));
     }
@@ -1479,7 +1481,7 @@ class FakeBackend with FakeAi implements Backend {
     if (_blockedBetween(me, otherId)) {
       throw const BackendException(BackendError.blocked);
     }
-    if (!_isLinked(me, otherId)) {
+    if (!_mayMessage(me, otherId)) {
       throw const BackendException(BackendError.notAllowed);
     }
     final id = 'chat-${_nextId++}';
@@ -1514,6 +1516,13 @@ class FakeBackend with FakeAi implements Backend {
           name: users[id]!.name,
           isModerator: m.isModerator,
           blocked: _iBlocked(id),
+          isOlder: _isSenior(id),
+          friendship: _friendStateWith(id),
+          canBefriend:
+              id != currentUserId &&
+              _isSenior(currentUserId!) &&
+              _isSenior(id) &&
+              !_blockedBetween(currentUserId!, id),
         ),
     ];
   }
@@ -1527,7 +1536,12 @@ class FakeBackend with FakeAi implements Backend {
   @override
   Future<void> markRead(String conversationId) async {
     _maybeFail();
-    members[conversationId]?[currentUserId]?.readSeq = _seq;
+    final m = members[conversationId]?[currentUserId];
+    if (m == null || !_mayMark(conversationId)) return;
+    m
+      ..readSeq = _seq
+      ..readAt = _now()
+      ..deliveredAt = _now();
     _chatEvents.add(null);
   }
 
@@ -1618,6 +1632,8 @@ class FakeBackend with FakeAi implements Backend {
   Future<void> block(String userId) async {
     _maybeFail();
     blocks.putIfAbsent((currentUserId!, userId), _now);
+    // Blocking ends a friendship and any request between them.
+    friendships.remove(_pair(currentUserId!, userId));
     _chatEvents.add(null);
   }
 
@@ -1700,6 +1716,325 @@ class FakeBackend with FakeAi implements Backend {
     };
     _chatEvents.add(null);
   }
+
+  // -------------------------------------------------------- Sprint 6.1 --
+
+  /// Pair (sorted ids) → their friendship.
+  final friendships = <(String, String), FakeFriendship>{};
+
+  /// When each person tried to send a request (for the daily limit).
+  final friendAttempts = <String, List<DateTime>>{};
+
+  /// People who only take requests from their groups.
+  final noRequestsByPhone = <String>{};
+
+  /// Typing signals she sent, per chat.
+  final typingSent = <String>[];
+  final _signals = <String, StreamController<ChatSignal>>{};
+
+  StreamController<ChatSignal> _signalsFor(String conversationId) =>
+      _signals.putIfAbsent(conversationId, StreamController.broadcast);
+
+  bool _isSenior(String user) => users[user]?.role == UserRole.senior;
+
+  bool _areFriends(String a, String b) =>
+      friendships[a.compareTo(b) < 0 ? (a, b) : (b, a)]?.status == 'accepted';
+
+  bool _mayMessage(String a, String b) =>
+      (_isLinked(a, b) || _areFriends(a, b)) && !_blockedBetween(a, b);
+
+  bool _mayMark(String conversationId) {
+    if (!_isMember(conversationId)) return false;
+    if (conversations[conversationId]!.kind == ConversationKind.channel) {
+      return true;
+    }
+    final other = _partner(conversationId);
+    return other != null && _mayMessage(currentUserId!, other);
+  }
+
+  bool _sharesChannel(String a, String b) => members.entries.any(
+    (e) =>
+        conversations[e.key]!.kind == ConversationKind.channel &&
+        e.value.containsKey(a) &&
+        e.value.containsKey(b),
+  );
+
+  FriendState? _friendStateWith(String other) {
+    final me = currentUserId!;
+    final f = friendships[me.compareTo(other) < 0 ? (me, other) : (other, me)];
+    if (f == null || f.status == 'declined') return null;
+    if (f.status == 'accepted') return FriendState.friend;
+    return f.requester == me ? FriendState.outgoing : FriendState.incoming;
+  }
+
+  static String? _phoneKey(String? phone) {
+    final digits = (phone ?? '').replaceAll(RegExp('[^0-9]'), '');
+    if (RegExp(r'^0[0-9]{8,10}$').hasMatch(digits)) return '+6$digits';
+    if (RegExp(r'^60[0-9]{8,10}$').hasMatch(digits)) return '+$digits';
+    return null;
+  }
+
+  FriendRequestResult _request(String? other, {required bool byPhone}) {
+    final me = currentUserId!;
+    final tries = friendAttempts.putIfAbsent(me, () => []);
+    if (tries.where((t) => _now().difference(t).inHours < 24).length >= 10) {
+      throw const BackendException(BackendError.tooManyFriendRequests);
+    }
+    tries.add(_now());
+    if (other == null ||
+        other == me ||
+        !_isSenior(me) ||
+        !_isSenior(other) ||
+        _blockedBetween(me, other)) {
+      return FriendRequestResult.refused;
+    }
+    if (byPhone
+        ? noRequestsByPhone.contains(other)
+        : !_sharesChannel(me, other)) {
+      return FriendRequestResult.refused;
+    }
+    final key = me.compareTo(other) < 0 ? (me, other) : (other, me);
+    final f = friendships[key];
+    _chatEvents.add(null);
+    if (f == null) {
+      friendships[key] = FakeFriendship(
+        requester: me,
+        addressee: other,
+        since: _now(),
+      );
+      return FriendRequestResult.sent;
+    }
+    if (f.status == 'accepted') return FriendRequestResult.accepted;
+    if (f.status == 'pending') {
+      if (f.requester == me) return FriendRequestResult.sent;
+      f
+        ..status = 'accepted'
+        ..answeredAt = _now();
+      return FriendRequestResult.accepted;
+    }
+    if (f.requester == me && _now().difference(f.answeredAt!).inDays < 30) {
+      return FriendRequestResult.refused;
+    }
+    friendships[key] = FakeFriendship(
+      requester: me,
+      addressee: other,
+      since: _now(),
+    );
+    return FriendRequestResult.sent;
+  }
+
+  /// [from] asks [to] on their own phone (from a group they share).
+  FriendRequestResult requestFromElsewhere(FakeUser from, FakeUser to) {
+    final me = currentUserId;
+    currentUserId = from.id;
+    try {
+      return _request(to.id, byPhone: false);
+    } finally {
+      currentUserId = me;
+    }
+  }
+
+  /// [from] answers [to]'s request on their own phone.
+  void answerFromElsewhere(FakeUser from, FakeUser to, {required bool accept}) {
+    final f =
+        friendships[from.id.compareTo(to.id) < 0
+            ? (from.id, to.id)
+            : (to.id, from.id)]!;
+    f
+      ..status = accept ? 'accepted' : 'declined'
+      ..answeredAt = _now();
+    _chatEvents.add(null);
+  }
+
+  /// [user]'s app received [conversationId]'s messages, or [user] has the
+  /// chat open (read).
+  void marksFromElsewhere(
+    FakeUser user,
+    String conversationId, {
+    bool read = false,
+  }) {
+    final m = members[conversationId]![user.id]!;
+    m.deliveredAt = _now();
+    if (read) {
+      m
+        ..readAt = _now()
+        ..readSeq = _seq;
+    }
+    _chatEvents.add(null);
+  }
+
+  /// [user] types, or closes the chat, on their own phone.
+  void signalFromElsewhere(FakeUser user, String conversationId, ChatSignal s) {
+    final allowed =
+        members[conversationId]?.containsKey(user.id) == true &&
+        members[conversationId]!.keys.any(
+          (o) => o != user.id && _mayMessage(user.id, o),
+        );
+    if (allowed) _signalsFor(conversationId).add(s);
+  }
+
+  @override
+  Future<List<Friend>> fetchFriends() async {
+    _maybeFail();
+    final me = currentUserId!;
+    final list = <Friend>[];
+    for (final MapEntry(key: (a, b), value: f) in friendships.entries) {
+      if (f.status == 'declined' || (a != me && b != me)) continue;
+      final other = a == me ? b : a;
+      final shared = members.entries
+          .where(
+            (e) =>
+                conversations[e.key]!.kind == ConversationKind.channel &&
+                e.value.containsKey(me) &&
+                e.value.containsKey(other),
+          )
+          .firstOrNull;
+      list.add(
+        Friend(
+          id: other,
+          name: users[other]!.name,
+          state: _friendStateWith(other)!,
+          since: f.answeredAt ?? f.since,
+          sharedChannel: shared == null
+              ? null
+              : conversations[shared.key]!.title,
+        ),
+      );
+    }
+    list.sort((x, y) => x.name.compareTo(y.name));
+    return list;
+  }
+
+  @override
+  Future<FriendRequestResult> requestFriend(String userId) async {
+    _maybeFail();
+    return _request(userId, byPhone: false);
+  }
+
+  @override
+  Future<FriendRequestResult> requestFriendByPhone(String phone) async {
+    _maybeFail();
+    final key = _phoneKey(phone);
+    final user = key == null
+        ? null
+        : users.values.where((u) => _phoneKey(u.phone) == key).firstOrNull;
+    return _request(user?.id, byPhone: true);
+  }
+
+  @override
+  Future<void> answerFriendRequest(
+    String userId, {
+    required bool accept,
+  }) async {
+    _maybeFail();
+    final f = friendships[_pair(currentUserId!, userId)];
+    if (f == null || f.status != 'pending' || f.addressee != currentUserId) {
+      throw const BackendException(BackendError.unknown, 'no such request');
+    }
+    f
+      ..status = accept ? 'accepted' : 'declined'
+      ..answeredAt = _now();
+    _chatEvents.add(null);
+  }
+
+  @override
+  Future<void> cancelFriendRequest(String userId) async {
+    _maybeFail();
+    final key = _pair(currentUserId!, userId);
+    final f = friendships[key];
+    if (f != null && f.status == 'pending' && f.requester == currentUserId) {
+      friendships.remove(key);
+    }
+    _chatEvents.add(null);
+  }
+
+  @override
+  Future<void> removeFriend(String userId) async {
+    _maybeFail();
+    final key = _pair(currentUserId!, userId);
+    if (friendships[key]?.status == 'accepted') friendships.remove(key);
+    _chatEvents.add(null);
+  }
+
+  @override
+  Future<bool> fetchFriendRequestsByPhone() async {
+    _maybeFail();
+    return !noRequestsByPhone.contains(currentUserId);
+  }
+
+  @override
+  Future<void> setFriendRequestsByPhone(bool allow) async {
+    _maybeFail();
+    allow
+        ? noRequestsByPhone.remove(currentUserId)
+        : noRequestsByPhone.add(currentUserId!);
+  }
+
+  @override
+  Future<void> markDelivered() async {
+    _maybeFail();
+    for (final MapEntry(key: id, value: who) in members.entries) {
+      final m = who[currentUserId];
+      if (m == null ||
+          conversations[id]!.kind != ConversationKind.direct ||
+          !_mayMark(id)) {
+        continue;
+      }
+      final newer = messages.any(
+        (x) =>
+            x.conversationId == id &&
+            x.senderId != currentUserId &&
+            x.at.isAfter(m.deliveredAt),
+      );
+      if (newer) m.deliveredAt = _now();
+    }
+  }
+
+  @override
+  Future<ChatMarks?> fetchMarks(String conversationId) async {
+    _maybeFail();
+    if (conversations[conversationId]?.kind != ConversationKind.direct ||
+        !_mayMark(conversationId)) {
+      return null;
+    }
+    final other = members[conversationId]![_partner(conversationId)]!;
+    return ChatMarks(deliveredAt: other.deliveredAt, readAt: other.readAt);
+  }
+
+  @override
+  Stream<ChatSignal> chatSignals(String conversationId) =>
+      _signalsFor(conversationId).stream;
+
+  @override
+  Future<void> sendTyping(String conversationId) async {
+    if (_mayMark(conversationId)) typingSent.add(conversationId);
+  }
+}
+
+// ---------------------------------------------------------- Sprint 6.1 --
+// Friends and live chat details, with the database's rules: older people
+// only, from a shared group or by full phone number, 10 tries a day, a
+// declined sender waits 30 days, the friends-or-family gate on chats.
+extension on FakeBackend {
+  (String, String) _pair(String a, String b) =>
+      a.compareTo(b) < 0 ? (a, b) : (b, a);
+}
+
+class FakeFriendship {
+  FakeFriendship({
+    required this.requester,
+    required this.addressee,
+    required this.since,
+    this.status = 'pending',
+  });
+
+  String requester;
+  String addressee;
+
+  /// 'pending', 'accepted' or 'declined'.
+  String status;
+  DateTime since;
+  DateTime? answeredAt;
 }
 
 class FakeConversation {
@@ -1724,6 +2059,11 @@ class FakeMember {
   /// Messages up to this number have been read.
   int readSeq;
   final bool isModerator;
+
+  /// Sprint 6.1 marks: their app received everything up to [deliveredAt]
+  /// and they saw everything up to [readAt].
+  DateTime deliveredAt = DateTime(2000);
+  DateTime readAt = DateTime(2000);
 }
 
 class FakeReport {

@@ -307,6 +307,50 @@ abstract interface class Backend {
   /// Admin only: reports, open ones first.
   Future<List<ModerationItem>> fetchModerationQueue();
 
+  // -------------------------------------------------------- Sprint 6.1 --
+  // Friends between older people, and live details in one-to-one chats.
+  // A private chat needs linked family or an accepted friendship; the
+  // database checks it on every call (`may_message`).
+
+  /// Her friends, requests to her, and requests she sent.
+  Future<List<Friend>> fetchFriends();
+
+  /// Asks someone she shares a group with.
+  Future<FriendRequestResult> requestFriend(String userId);
+
+  /// Asks the person with this full phone number. Every refusal, including
+  /// a number nobody uses, comes back as [FriendRequestResult.refused].
+  Future<FriendRequestResult> requestFriendByPhone(String phone);
+
+  /// Accepts or declines a request to her. Declining tells them nothing.
+  Future<void> answerFriendRequest(String userId, {required bool accept});
+
+  /// Cancels a request she sent that is still waiting.
+  Future<void> cancelFriendRequest(String userId);
+
+  /// Ends a friendship. Their chat stays readable but closed.
+  Future<void> removeFriend(String userId);
+
+  /// "Who can send me friend requests": true also allows people with her
+  /// phone number, false only people in her groups.
+  Future<bool> fetchFriendRequestsByPhone();
+
+  Future<void> setFriendRequestsByPhone(bool allow);
+
+  /// Her app has received what was sent to her (Delivered).
+  Future<void> markDelivered();
+
+  /// The other person's marks in a one-to-one chat; null in a group or a
+  /// closed chat.
+  Future<ChatMarks?> fetchMarks(String conversationId);
+
+  /// Signals from the other person in a one-to-one chat while it is open.
+  Stream<ChatSignal> chatSignals(String conversationId);
+
+  /// Tells the other person she is typing. The app sends it at most once
+  /// every 2 seconds.
+  Future<void> sendTyping(String conversationId);
+
   /// Admin only.
   Future<void> moderate(String reportId, ModerationAction action);
 }

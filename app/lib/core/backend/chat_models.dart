@@ -30,6 +30,7 @@ class ConversationSummary {
     this.lastRemoved = false,
     this.unread = 0,
     this.canPost = true,
+    this.isFamily = false,
   });
 
   final String id;
@@ -52,8 +53,13 @@ class ConversationSummary {
   /// Messages from others since she last opened the chat.
   final int unread;
 
-  /// False when a block or a removed link stops her sending here.
+  /// False when a block, a removed link or an ended friendship stops her
+  /// sending here.
   final bool canPost;
+
+  /// One-to-one chats only: the other person is linked family (otherwise a
+  /// friend, Sprint 6.1).
+  final bool isFamily;
 }
 
 /// An interest channel (`list_channels()`).
@@ -84,6 +90,9 @@ class ChatPerson {
     required this.name,
     this.isModerator = false,
     this.blocked = false,
+    this.isOlder = false,
+    this.friendship,
+    this.canBefriend = false,
   });
 
   final String id;
@@ -92,6 +101,88 @@ class ChatPerson {
 
   /// She has blocked this person.
   final bool blocked;
+
+  /// An older person (a senior), as opposed to a caregiver or the admin. A
+  /// one-to-one chat between two older people is a friend chat.
+  final bool isOlder;
+
+  /// Their friendship, if any (Sprint 6.1).
+  final FriendState? friendship;
+
+  /// Both are older people, neither blocked the other, and it isn't her.
+  final bool canBefriend;
+}
+
+/// Where a friendship stands, seen from her side (`my_friends()`).
+enum FriendState {
+  /// Accepted: they can chat.
+  friend,
+
+  /// She asked; waiting for their answer.
+  outgoing,
+
+  /// They asked her.
+  incoming;
+
+  static FriendState? fromName(String? name) =>
+      values.where((v) => v.name == name).firstOrNull;
+}
+
+/// A friend or a friend request (`my_friends()`).
+@immutable
+class Friend {
+  const Friend({
+    required this.id,
+    required this.name,
+    required this.state,
+    required this.since,
+    this.sharedChannel,
+  });
+
+  final String id;
+  final String name;
+  final FriendState state;
+  final DateTime since;
+
+  /// A group they are both in, if any.
+  final LocalText? sharedChannel;
+}
+
+/// What happened to a friend request.
+enum FriendRequestResult {
+  /// Sent; waiting for their answer.
+  sent,
+
+  /// They had already asked her (or they were already friends): now friends.
+  accepted,
+
+  /// Not sent. Always the same answer, whatever the reason, so nobody can
+  /// learn who uses the app.
+  refused;
+
+  static FriendRequestResult fromName(String name) =>
+      values.where((v) => v.name == name).firstOrNull ?? refused;
+}
+
+/// The other person's marks in a one-to-one chat (`chat_marks()`): their app
+/// has received everything up to [deliveredAt], and they have seen
+/// everything up to [readAt].
+@immutable
+class ChatMarks {
+  const ChatMarks({required this.deliveredAt, required this.readAt});
+
+  final DateTime deliveredAt;
+  final DateTime readAt;
+}
+
+/// Something the other person's app says while a one-to-one chat is open.
+/// Never stored.
+enum ChatSignal {
+  /// They are typing.
+  typing,
+
+  /// They closed the chat or lost their connection.
+  left,
 }
 
 /// A message in a family chat or a channel (`public.messages`).

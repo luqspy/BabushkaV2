@@ -85,7 +85,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tileLearn => 'Learn';
 
   @override
-  String get tileChat => 'Family chat';
+  String get tileChat => 'Messages';
 
   @override
   String get tileCompanion => 'Talk to a friend';
@@ -185,7 +185,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tileLearnHint => 'Short lessons on using your phone';
 
   @override
-  String get tileChatHint => 'Send messages to your family';
+  String get tileChatHint => 'Chat with family and friends';
 
   @override
   String get tileCompanionHint => 'A friendly chat when you feel lonely';
@@ -2860,7 +2860,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errChatNotAllowed =>
-      'You can only send messages to family you are linked with.';
+      'You can only send messages to family you are linked with, and to friends.';
 
   @override
   String get modEmpty => 'No reports right now.';
@@ -2930,4 +2930,195 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupsSeeAll => 'See all groups';
+
+  @override
+  String get inboxIntro => 'Only you and the other person can read a chat.';
+
+  @override
+  String get inboxFamily => 'Family';
+
+  @override
+  String get inboxFriends => 'Friends';
+
+  @override
+  String get inboxNoFriends =>
+      'No friends yet. You can ask someone you met in a group, or use their phone number.';
+
+  @override
+  String get friendsTitle => 'Friends & requests';
+
+  @override
+  String get friendsCardHint => 'Add friends and answer requests';
+
+  @override
+  String friendsAsking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are asking to be your friend',
+      one: '1 person is asking to be your friend',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String friendsIncomingHeader(int count) {
+    return 'Asking to be your friend ($count)';
+  }
+
+  @override
+  String get friendsNoIncoming => 'No requests right now.';
+
+  @override
+  String friendsListHeader(int count) {
+    return 'Your friends ($count)';
+  }
+
+  @override
+  String get friendsNoFriends =>
+      'No friends yet. Ask someone by phone number below, or from a group.';
+
+  @override
+  String friendsOutgoingHeader(int count) {
+    return 'Waiting for an answer ($count)';
+  }
+
+  @override
+  String get friendsNoOutgoing => 'You are not waiting for any answers.';
+
+  @override
+  String friendsShared(String group) {
+    return 'You are both in $group';
+  }
+
+  @override
+  String get friendsSafety =>
+      'Only accept people you know, or have talked with in a group. Never send money or codes to a new friend.';
+
+  @override
+  String get friendAccept => 'Accept';
+
+  @override
+  String get friendDecline => 'Decline';
+
+  @override
+  String friendDeclineTitle(String name) {
+    return 'Decline $name\'s request?';
+  }
+
+  @override
+  String friendDeclineBody(String name) {
+    return '$name won\'t be told.';
+  }
+
+  @override
+  String get friendMessage => 'Message';
+
+  @override
+  String get friendMore => 'More';
+
+  @override
+  String get friendRemove => 'Remove friend';
+
+  @override
+  String friendRemoveTitle(String name) {
+    return 'Remove $name as a friend?';
+  }
+
+  @override
+  String get friendRemoveBody =>
+      'You won\'t be able to send each other messages. You can still read your old chat.';
+
+  @override
+  String friendReport(String name) {
+    return 'Report $name';
+  }
+
+  @override
+  String get friendCancel => 'Cancel request';
+
+  @override
+  String get friendAddHeader => 'Add a friend';
+
+  @override
+  String get friendAddBody =>
+      'Type your friend\'s full phone number. You can also ask someone in a group: tap their message, then Add friend.';
+
+  @override
+  String get friendPhoneLabel => 'Their phone number';
+
+  @override
+  String get friendSend => 'Send request';
+
+  @override
+  String get friendPhoneEmpty => 'Type a phone number first.';
+
+  @override
+  String friendSentTo(String name) {
+    return 'Request sent to $name. You can chat once they accept.';
+  }
+
+  @override
+  String get friendSentPhone => 'Request sent. You can chat once they accept.';
+
+  @override
+  String friendNowFriends(String name) {
+    return 'You and $name are now friends.';
+  }
+
+  @override
+  String get friendNowFriendsPhone =>
+      'You are now friends. You will find them under Your friends.';
+
+  @override
+  String get friendRefusedPhone =>
+      'We couldn\'t send a request to this number.';
+
+  @override
+  String friendRefused(String name) {
+    return 'We couldn\'t send a request to $name.';
+  }
+
+  @override
+  String get friendWhoHeader => 'Who can send you friend requests';
+
+  @override
+  String get friendWhoPhone => 'People in my groups and people with my number';
+
+  @override
+  String get friendWhoGroups => 'Only people in my groups';
+
+  @override
+  String get errTooManyFriendRequests =>
+      'You have sent 10 friend requests today. Please try again tomorrow.';
+
+  @override
+  String groupAddFriend(String name) {
+    return 'Add $name as a friend';
+  }
+
+  @override
+  String groupFriendAsked(String name) {
+    return 'You asked $name to be your friend';
+  }
+
+  @override
+  String chatTyping(String name) {
+    return '$name is typing…';
+  }
+
+  @override
+  String get chatStatusSent => 'Sent';
+
+  @override
+  String get chatStatusDelivered => 'Delivered';
+
+  @override
+  String chatStatusSeen(String time) {
+    return 'Seen $time';
+  }
+
+  @override
+  String get chatCantSendFriend =>
+      'You are no longer friends, so you can\'t send messages here. You can still read them.';
 }

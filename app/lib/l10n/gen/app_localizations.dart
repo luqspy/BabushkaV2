@@ -245,7 +245,7 @@ abstract class AppLocalizations {
   /// No description provided for @tileChat.
   ///
   /// In en, this message translates to:
-  /// **'Family chat'**
+  /// **'Messages'**
   String get tileChat;
 
   /// No description provided for @tileCompanion.
@@ -425,7 +425,7 @@ abstract class AppLocalizations {
   /// No description provided for @tileChatHint.
   ///
   /// In en, this message translates to:
-  /// **'Send messages to your family'**
+  /// **'Chat with family and friends'**
   String get tileChatHint;
 
   /// No description provided for @tileCompanionHint.
@@ -4727,7 +4727,7 @@ abstract class AppLocalizations {
   /// No description provided for @errChatNotAllowed.
   ///
   /// In en, this message translates to:
-  /// **'You can only send messages to family you are linked with.'**
+  /// **'You can only send messages to family you are linked with, and to friends.'**
   String get errChatNotAllowed;
 
   /// No description provided for @modEmpty.
@@ -4831,6 +4831,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See all groups'**
   String get groupsSeeAll;
+
+  /// No description provided for @inboxIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you and the other person can read a chat.'**
+  String get inboxIntro;
+
+  /// No description provided for @inboxFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get inboxFamily;
+
+  /// No description provided for @inboxFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get inboxFriends;
+
+  /// No description provided for @inboxNoFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends yet. You can ask someone you met in a group, or use their phone number.'**
+  String get inboxNoFriends;
+
+  /// No description provided for @friendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends & requests'**
+  String get friendsTitle;
+
+  /// No description provided for @friendsCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add friends and answer requests'**
+  String get friendsCardHint;
+
+  /// No description provided for @friendsAsking.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person is asking to be your friend} other{{count} people are asking to be your friend}}'**
+  String friendsAsking(int count);
+
+  /// No description provided for @friendsIncomingHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking to be your friend ({count})'**
+  String friendsIncomingHeader(int count);
+
+  /// No description provided for @friendsNoIncoming.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests right now.'**
+  String get friendsNoIncoming;
+
+  /// No description provided for @friendsListHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friends ({count})'**
+  String friendsListHeader(int count);
+
+  /// No description provided for @friendsNoFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends yet. Ask someone by phone number below, or from a group.'**
+  String get friendsNoFriends;
+
+  /// No description provided for @friendsOutgoingHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an answer ({count})'**
+  String friendsOutgoingHeader(int count);
+
+  /// No description provided for @friendsNoOutgoing.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not waiting for any answers.'**
+  String get friendsNoOutgoing;
+
+  /// No description provided for @friendsShared.
+  ///
+  /// In en, this message translates to:
+  /// **'You are both in {group}'**
+  String friendsShared(String group);
+
+  /// No description provided for @friendsSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Only accept people you know, or have talked with in a group. Never send money or codes to a new friend.'**
+  String get friendsSafety;
+
+  /// No description provided for @friendAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get friendAccept;
+
+  /// No description provided for @friendDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get friendDecline;
+
+  /// No description provided for @friendDeclineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline {name}\'s request?'**
+  String friendDeclineTitle(String name);
+
+  /// No description provided for @friendDeclineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} won\'t be told.'**
+  String friendDeclineBody(String name);
+
+  /// No description provided for @friendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get friendMessage;
+
+  /// No description provided for @friendMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get friendMore;
+
+  /// No description provided for @friendRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove friend'**
+  String get friendRemove;
+
+  /// No description provided for @friendRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} as a friend?'**
+  String friendRemoveTitle(String name);
+
+  /// No description provided for @friendRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t be able to send each other messages. You can still read your old chat.'**
+  String get friendRemoveBody;
+
+  /// No description provided for @friendReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {name}'**
+  String friendReport(String name);
+
+  /// No description provided for @friendCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get friendCancel;
+
+  /// No description provided for @friendAddHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a friend'**
+  String get friendAddHeader;
+
+  /// No description provided for @friendAddBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your friend\'s full phone number. You can also ask someone in a group: tap their message, then Add friend.'**
+  String get friendAddBody;
+
+  /// No description provided for @friendPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Their phone number'**
+  String get friendPhoneLabel;
+
+  /// No description provided for @friendSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get friendSend;
+
+  /// No description provided for @friendPhoneEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a phone number first.'**
+  String get friendPhoneEmpty;
+
+  /// No description provided for @friendSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent to {name}. You can chat once they accept.'**
+  String friendSentTo(String name);
+
+  /// No description provided for @friendSentPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. You can chat once they accept.'**
+  String get friendSentPhone;
+
+  /// No description provided for @friendNowFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name} are now friends.'**
+  String friendNowFriends(String name);
+
+  /// No description provided for @friendNowFriendsPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'You are now friends. You will find them under Your friends.'**
+  String get friendNowFriendsPhone;
+
+  /// No description provided for @friendRefusedPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send a request to this number.'**
+  String get friendRefusedPhone;
+
+  /// No description provided for @friendRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send a request to {name}.'**
+  String friendRefused(String name);
+
+  /// No description provided for @friendWhoHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can send you friend requests'**
+  String get friendWhoHeader;
+
+  /// No description provided for @friendWhoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'People in my groups and people with my number'**
+  String get friendWhoPhone;
+
+  /// No description provided for @friendWhoGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people in my groups'**
+  String get friendWhoGroups;
+
+  /// No description provided for @errTooManyFriendRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'You have sent 10 friend requests today. Please try again tomorrow.'**
+  String get errTooManyFriendRequests;
+
+  /// No description provided for @groupAddFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name} as a friend'**
+  String groupAddFriend(String name);
+
+  /// No description provided for @groupFriendAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked {name} to be your friend'**
+  String groupFriendAsked(String name);
+
+  /// No description provided for @chatTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is typing…'**
+  String chatTyping(String name);
+
+  /// No description provided for @chatStatusSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get chatStatusSent;
+
+  /// No description provided for @chatStatusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get chatStatusDelivered;
+
+  /// No description provided for @chatStatusSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen {time}'**
+  String chatStatusSeen(String time);
+
+  /// No description provided for @chatCantSendFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer friends, so you can\'t send messages here. You can still read them.'**
+  String get chatCantSendFriend;
 }
 
 class _AppLocalizationsDelegate
