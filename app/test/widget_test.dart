@@ -36,7 +36,7 @@ void main() {
         'Let your family know you are fine',
         'My medicine',
         'Learn',
-        'Family chat',
+        'Messages',
         'Talk to a friend',
         'Is this a scam?',
         'Got a strange message or call? Check it here',
@@ -174,8 +174,8 @@ void main() {
       await openSeniorHome(tester);
 
       // Family chat is built (Sprint 6), but this preview has no server.
-      await reveal(tester, find.text('Family chat'));
-      await tester.tap(find.text('Family chat'));
+      await reveal(tester, find.text('Messages'));
+      await tester.tap(find.text('Messages'));
       await tester.pumpAndSettle();
       expect(find.text('Needs an account'), findsOneWidget);
       expect(find.textContaining('not connected to the server'), findsOne);
@@ -183,7 +183,7 @@ void main() {
       await tester.tap(find.text('Back').first);
       await tester.pumpAndSettle();
       // Back on home, at the same scroll position as before.
-      expect(find.text('Family chat'), findsOneWidget);
+      expect(find.text('Messages'), findsOneWidget);
       expect(find.text('Needs an account'), findsNothing);
     });
   });

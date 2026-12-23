@@ -121,11 +121,11 @@ Future<ProviderContainer> open(
 }
 
 void main() {
-  group('Family chat', () {
+  group('Messages', () {
     testWidgets('she writes to Aminah from the home screen', (tester) async {
       final w = World();
       final c = await open(tester, w, '/senior');
-      await tapText(tester, 'Family chat');
+      await tapText(tester, 'Messages');
       expect(location(c), '/senior/chat');
       expect(find.text('Aminah'), findsOneWidget);
       expect(find.text('No messages yet'), findsOneWidget);
@@ -156,7 +156,7 @@ void main() {
       final c = await open(tester, w, '/senior');
       expect(find.text('1 new message'), findsOneWidget);
 
-      await tapText(tester, 'Family chat');
+      await tapText(tester, 'Messages');
       expect(find.text('1 new message'), findsOneWidget);
       expect(find.text('Mak, dah makan?'), findsOneWidget);
 
