@@ -10,8 +10,9 @@ import '../../features/auth/starting_screen.dart';
 import '../../features/caregiver/caregiver_home_screen.dart';
 import '../../features/chat/blocked_people_screen.dart';
 import '../../features/chat/chat_screen.dart';
-import '../../features/chat/family_chat_screen.dart';
+import '../../features/chat/friends_screen.dart';
 import '../../features/chat/groups_screen.dart';
+import '../../features/chat/messages_screen.dart';
 import '../../features/checkin/checkin_screen.dart';
 import '../../features/family/caregiver_link_screen.dart';
 import '../../features/family/caregiver_senior_screen.dart';
@@ -211,10 +212,11 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          // Messaging (Sprint 6): family chat, groups, people she blocked.
+          // Messaging (Sprint 6): chats, groups, people she blocked; friends
+          // and the Messages inbox (Sprint 6.1).
           needsAccount(
             'chat',
-            (_, _) => const FamilyChatScreen(),
+            (_, _) => const MessagesScreen(),
             routes: [
               needsAccount(
                 ':otherId',
@@ -238,6 +240,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
           needsAccount('blocked', (_, _) => const BlockedPeopleScreen()),
+          needsAccount('friends', (_, _) => const FriendsScreen()),
           needsAccount('medicine', (_, _) => const MedicineTodayScreen()),
           needsAccount(
             'medicine/list',
