@@ -253,7 +253,7 @@ Serve the `ai` function with the Gemini key, as for Sprint 5.
 If your local database was set up before 19 December, add the new migration without
 wiping your data: `npx supabase migration up`.
 
-- **Family chat:** sign in as Mak Siti (012-000 0001) → **Family chat** → **Aminah** →
+- **Family chat:** sign in as Mak Siti (012-000 0001) → **Messages** → **Aminah** →
   write and **Send**. In a second browser window (or a private window), sign in as Aminah
   (012-000 0002) → **Mak Siti** → **Chat with Mak Siti**. Messages appear in the other
   window without a refresh. Nobody gets a notification; the chat says so.
@@ -267,6 +267,25 @@ wiping your data: `npx supabase migration up`.
   channel_bans; delete from user_blocks; delete from messages;` (the channels and the
   memberships from the seed stay).
 
+### Trying Sprint 6.1 (friends, typing, Seen)
+
+Add the new migration with `npx supabase migration up`. You need two older people, so
+use two windows on different addresses (for example `http://localhost:8088` and
+`http://127.0.0.1:8088`), since each address keeps its own sign-in.
+
+- **Second senior:** in the second window, **Create an account** → **For me** → any name
+  → 012-000 0003 → code 123456.
+- **Ask:** as the new senior → **Messages** → **Friends & requests** → type
+  012-000 0001 → **Send request**. Mak Siti's Messages page shows "1 person is asking to
+  be your friend" without a refresh. She can **Accept** or **Decline**.
+- **Chat:** after Accept, **Message**. Under her latest message: Sent, then Delivered
+  once the other window opens Messages, then "Seen" once it opens the chat. Typing in one
+  window shows "… is typing…" in the other.
+- **The gate:** **More** → **Remove friend**. The chat stays readable but can't be
+  written in.
+- To clear it: `delete from friendships; delete from friend_request_attempts;` and delete
+  the test user from `auth.users`.
+
 ## Project layout
 
 ```
@@ -275,7 +294,7 @@ app/lib/
   features/    one folder per module: welcome, senior, caregiver, admin, settings, ...
   l10n/        app_en.arb, app_ms.arb (+ generated code in l10n/gen)
 supabase/
-  migrations/  identity → learning → health → location → communication → messaging
+  migrations/  identity → learning → health → location → communication → messaging → friends
   seed.sql     demo users, courses (EN/BM), channels
   tests/       pgTAP row-level security tests
 ```

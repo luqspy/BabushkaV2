@@ -56,7 +56,7 @@ Each sprint ends with a deliverables report and a stop for review.
 | 5.6 | **Reliable AI friend and memory notes** | Gemini retries, Speak fixed, "Remember more", memory notes found by fixed rules (no health claims). Plan: `docs/sprints/SPRINT_5_6_PLAN.md`, report: `SPRINT_5_6.md` |
 | 5.7 | **Mascot** | Kuro, a black cat with gold glasses, replaces Oyen and gives the AI friend and the courses one face: poses for waving, listening, thinking, teaching, cheering and encouraging. Decoration only. Plan: `docs/sprints/SPRINT_5_7_PLAN.md`, report: `SPRINT_5_7.md` |
 | 6 | **Messaging** | Family 1:1 chat, interest channels ("Groups"), realtime, unread badges, report/block, moderation queue. Plan: `docs/sprints/SPRINT_6_PLAN.md`, report: `SPRINT_6.md` |
-| 6.1 | **Friends and live chat details** | Friend requests between older people (accept before any private chat), typing indicator, Sent / Delivered / Seen, a Messages inbox. Plan: `docs/sprints/SPRINT_6_1_PLAN.md` |
+| 6.1 | **Friends and live chat details** | Friend requests between older people (accept before any private chat), typing indicator, Sent / Delivered / Seen, a Messages inbox. Plan: `docs/sprints/SPRINT_6_1_PLAN.md`, report: `SPRINT_6_1.md` |
 | 7 | **Admin Web** | Dashboard analytics, user management, course CMS, moderation tools, audit log viewer |
 | 8 | **Integration & QA** | Accessibility pass (font scale, contrast, TTS), BM translations, unit/widget/integration tests, demo data, user/caregiver/admin guides, APK build |
 

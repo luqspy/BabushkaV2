@@ -95,6 +95,13 @@ S6-T07,6,Unread counts; AI nudge message; story reply; routes,Numaan,2026-12-19,
 S6-T08,6,Sprint 6 widget tests,Numaan,2026-12-19,2026-12-19,done,S6-T03;S6-T04;S6-T05;S6-T06;S6-T07
 S6-T09,6,Sprint 6 report and docs,Numaan,2026-12-19,2026-12-19,done,S6-T08
 S6,6,Messaging (family chat; channels; realtime; report and block; moderation queue),Numaan,2027-03-18,2027-03-31,done,S1-T08
-S6.1,6.1,Friends and live chat details (friend requests; typing; Sent/Delivered/Seen; inbox),Luqmaan,2027-04-01,2027-04-07,planned,S6
+S6.1-T01,6.1,Friends migration (friendships; request rules and limits; friends-or-family gate; delivery marks; private typing room) and database tests,Luqmaan,2026-12-20,2026-12-20,done,S6
+S6.1-T02,6.1,Friends; typing; delivery and read marks in the backend (Supabase and fake),Luqmaan,2026-12-20,2026-12-20,done,S6.1-T01
+S6.1-T03,6.1,Friends & requests page; add a friend from a group and by phone,Luqmaan,2026-12-20,2026-12-20,done,S6.1-T02
+S6.1-T04,6.1,Typing indicator and Sent/Delivered/Seen in the chat screen,Luqmaan,2026-12-20,2026-12-20,done,S6.1-T02
+S6.1-T05,6.1,Messages inbox; home tile renamed; routes,Luqmaan,2026-12-20,2026-12-20,done,S6.1-T03;S6.1-T04
+S6.1-T06,6.1,Sprint 6.1 widget tests,Luqmaan,2026-12-20,2026-12-20,done,S6.1-T03;S6.1-T04;S6.1-T05
+S6.1-T07,6.1,Sprint 6.1 report and docs,Luqmaan,2026-12-20,2026-12-20,done,S6.1-T06
+S6.1,6.1,Friends and live chat details (friend requests; typing; Sent/Delivered/Seen; inbox),Luqmaan,2027-04-01,2027-04-07,done,S6
 S7,7,Admin web (analytics; user management; course CMS; moderation; audit log),Luqmaan,2027-04-08,2027-04-21,planned,S4;S6;S6.1
 S8,8,Integration and QA (accessibility pass; BM review; tests; demo data; guides; APK),Whole team,2027-04-22,2027-05-05,planned,S2;S3;S5;S5.5;S5.6;S5.7;S7
