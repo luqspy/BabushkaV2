@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
 import '../../core/widgets/info_panel.dart';
+import '../../core/widgets/paused_notice.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../learn/learning_format.dart';
 import '../learn/read_aloud.dart';
@@ -128,6 +129,7 @@ class _ScamCheckState extends ConsumerState<_ScamCheck> {
     return AppPage(
       title: l10n.tileScamCheck,
       children: [
+        const PausedNotice(),
         Text(l10n.scamIntro, style: text.bodyLarge),
         const SizedBox(height: AppTokens.gap),
         if (result == null) ...[

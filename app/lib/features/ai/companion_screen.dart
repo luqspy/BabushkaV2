@@ -14,6 +14,7 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
 import '../../core/widgets/info_panel.dart';
 import '../../core/widgets/mascot.dart';
+import '../../core/widgets/paused_notice.dart';
 import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../health/health_format.dart';
@@ -224,6 +225,7 @@ class _CompanionState extends ConsumerState<_Companion> {
         hideWhenCrowded: true,
       ),
       children: [
+        const PausedNotice(),
         InfoPanel(icon: Icons.smart_toy_outlined, body: l10n.aiNotice),
         const SizedBox(height: AppTokens.gap),
         ActionCard(

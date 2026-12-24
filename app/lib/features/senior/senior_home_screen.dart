@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/calendar_leaf.dart';
 import '../../core/widgets/illustration.dart';
+import '../../core/widgets/paused_notice.dart';
 import '../../core/widgets/service_tile.dart';
 import '../../core/widgets/sos_button.dart';
 import '../../core/widgets/tappable_card.dart';
@@ -103,6 +104,7 @@ class SeniorHomeScreen extends ConsumerWidget {
         onAiFriend: () => open('/senior/companion'),
       ),
       children: [
+        const PausedNotice(),
         if (openSos != null) ...[
           ActionCard(
             icon: Icons.emergency_rounded,

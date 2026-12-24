@@ -12,6 +12,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
 import '../../core/widgets/info_panel.dart';
+import '../../core/widgets/paused_notice.dart';
 import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../health/health_format.dart';
@@ -123,6 +124,7 @@ class _Book extends ConsumerWidget {
     return AppPage(
       title: l10n.memoryBook,
       children: [
+        const PausedNotice(),
         Text(l10n.memoryBookIntro, style: text.bodyLarge),
         const SizedBox(height: AppTokens.gap),
         FilledButton.icon(

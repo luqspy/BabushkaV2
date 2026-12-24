@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
 import '../../core/widgets/info_panel.dart';
+import '../../core/widgets/paused_notice.dart';
 import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'chat_providers.dart';
@@ -240,6 +241,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     return AppPage(
       title: l10n.friendsTitle,
       children: [
+        const PausedNotice(),
         InfoPanel(
           icon: Icons.shield_outlined,
           tone: BadgeTone.amber,

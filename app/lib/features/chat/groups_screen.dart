@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/error_panel.dart';
 import '../../core/widgets/info_panel.dart';
+import '../../core/widgets/paused_notice.dart';
 import '../../core/widgets/tappable_card.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'chat_providers.dart';
@@ -61,6 +62,7 @@ class _GroupsScreenState extends ConsumerState<GroupsScreen> {
     return AppPage(
       title: l10n.groupsTitle,
       children: [
+        const PausedNotice(),
         InfoPanel(icon: Icons.groups_rounded, body: l10n.groupsIntro),
         const SizedBox(height: 12),
         InfoPanel(

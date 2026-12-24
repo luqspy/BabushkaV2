@@ -617,6 +617,11 @@ class _ChatState extends ConsumerState<_Chat> {
         ?.where((c) => c.id == widget.conversationId)
         .firstOrNull;
     if (summary == null || summary.canPost) return null;
+    // Paused by an admin (Sprint 7): groups and friends are closed.
+    final paused = ref.watch(profileProvider).value?.isSuspended ?? false;
+    if (paused && (_isGroup || _isFriendChat(people))) {
+      return l10n.chatCantSendPaused;
+    }
     if (_isGroup) return l10n.chatCantSendBanned;
     final other = people.values
         .where((p) => p.id != _backend.currentUserId)
@@ -625,7 +630,13 @@ class _ChatState extends ConsumerState<_Chat> {
       return l10n.chatCantSendBlocked;
     }
     // Between two older people it was a friendship (a block ends one too).
-    if (_isFriendChat(people)) return l10n.chatCantSendFriend;
+    if (_isFriendChat(people)) {
+      // Still friends, so the other person's account is paused.
+      final stillFriends = (ref.watch(friendsProvider).value ?? const []).any(
+        (f) => f.id == other?.id && f.state == FriendState.friend,
+      );
+      return stillFriends ? l10n.chatClosedForNow : l10n.chatCantSendFriend;
+    }
     return l10n.chatCantSendLink;
   }
 
