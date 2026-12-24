@@ -55,7 +55,7 @@ class _LessonScreenState extends State<LessonScreen> {
             ),
             const SizedBox(height: AppTokens.gap),
             for (final (i, block) in blocks.indexed)
-              _Block(block, reading: _reading == i),
+              LessonBlock(block, reading: _reading == i),
             const SizedBox(height: AppTokens.gap),
             OutlinedButton.icon(
               onPressed: () =>
@@ -81,8 +81,8 @@ class _LessonScreenState extends State<LessonScreen> {
 
 /// A paragraph or a step. The marker ("•", "1.") sits in its own column so
 /// wrapped lines start under the words, not under the number.
-class _Block extends StatelessWidget {
-  const _Block(this.block, {required this.reading});
+class LessonBlock extends StatelessWidget {
+  const LessonBlock(this.block, {super.key, this.reading = false});
 
   final TextBlock block;
   final bool reading;
