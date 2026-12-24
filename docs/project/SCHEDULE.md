@@ -58,6 +58,9 @@ Assumptions, to adjust once the course deadlines are confirmed:
   family chat (plan in `docs/sprints/SPRINT_6_1_PLAN.md`), owned by Luqmaan. It takes one
   week, so Sprints 7 and 8 moved back another week. It was built on 20 December (tasks
   `S6.1-T01` … `S6.1-T07`, report in `docs/sprints/SPRINT_6_1.md`).
+- Sprint 7 (Admin web: dashboard, users and pausing, course editor, moderation additions,
+  audit log) was planned and built on 21 December (tasks `S7-T01` … `S7-T09`, plan and
+  report in `docs/sprints/SPRINT_7_PLAN.md` and `SPRINT_7.md`).
 - Sprints 3, 4 and 6 only depend on Sprint 1, so with the team working in parallel they can
   overlap; the dates below are the sequential worst case.
 
@@ -74,7 +77,7 @@ Assumptions, to adjust once the course deadlines are confirmed:
 | 5.7 | Mascot (Kuro) | Luqmaan | 11 Mar 2027 | 17 Mar 2027 (built 17 Dec 2026) |
 | 6 | Messaging | Numaan | 18 Mar 2027 | 31 Mar 2027 (built 19 Dec 2026) |
 | 6.1 | Friends and live chat details | Luqmaan | 1 Apr 2027 | 7 Apr 2027 (built 20 Dec 2026) |
-| 7 | Admin Web | Luqmaan | 8 Apr 2027 | 21 Apr 2027 |
+| 7 | Admin Web | Luqmaan | 8 Apr 2027 | 21 Apr 2027 (built 21 Dec 2026) |
 | 8 | Integration & QA | Whole team | 22 Apr 2027 | 5 May 2027 |
 
 ```mermaid

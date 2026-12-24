@@ -103,5 +103,14 @@ S6.1-T05,6.1,Messages inbox; home tile renamed; routes,Luqmaan,2026-12-20,2026-1
 S6.1-T06,6.1,Sprint 6.1 widget tests,Luqmaan,2026-12-20,2026-12-20,done,S6.1-T03;S6.1-T04;S6.1-T05
 S6.1-T07,6.1,Sprint 6.1 report and docs,Luqmaan,2026-12-20,2026-12-20,done,S6.1-T06
 S6.1,6.1,Friends and live chat details (friend requests; typing; Sent/Delivered/Seen; inbox),Luqmaan,2027-04-01,2027-04-07,done,S6
-S7,7,Admin web (analytics; user management; course CMS; moderation; audit log),Luqmaan,2027-04-08,2027-04-21,planned,S4;S6;S6.1
+S7-T01,7,Admin migration (privacy for admins; pausing; user and role functions with reasons; statistics; course editor checks; audit log reader) and database tests,Luqmaan,2026-12-21,2026-12-21,done,S6.1
+S7-T02,7,Admin calls in the backend (Supabase and fake),Luqmaan,2026-12-21,2026-12-21,done,S7-T01
+S7-T03,7,Dashboard section,Luqmaan,2026-12-21,2026-12-21,done,S7-T02
+S7-T04,7,Users section and a person's page,Luqmaan,2026-12-21,2026-12-21,done,S7-T02
+S7-T05,7,Course and lesson editor with preview,Luqmaan,2026-12-21,2026-12-21,done,S7-T02
+S7-T06,7,Moderation additions and the Audit log section,Luqmaan,2026-12-21,2026-12-21,done,S7-T02
+S7-T07,7,Paused-account notice,Luqmaan,2026-12-21,2026-12-21,done,S7-T02
+S7-T08,7,Sprint 7 widget tests,Luqmaan,2026-12-21,2026-12-21,done,S7-T03;S7-T04;S7-T05;S7-T06;S7-T07
+S7-T09,7,Sprint 7 report and docs,Luqmaan,2026-12-21,2026-12-21,done,S7-T08
+S7,7,Admin web (analytics; user management; course CMS; moderation; audit log),Luqmaan,2027-04-08,2027-04-21,done,S4;S6;S6.1
 S8,8,Integration and QA (accessibility pass; BM review; tests; demo data; guides; APK),Whole team,2027-04-22,2027-05-05,planned,S2;S3;S5;S5.5;S5.6;S5.7;S7

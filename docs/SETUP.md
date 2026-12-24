@@ -286,6 +286,22 @@ use two windows on different addresses (for example `http://localhost:8088` and
 - To clear it: `delete from friendships; delete from friend_request_attempts;` and delete
   the test user from `auth.users`.
 
+### Trying Sprint 7 (admin web)
+
+Add the new migration with `npx supabase migration up`, then sign in as
+admin@demo.babushka.test on a wide window (1280 wide is good). The demo admin first sees
+the privacy notice, like everyone else.
+
+- **Dashboard:** totals from your local data. Totals from 1 to 4 show as "fewer than 5".
+- **Users:** search "siti" → **Open**. Pausing asks for a reason. As Mak Siti in a
+  second window (for example `http://127.0.0.1:8088`), the home screen then says her
+  account is paused: groups, friends and the AI friend are closed, family chat still works.
+  **Lift the pause** to undo it.
+- **Courses:** **New course** → fill in English → **Create draft** → **Add lesson**.
+  **Publish** stays off until every Malay text is filled in; the missing ones are listed.
+- **Audit log:** each of the above appears with its reason.
+- To clear a test course: delete it in the editor before anyone starts it.
+
 ## Project layout
 
 ```
