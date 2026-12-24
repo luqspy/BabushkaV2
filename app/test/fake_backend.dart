@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:babushka/core/backend/admin_models.dart';
 import 'package:babushka/core/backend/ai_models.dart';
 import 'package:babushka/core/backend/backend.dart';
 import 'package:babushka/core/backend/chat_models.dart';
@@ -176,6 +177,7 @@ class FakeBackend with FakeAi implements Backend {
       fullName: me.name,
       phone: me.phone,
       email: me.email,
+      isSuspended: me.suspended,
     );
   }
 
@@ -953,6 +955,7 @@ class FakeBackend with FakeAi implements Backend {
       throw fail;
     }
     if (me.role != UserRole.senior) throw const AiException(AiProblem.failed);
+    if (me.suspended) throw const AiException(AiProblem.paused);
     if (!await hasConsent(ConsentType.aiChat)) {
       throw const AiException(AiProblem.noConsent);
     }
@@ -1369,7 +1372,8 @@ class FakeBackend with FakeAi implements Backend {
       return other != null && _mayMessage(currentUserId!, other);
     }
     return !channelBans.contains(currentUserId) &&
-        me.role != UserRole.caregiver;
+        me.role != UserRole.caregiver &&
+        !me.suspended;
   }
 
   List<Message> _visible(String conversationId) => [
@@ -1392,6 +1396,14 @@ class FakeBackend with FakeAi implements Backend {
     }
     if (!_canPost(conversationId)) {
       final other = _partner(conversationId);
+      // Paused: groups and friends are closed, family stays open.
+      if (me.suspended &&
+          (c.kind == ConversationKind.channel ||
+              (other != null &&
+                  !_isLinked(currentUserId!, other) &&
+                  _areFriends(currentUserId!, other)))) {
+        throw const BackendException(BackendError.paused);
+      }
       // Same order as the database: a block first, then family or friends.
       throw BackendException(
         c.kind == ConversationKind.direct &&
@@ -1674,6 +1686,7 @@ class FakeBackend with FakeAi implements Backend {
             createdAt: r.at,
             reporterName: users[r.reporterId]?.name,
             reportedName: users[m?.senderId ?? r.userId]?.name,
+            reportedId: m?.senderId ?? r.userId,
             messageBody: r.originalBody ?? m?.body,
             messageAt: m?.at,
             messageRemoved: m?.removed ?? false,
@@ -1714,7 +1727,615 @@ class FakeBackend with FakeAi implements Backend {
       ModerationAction.ban => 'banned',
       ModerationAction.dismiss => 'dismissed',
     };
+    _audit('moderate_report', detailAction: action.name);
     _chatEvents.add(null);
+  }
+
+  // ---------------------------------------------------------- Sprint 7 --
+
+  /// Newest last.
+  final audit = <AuditEntry>[];
+
+  /// Set to show these figures on the dashboard instead of the ones worked
+  /// out from the fake's data.
+  AdminStats? statsOverride;
+
+  /// Courses as the editor sees them, drafts included. Published ones are
+  /// copied into [courses], which is what seniors see.
+  final editorCourses = <String, FakeEditorCourse>{};
+
+  /// People who started each course (blocks deleting it).
+  final courseStarts = <String, int>{};
+
+  void _requireAdmin() {
+    _maybeFail();
+    if (me.role != UserRole.admin || me.suspended) {
+      throw const BackendException(BackendError.unknown, 'admin only');
+    }
+  }
+
+  String _reason(String reason) {
+    final r = reason.trim();
+    if (r.length < CourseLimits.reasonMin ||
+        r.length > CourseLimits.reasonMax) {
+      throw const BackendException(BackendError.reasonInvalid);
+    }
+    return r;
+  }
+
+  void _audit(
+    String action, {
+    String? targetName,
+    String? reason,
+    String? name,
+    String? title,
+    int? position,
+    String? from,
+    String? to,
+    String? detailAction,
+  }) => audit.add(
+    AuditEntry(
+      id: audit.length + 1,
+      at: _now(),
+      action: action,
+      actorId: currentUserId,
+      actorName: users[currentUserId]?.name,
+      actorRole: users[currentUserId]?.role,
+      targetName: targetName,
+      reason: reason,
+      name: name,
+      title: title,
+      position: position,
+      from: from,
+      to: to,
+      detailAction: detailAction,
+    ),
+  );
+
+  static int? _mask(int n) => n >= 1 && n <= 4 ? null : n;
+
+  AdminUser _adminUser(FakeUser u) => AdminUser(
+    id: u.id,
+    name: u.name,
+    role: u.role,
+    phone: u.phone,
+    email: u.email,
+    joinedAt: u.joinedAt,
+    lastActive: u.lastActive,
+    suspended: u.suspended,
+  );
+
+  @override
+  Future<AdminStats> fetchAdminStats() async {
+    _requireAdmin();
+    final override = statsOverride;
+    if (override != null) return override;
+    int count(UserRole r) => users.values.where((u) => u.role == r).length;
+    final now = _now();
+    return AdminStats(
+      generatedAt: now,
+      seniors: _mask(count(UserRole.senior)),
+      caregivers: _mask(count(UserRole.caregiver)),
+      admins: _mask(count(UserRole.admin)),
+      suspended: _mask(users.values.where((u) => u.suspended).length),
+      active7d: 0,
+      activePrev7d: 0,
+      lessons30d: 0,
+      lessonsPrev30d: 0,
+      openReports: reports.where((r) => r.action == null).length,
+      weeklyActive: [
+        for (var i = 11; i >= 0; i--)
+          WeekCount(now.subtract(Duration(days: 7 * i)), 0),
+      ],
+      courses: [
+        for (final c in courses)
+          CourseStat(id: c.id, title: c.title, published: true),
+      ],
+      // The fake records none of these; real counts come from the database.
+      safety: const SafetyStats(
+        sos: 0,
+        checkins: 0,
+        dosesTaken: 0,
+        dosesMissed: 0,
+        zoneExits: 0,
+        supportAlerts: 0,
+      ),
+      community: CommunityStats(
+        groupMessages: 0,
+        privateMessages: 0,
+        newFriendships: 0,
+        reportsOpened: _mask(reports.length),
+        reportsClosed: _mask(reports.where((r) => r.action != null).length),
+      ),
+    );
+  }
+
+  @override
+  Future<List<AdminUser>> findUsers({
+    String query = '',
+    UserRole? role,
+    bool? suspended,
+  }) async {
+    _requireAdmin();
+    final q = query.trim().toLowerCase();
+    var digits = query.replaceAll(RegExp('[^0-9]'), '');
+    if (digits.startsWith('0')) digits = '6$digits';
+    return [
+      for (final u in users.values)
+        if ((role == null || u.role == role) &&
+            (suspended == null || u.suspended == suspended) &&
+            (q.isEmpty ||
+                u.name.toLowerCase().contains(q) ||
+                (u.email?.toLowerCase().contains(q) ?? false) ||
+                (digits.length >= 3 && (u.phone?.contains(digits) ?? false))))
+          _adminUser(u),
+    ]..sort((a, b) => a.name.compareTo(b.name));
+  }
+
+  @override
+  Future<AdminUserDetails> fetchUserDetails(String userId) async {
+    _requireAdmin();
+    final u = users[userId];
+    if (u == null) throw const BackendException(BackendError.unknown);
+    final suspendedEntry = audit.reversed
+        .where((a) => a.action == 'user.suspended' && a.name == u.name)
+        .firstOrNull;
+    return AdminUserDetails(
+      user: _adminUser(u),
+      language: u.language,
+      isMe: userId == currentUserId,
+      suspension: u.suspended && suspendedEntry != null
+          ? AdminNote(
+              at: suspendedEntry.at,
+              reason: suspendedEntry.reason,
+              by: suspendedEntry.actorName,
+            )
+          : null,
+      links: [
+        for (final l in links)
+          if (l.seniorId == userId || l.caregiverId == userId)
+            () {
+              final other =
+                  users[l.seniorId == userId ? l.caregiverId : l.seniorId]!;
+              return AdminLink(
+                id: other.id,
+                name: other.name,
+                role: other.role,
+                relationship: l.relationship,
+                since: DateTime(2026, 12, 1),
+              );
+            }(),
+      ],
+      hasFriends: friendships.values.any(
+        (f) =>
+            f.status != 'declined' &&
+            (f.requester == userId || f.addressee == userId),
+      ),
+      reports: [
+        for (final r in reports.reversed)
+          if (r.userId == userId ||
+              messages.any((m) => m.id == r.messageId && m.senderId == userId))
+            AdminReport(
+              id: r.id,
+              category: r.category,
+              open: r.action == null,
+              action: r.action,
+              createdAt: r.at,
+            ),
+      ],
+      reportsMade: reports.where((r) => r.reporterId == userId).length,
+      channelBan: channelBans.contains(userId)
+          ? AdminNote(at: DateTime(2026, 12, 1), reason: 'scam')
+          : null,
+    );
+  }
+
+  @override
+  Future<void> setSuspended(
+    String userId, {
+    required bool suspended,
+    required String reason,
+  }) async {
+    _requireAdmin();
+    final r = _reason(reason);
+    if (userId == currentUserId) {
+      throw const BackendException(BackendError.notOnSelf);
+    }
+    final u = users[userId]!;
+    if (u.suspended == suspended) return;
+    u.suspended = suspended;
+    _audit(
+      suspended ? 'user.suspended' : 'user.unsuspended',
+      targetName: u.name,
+      name: u.name,
+      reason: r,
+    );
+  }
+
+  @override
+  Future<void> setRole(
+    String userId,
+    UserRole role, {
+    required String reason,
+  }) async {
+    _requireAdmin();
+    final r = _reason(reason);
+    if (userId == currentUserId) {
+      throw const BackendException(BackendError.notOnSelf);
+    }
+    final u = users[userId]!;
+    if (u.role == role) return;
+    if (u.role == UserRole.admin &&
+        !users.values.any(
+          (o) => o.id != userId && o.role == UserRole.admin && !o.suspended,
+        )) {
+      throw const BackendException(BackendError.lastAdmin);
+    }
+    if (u.role != UserRole.admin &&
+        role != UserRole.admin &&
+        (links.any((l) => l.seniorId == userId || l.caregiverId == userId) ||
+            friendships.values.any(
+              (f) =>
+                  f.status != 'declined' &&
+                  (f.requester == userId || f.addressee == userId),
+            ))) {
+      throw const BackendException(BackendError.hasLinks);
+    }
+    final from = u.role;
+    u.role = role;
+    _audit(
+      'user.role_changed',
+      targetName: u.name,
+      name: u.name,
+      reason: r,
+      from: from.name,
+      to: role.name,
+    );
+  }
+
+  @override
+  Future<List<ChannelBan>> fetchChannelBans() async {
+    _requireAdmin();
+    return [
+      for (final id in channelBans)
+        ChannelBan(
+          userId: id,
+          name: users[id]!.name,
+          reason: 'scam',
+          at: DateTime(2026, 12, 1),
+        ),
+    ];
+  }
+
+  @override
+  Future<void> liftChannelBan(String userId, {required String reason}) async {
+    _requireAdmin();
+    final r = _reason(reason);
+    if (channelBans.remove(userId)) {
+      _audit(
+        'channel_ban.lifted',
+        targetName: users[userId]?.name,
+        name: users[userId]?.name,
+        reason: r,
+      );
+    }
+  }
+
+  @override
+  Future<AuditPage> fetchAuditLog(AuditQuery query) async {
+    _requireAdmin();
+    bool inDay(DateTime at, DateTime day) =>
+        !at.isBefore(DateTime(day.year, day.month, day.day));
+    final all = [
+      for (final a in audit.reversed)
+        if ((query.action == null || a.action == query.action) &&
+            (query.actorId == null || a.actorId == query.actorId) &&
+            (query.from == null || inDay(a.at, query.from!)) &&
+            (query.to == null ||
+                a.at.isBefore(
+                  DateTime(query.to!.year, query.to!.month, query.to!.day + 1),
+                )))
+          a,
+    ];
+    final page = all.skip(query.offset).take(51).toList();
+    return AuditPage(page.take(50).toList(), hasOlder: page.length > 50);
+  }
+
+  @override
+  Future<AuditFilters> fetchAuditFilters() async {
+    _requireAdmin();
+    final actors = <String, FakeUser>{};
+    for (final a in audit) {
+      final u = users[a.actorId];
+      if (u != null) actors[u.id] = u;
+    }
+    return AuditFilters(
+      actions: {for (final a in audit) a.action}.toList()..sort(),
+      actors: [
+        for (final u in actors.values) (id: u.id, name: u.name, role: u.role),
+      ],
+    );
+  }
+
+  static bool _hasMalay(LocalText? t) =>
+      t == null || (t.byLanguage['ms']?.trim().isNotEmpty ?? false);
+
+  List<String> _missingMalay(FakeEditorCourse c) => [
+    if (!_hasMalay(c.draft.title)) 'course title',
+    if (!_hasMalay(c.draft.summary)) 'course summary',
+    for (final l in c.lessons) ...[
+      if (!_hasMalay(l.title)) 'lesson ${l.position} title',
+      if (!_hasMalay(l.body)) 'lesson ${l.position} text',
+      for (final (i, q) in l.questions.indexed)
+        if (!_hasMalay(q.prompt) ||
+            !_hasMalay(q.explanation) ||
+            q.options.any((o) => !_hasMalay(o)))
+          'lesson ${l.position} question ${i + 1}',
+    ],
+  ];
+
+  /// What seniors see follows the editor.
+  void _syncCourse(FakeEditorCourse c) {
+    final id = c.draft.id!;
+    final i = courses.indexWhere((x) => x.id == id);
+    final course = Course(
+      id: id,
+      minutes: c.draft.minutes,
+      icon: c.draft.icon,
+      title: c.draft.title,
+      summary: c.draft.summary,
+      lessons: c.lessons,
+    );
+    if (!c.published) {
+      if (i >= 0) courses.removeAt(i);
+    } else if (i >= 0) {
+      courses[i] = course;
+    } else {
+      courses.add(course);
+    }
+  }
+
+  void _checkPublished(FakeEditorCourse c) {
+    if (c.published && _missingMalay(c).isNotEmpty) {
+      throw const BackendException(BackendError.malayMissing);
+    }
+  }
+
+  LocalText _clean(LocalText t, int max) {
+    final en = t.byLanguage['en']?.trim() ?? '';
+    final ms = t.byLanguage['ms']?.trim() ?? '';
+    if (en.isEmpty || en.length > max || ms.length > max) {
+      throw const BackendException(BackendError.contentInvalid);
+    }
+    return LocalText({'en': en, if (ms.isNotEmpty) 'ms': ms});
+  }
+
+  @override
+  Future<List<AdminCourse>> fetchAdminCourses() async {
+    _requireAdmin();
+    return [
+      for (final c in editorCourses.values)
+        AdminCourse(
+          id: c.draft.id!,
+          title: c.draft.title,
+          category: c.draft.category,
+          published: c.published,
+          lessons: c.lessons.length,
+          started: _mask(courseStarts[c.draft.id] ?? 0),
+          missingMalay: _missingMalay(c),
+        ),
+    ];
+  }
+
+  @override
+  Future<EditableCourse> fetchCourseForEditing(String courseId) async {
+    _requireAdmin();
+    final c = editorCourses[courseId];
+    if (c == null) throw const BackendException(BackendError.unknown);
+    return EditableCourse(
+      draft: c.draft,
+      published: c.published,
+      lessons: List.of(c.lessons),
+      startedLessons: Set.of(c.startedLessons),
+    );
+  }
+
+  @override
+  Future<String> saveCourse(CourseDraft draft) async {
+    _requireAdmin();
+    final title = _clean(draft.title, CourseLimits.title);
+    final summary = _clean(draft.summary, CourseLimits.summary);
+    final id = draft.id ?? 'course-${_nextId++}';
+    final clean = CourseDraft(
+      id: id,
+      title: title,
+      summary: summary,
+      category: draft.category,
+      difficulty: draft.difficulty,
+      minutes: draft.minutes,
+      icon: draft.icon,
+    );
+    final old = editorCourses[id];
+    final c = FakeEditorCourse(clean)
+      ..published = old?.published ?? false
+      ..lessons.addAll(old?.lessons ?? const [])
+      ..startedLessons.addAll(old?.startedLessons ?? const {});
+    _checkPublished(c);
+    editorCourses[id] = c;
+    _syncCourse(c);
+    _audit(
+      draft.id == null ? 'course.created' : 'course.changed',
+      targetName: title.of('en'),
+      title: title.of('en'),
+    );
+    return id;
+  }
+
+  @override
+  Future<void> setCoursePublished(
+    String courseId, {
+    required bool published,
+  }) async {
+    _requireAdmin();
+    final c = editorCourses[courseId]!;
+    if (published) {
+      if (c.lessons.isEmpty) {
+        throw const BackendException(BackendError.contentInvalid);
+      }
+      if (_missingMalay(c).isNotEmpty) {
+        throw const BackendException(BackendError.malayMissing);
+      }
+    }
+    if (c.published == published) return;
+    c.published = published;
+    _syncCourse(c);
+    _audit(
+      published ? 'course.published' : 'course.unpublished',
+      targetName: c.draft.title.of('en'),
+      title: c.draft.title.of('en'),
+    );
+  }
+
+  @override
+  Future<void> deleteCourse(String courseId) async {
+    _requireAdmin();
+    final c = editorCourses[courseId];
+    if (c == null) return;
+    if ((courseStarts[courseId] ?? 0) > 0 || c.startedLessons.isNotEmpty) {
+      throw const BackendException(BackendError.inUse);
+    }
+    editorCourses.remove(courseId);
+    courses.removeWhere((x) => x.id == courseId);
+    _audit(
+      'course.deleted',
+      targetName: c.draft.title.of('en'),
+      title: c.draft.title.of('en'),
+    );
+  }
+
+  FakeEditorCourse _courseOfLesson(String lessonId) => editorCourses.values
+      .firstWhere((c) => c.lessons.any((l) => l.id == lessonId));
+
+  void _renumber(FakeEditorCourse c) {
+    for (final (i, l) in c.lessons.indexed) {
+      c.lessons[i] = Lesson(
+        id: l.id,
+        courseId: l.courseId,
+        position: i + 1,
+        title: l.title,
+        body: l.body,
+        questions: l.questions,
+      );
+    }
+  }
+
+  @override
+  Future<String> saveLesson(LessonDraft draft) async {
+    _requireAdmin();
+    final title = _clean(draft.title, CourseLimits.title);
+    final body = _clean(draft.body, CourseLimits.body);
+    final questions = [
+      for (final (i, q) in draft.questions.indexed)
+        () {
+          if (q.options.length < CourseLimits.minAnswers ||
+              q.options.length > CourseLimits.maxAnswers ||
+              q.correctIndex < 0 ||
+              q.correctIndex >= q.options.length) {
+            throw const BackendException(BackendError.contentInvalid);
+          }
+          final explanation = q.explanation;
+          return QuizQuestion(
+            id: 'question-${_nextId++}-$i',
+            prompt: _clean(q.prompt, CourseLimits.question),
+            options: [
+              for (final o in q.options) _clean(o, CourseLimits.answer),
+            ],
+            correctIndex: q.correctIndex,
+            explanation:
+                explanation == null ||
+                    (explanation.byLanguage['en']?.trim().isEmpty ?? true)
+                ? null
+                : _clean(explanation, CourseLimits.explanation),
+          );
+        }(),
+    ];
+    final c = draft.id == null
+        ? editorCourses[draft.courseId]!
+        : _courseOfLesson(draft.id!);
+    final id = draft.id ?? 'lesson-${_nextId++}';
+    final index = c.lessons.indexWhere((l) => l.id == id);
+    final before = List.of(c.lessons);
+    final lesson = Lesson(
+      id: id,
+      courseId: c.draft.id!,
+      position: index >= 0 ? c.lessons[index].position : c.lessons.length + 1,
+      title: title,
+      body: body,
+      questions: questions,
+    );
+    if (index >= 0) {
+      c.lessons[index] = lesson;
+    } else {
+      c.lessons.add(lesson);
+    }
+    try {
+      _checkPublished(c);
+    } on BackendException {
+      c.lessons
+        ..clear()
+        ..addAll(before);
+      rethrow;
+    }
+    _syncCourse(c);
+    _audit(
+      draft.id == null ? 'lesson.created' : 'lesson.changed',
+      targetName: c.draft.title.of('en'),
+      title: title.of('en'),
+      position: lesson.position,
+    );
+    return id;
+  }
+
+  @override
+  Future<void> moveLesson(String lessonId, {required bool up}) async {
+    _requireAdmin();
+    final c = _courseOfLesson(lessonId);
+    final i = c.lessons.indexWhere((l) => l.id == lessonId);
+    final j = up ? i - 1 : i + 1;
+    if (j < 0 || j >= c.lessons.length) return;
+    final l = c.lessons.removeAt(i);
+    c.lessons.insert(j, l);
+    _renumber(c);
+    _syncCourse(c);
+    _audit(
+      'lesson.moved',
+      targetName: c.draft.title.of('en'),
+      title: l.title.of('en'),
+      from: '${i + 1}',
+      to: '${j + 1}',
+    );
+  }
+
+  @override
+  Future<void> deleteLesson(String lessonId) async {
+    _requireAdmin();
+    final c = _courseOfLesson(lessonId);
+    if (c.startedLessons.contains(lessonId)) {
+      throw const BackendException(BackendError.inUse);
+    }
+    if (c.published && c.lessons.length == 1) {
+      throw const BackendException(BackendError.contentInvalid);
+    }
+    final l = c.lessons.firstWhere((l) => l.id == lessonId);
+    c.lessons.remove(l);
+    _renumber(c);
+    _syncCourse(c);
+    _audit(
+      'lesson.deleted',
+      targetName: c.draft.title.of('en'),
+      title: l.title.of('en'),
+      position: l.position,
+    );
   }
 
   // -------------------------------------------------------- Sprint 6.1 --
@@ -1735,13 +2356,16 @@ class FakeBackend with FakeAi implements Backend {
   StreamController<ChatSignal> _signalsFor(String conversationId) =>
       _signals.putIfAbsent(conversationId, StreamController.broadcast);
 
-  bool _isSenior(String user) => users[user]?.role == UserRole.senior;
+  bool _isSenior(String user) =>
+      users[user]?.role == UserRole.senior && !users[user]!.suspended;
 
   bool _areFriends(String a, String b) =>
       friendships[a.compareTo(b) < 0 ? (a, b) : (b, a)]?.status == 'accepted';
 
   bool _mayMessage(String a, String b) =>
-      (_isLinked(a, b) || _areFriends(a, b)) && !_blockedBetween(a, b);
+      (_isLinked(a, b) ||
+          (_areFriends(a, b) && _isSenior(a) && _isSenior(b))) &&
+      !_blockedBetween(a, b);
 
   bool _mayMark(String conversationId) {
     if (!_isMember(conversationId)) return false;
@@ -1775,6 +2399,7 @@ class FakeBackend with FakeAi implements Backend {
   }
 
   FriendRequestResult _request(String? other, {required bool byPhone}) {
+    if (this.me.suspended) throw const BackendException(BackendError.paused);
     final me = currentUserId!;
     final tries = friendAttempts.putIfAbsent(me, () => []);
     if (tries.where((t) => _now().difference(t).inHours < 24).length >= 10) {
@@ -1927,6 +2552,9 @@ class FakeBackend with FakeAi implements Backend {
     required bool accept,
   }) async {
     _maybeFail();
+    if (accept && me.suspended) {
+      throw const BackendException(BackendError.paused);
+    }
     final f = friendships[_pair(currentUserId!, userId)];
     if (f == null || f.status != 'pending' || f.addressee != currentUserId) {
       throw const BackendException(BackendError.unknown, 'no such request');
@@ -2018,6 +2646,16 @@ class FakeBackend with FakeAi implements Backend {
 extension on FakeBackend {
   (String, String) _pair(String a, String b) =>
       a.compareTo(b) < 0 ? (a, b) : (b, a);
+}
+
+/// A course in the editor (Sprint 7).
+class FakeEditorCourse {
+  FakeEditorCourse(this.draft);
+
+  final CourseDraft draft;
+  bool published = false;
+  final lessons = <Lesson>[];
+  final startedLessons = <String>{};
 }
 
 class FakeFriendship {
@@ -2184,9 +2822,17 @@ class FakeUser {
   });
 
   final String id;
-  final UserRole role;
+
+  /// Changed only by an admin (Sprint 7).
+  UserRole role;
   final String name;
   final String? phone;
   final String? email;
   final String? password;
+
+  /// Paused by an admin (Sprint 7).
+  bool suspended = false;
+  DateTime joinedAt = DateTime(2026, 12, 1);
+  DateTime? lastActive;
+  String language = 'en';
 }

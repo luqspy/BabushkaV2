@@ -254,6 +254,7 @@ class ModerationItem {
     this.messageAt,
     this.messageRemoved = false,
     this.channelTitle,
+    this.reportedId,
   });
 
   final String id;
@@ -266,6 +267,9 @@ class ModerationItem {
   final String? action;
   final String? reporterName;
   final String? reportedName;
+
+  /// The person reported (or who wrote the message), for their page.
+  final String? reportedId;
 
   /// The reported words (also of a message already removed).
   final String? messageBody;

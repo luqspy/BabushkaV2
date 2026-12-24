@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import '../models/user_role.dart';
+import 'admin_models.dart';
 import 'ai_models.dart';
 import 'backend.dart';
 import 'chat_models.dart';
@@ -78,7 +79,7 @@ class SupabaseBackend implements Backend {
     final user = _auth.currentUser!;
     final row = await _client
         .from('profiles')
-        .select('id, role, full_name, phone')
+        .select('id, role, full_name, phone, is_suspended')
         .eq('id', user.id)
         .single();
     return Profile(
@@ -87,6 +88,7 @@ class SupabaseBackend implements Backend {
       fullName: row['full_name'] as String,
       phone: row['phone'] as String?,
       email: user.email,
+      isSuspended: row['is_suspended'] as bool? ?? false,
     );
   });
 
@@ -1357,6 +1359,7 @@ class SupabaseBackend implements Backend {
           createdAt: _instant(r['created_at']),
           reporterName: r['reporter_name'] as String?,
           reportedName: r['reported_name'] as String?,
+          reportedId: r['reported_id'] as String?,
           messageBody: r['message_body'] as String?,
           messageAt: r['message_at'] == null ? null : _instant(r['message_at']),
           messageRemoved: r['message_removed'] as bool? ?? false,
@@ -1520,6 +1523,405 @@ class SupabaseBackend implements Backend {
     }
   }
 
+  // ---------------------------------------------------------- Sprint 7 --
+
+  static int? _count(Object? v) => (v as num?)?.toInt();
+
+  static AdminUser _adminUser(Map<String, dynamic> r) => AdminUser(
+    id: r['id'] as String,
+    name: r['full_name'] as String,
+    role: UserRole.fromName(r['role'] as String),
+    phone: r['phone'] as String?,
+    email: r['email'] as String?,
+    joinedAt: _instant(r['joined_at']),
+    lastActive: r['last_active'] == null ? null : _instant(r['last_active']),
+    suspended: r['is_suspended'] as bool? ?? false,
+  );
+
+  static AdminNote? _note(Object? json) {
+    if (json is! Map) return null;
+    return AdminNote(
+      at: _instant(json['at']),
+      reason: json['reason'] as String?,
+      by: json['by'] as String?,
+    );
+  }
+
+  @override
+  Future<AdminStats> fetchAdminStats() => _guard(() async {
+    final j = Map<String, dynamic>.from(
+      await _client.rpc<Map<String, dynamic>>('admin_stats'),
+    );
+    final people = j['people'] as Map;
+    final safety = j['safety_30d'] as Map;
+    final community = j['community_30d'] as Map;
+    return AdminStats(
+      generatedAt: _instant(j['generated_at']),
+      seniors: _count(people['seniors']),
+      caregivers: _count(people['caregivers']),
+      admins: _count(people['admins']),
+      suspended: _count(people['suspended']),
+      active7d: _count(j['active_7d']),
+      activePrev7d: _count(j['active_prev_7d']),
+      lessons30d: _count(j['lessons_30d']),
+      lessonsPrev30d: _count(j['lessons_prev_30d']),
+      openReports: _count(j['open_reports']) ?? 0,
+      weeklyActive: [
+        for (final w in (j['weekly_active'] as List).cast<Map>())
+          WeekCount(_instant(w['week_start']), _count(w['people'])),
+      ],
+      courses: [
+        for (final c in (j['courses'] as List).cast<Map>())
+          CourseStat(
+            id: c['id'] as String,
+            title: LocalText.fromJson(c['title']),
+            published: c['published'] as bool,
+            started: _count(c['started']),
+            finished: _count(c['finished']),
+            averageScore: _count(c['average_score']),
+          ),
+      ],
+      safety: SafetyStats(
+        sos: _count(safety['sos']),
+        checkins: _count(safety['checkins']),
+        dosesTaken: _count(safety['doses_taken']),
+        dosesMissed: _count(safety['doses_missed']),
+        zoneExits: _count(safety['zone_exits']),
+        supportAlerts: _count(safety['support_alerts']),
+      ),
+      community: CommunityStats(
+        groupMessages: _count(community['group_messages']),
+        privateMessages: _count(community['private_messages']),
+        newFriendships: _count(community['new_friendships']),
+        reportsOpened: _count(community['reports_opened']),
+        reportsClosed: _count(community['reports_closed']),
+      ),
+    );
+  });
+
+  @override
+  Future<List<AdminUser>> findUsers({
+    String query = '',
+    UserRole? role,
+    bool? suspended,
+  }) => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>(
+      'admin_find_users',
+      params: {
+        'p_query': query,
+        'p_role': role?.name,
+        'p_suspended': suspended,
+      },
+    );
+    return [for (final r in rows.cast<Map<String, dynamic>>()) _adminUser(r)];
+  });
+
+  @override
+  Future<AdminUserDetails> fetchUserDetails(String userId) => _guard(() async {
+    final j = Map<String, dynamic>.from(
+      await _client.rpc<Map<String, dynamic>>(
+        'admin_user_details',
+        params: {'p_user': userId},
+      ),
+    );
+    return AdminUserDetails(
+      user: _adminUser(j),
+      language: j['locale'] as String? ?? 'en',
+      isMe: j['is_me'] as bool? ?? false,
+      suspension: _note(j['suspension']),
+      links: [
+        for (final l in (j['links'] as List).cast<Map>())
+          AdminLink(
+            id: l['id'] as String,
+            name: l['name'] as String,
+            role: UserRole.fromName(l['role'] as String),
+            relationship: l['relationship'] as String?,
+            since: _instant(l['since']),
+          ),
+      ],
+      hasFriends: j['has_friends'] as bool? ?? false,
+      reports: [
+        for (final r in (j['reports'] as List).cast<Map>())
+          AdminReport(
+            id: r['id'] as String,
+            category: ReportCategory.values.firstWhere(
+              (c) => c.name == r['category'],
+              orElse: () => ReportCategory.other,
+            ),
+            open: r['status'] == 'open',
+            action: r['action'] as String?,
+            createdAt: _instant(r['created_at']),
+          ),
+      ],
+      reportsMade: _count(j['reports_made']) ?? 0,
+      channelBan: _note(j['channel_ban']),
+    );
+  });
+
+  @override
+  Future<void> setSuspended(
+    String userId, {
+    required bool suspended,
+    required String reason,
+  }) => _guard(
+    () => _client.rpc<void>(
+      'admin_set_suspended',
+      params: {'p_user': userId, 'p_suspended': suspended, 'p_reason': reason},
+    ),
+  );
+
+  @override
+  Future<void> setRole(
+    String userId,
+    UserRole role, {
+    required String reason,
+  }) => _guard(
+    () => _client.rpc<void>(
+      'admin_set_role',
+      params: {'p_user': userId, 'p_role': role.name, 'p_reason': reason},
+    ),
+  );
+
+  @override
+  Future<List<ChannelBan>> fetchChannelBans() => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('admin_channel_bans');
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        ChannelBan(
+          userId: r['user_id'] as String,
+          name: r['name'] as String,
+          reason: r['reason'] as String?,
+          bannedBy: r['banned_by'] as String?,
+          at: _instant(r['created_at']),
+        ),
+    ];
+  });
+
+  @override
+  Future<void> liftChannelBan(String userId, {required String reason}) =>
+      _guard(
+        () => _client.rpc<void>(
+          'admin_lift_channel_ban',
+          params: {'p_user': userId, 'p_reason': reason},
+        ),
+      );
+
+  @override
+  Future<AuditPage> fetchAuditLog(AuditQuery query) => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>(
+      'admin_audit_log',
+      params: {
+        'p_offset': query.offset,
+        'p_action': query.action,
+        'p_actor': query.actorId,
+        'p_from': query.from == null ? null : _date(query.from!),
+        'p_to': query.to == null ? null : _date(query.to!),
+      },
+    );
+    final entries = [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        AuditEntry(
+          id: (r['id'] as num).toInt(),
+          at: _instant(r['created_at']),
+          action: r['action'] as String,
+          actorId: r['actor_id'] as String?,
+          actorName: r['actor_name'] as String?,
+          actorRole: r['actor_role'] == null
+              ? null
+              : UserRole.fromName(r['actor_role'] as String),
+          targetName: r['target_name'] as String?,
+          reason: (r['details'] as Map?)?['reason'] as String?,
+          name: (r['details'] as Map?)?['name'] as String?,
+          title: (r['details'] as Map?)?['title'] as String?,
+          position: _count((r['details'] as Map?)?['position']),
+          from: (r['details'] as Map?)?['from']?.toString(),
+          to: (r['details'] as Map?)?['to']?.toString(),
+          detailAction: (r['details'] as Map?)?['action'] as String?,
+        ),
+    ];
+    return AuditPage(entries.take(50).toList(), hasOlder: entries.length > 50);
+  });
+
+  @override
+  Future<AuditFilters> fetchAuditFilters() => _guard(() async {
+    final j = Map<String, dynamic>.from(
+      await _client.rpc<Map<String, dynamic>>('admin_audit_filters'),
+    );
+    return AuditFilters(
+      actions: [for (final a in j['actions'] as List) a as String],
+      actors: [
+        for (final a in (j['actors'] as List).cast<Map>())
+          (
+            id: a['id'] as String,
+            name: a['name'] as String,
+            role: UserRole.fromName(a['role'] as String),
+          ),
+      ],
+    );
+  });
+
+  @override
+  Future<List<AdminCourse>> fetchAdminCourses() => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('admin_courses');
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        AdminCourse(
+          id: r['id'] as String,
+          title: LocalText.fromJson(r['title']),
+          category: CourseCategory.fromName(r['category'] as String?),
+          published: r['is_published'] as bool,
+          lessons: _count(r['lessons']) ?? 0,
+          started: _count(r['started']),
+          missingMalay: [
+            for (final m in r['missing_malay'] as List? ?? const [])
+              m as String,
+          ],
+        ),
+    ];
+  });
+
+  @override
+  Future<EditableCourse> fetchCourseForEditing(
+    String courseId,
+  ) => _guard(() async {
+    final results = await Future.wait<Object?>([
+      // Admins read drafts too (row-level security).
+      _client
+          .from('courses')
+          .select(
+            'id, category, difficulty, estimated_minutes, icon, title, '
+            'summary, is_published, lessons(id, position, title, body, '
+            'quiz_questions(id, position, prompt, options, correct_index, '
+            'explanation))',
+          )
+          .eq('id', courseId)
+          .single(),
+      _client.rpc<List<dynamic>>(
+        'admin_lessons_started',
+        params: {'p_course': courseId},
+      ),
+    ]);
+    final c = results[0] as Map<String, dynamic>;
+    final started = (results[1] as List).cast<Map<String, dynamic>>();
+    int byPosition(Map<String, dynamic> a, Map<String, dynamic> b) =>
+        (a['position'] as int).compareTo(b['position'] as int);
+    return EditableCourse(
+      draft: CourseDraft(
+        id: c['id'] as String,
+        title: LocalText.fromJson(c['title']),
+        summary: LocalText.fromJson(c['summary']),
+        category: CourseCategory.fromName(c['category'] as String?),
+        difficulty: c['difficulty'] as int,
+        minutes: c['estimated_minutes'] as int,
+        icon: c['icon'] as String,
+      ),
+      published: c['is_published'] as bool,
+      lessons: [
+        for (final l in [
+          ...(c['lessons'] as List).cast<Map<String, dynamic>>(),
+        ]..sort(byPosition))
+          Lesson(
+            id: l['id'] as String,
+            courseId: courseId,
+            position: l['position'] as int,
+            title: LocalText.fromJson(l['title']),
+            body: LocalText.fromJson(l['body']),
+            questions: [
+              for (final q in [
+                ...(l['quiz_questions'] as List).cast<Map<String, dynamic>>(),
+              ]..sort(byPosition))
+                QuizQuestion(
+                  id: q['id'] as String,
+                  prompt: LocalText.fromJson(q['prompt']),
+                  options: [
+                    for (final o in q['options'] as List) LocalText.fromJson(o),
+                  ],
+                  correctIndex: q['correct_index'] as int,
+                  explanation: q['explanation'] == null
+                      ? null
+                      : LocalText.fromJson(q['explanation']),
+                ),
+            ],
+          ),
+      ],
+      startedLessons: {
+        for (final s in started)
+          if (s['started'] == true) s['lesson_id'] as String,
+      },
+    );
+  });
+
+  @override
+  Future<String> saveCourse(CourseDraft draft) => _guard(
+    () => _client.rpc<String>(
+      'admin_save_course',
+      params: {
+        'p_id': draft.id,
+        'p_title': draft.title.byLanguage,
+        'p_summary': draft.summary.byLanguage,
+        'p_category': draft.category.dbName,
+        'p_difficulty': draft.difficulty,
+        'p_minutes': draft.minutes,
+        'p_icon': draft.icon,
+      },
+    ),
+  );
+
+  @override
+  Future<void> setCoursePublished(String courseId, {required bool published}) =>
+      _guard(
+        () => _client.rpc<void>(
+          'admin_set_course_published',
+          params: {'p_course': courseId, 'p_published': published},
+        ),
+      );
+
+  @override
+  Future<void> deleteCourse(String courseId) => _guard(
+    () => _client.rpc<void>(
+      'admin_delete_course',
+      params: {'p_course': courseId},
+    ),
+  );
+
+  @override
+  Future<String> saveLesson(LessonDraft draft) => _guard(
+    () => _client.rpc<String>(
+      'admin_save_lesson',
+      params: {
+        'p_id': draft.id,
+        'p_course': draft.courseId,
+        'p_title': draft.title.byLanguage,
+        'p_body': draft.body.byLanguage,
+        'p_questions': [
+          for (final q in draft.questions)
+            {
+              'prompt': q.prompt.byLanguage,
+              'options': [for (final o in q.options) o.byLanguage],
+              'correct_index': q.correctIndex,
+              'explanation': q.explanation?.byLanguage,
+            },
+        ],
+      },
+    ),
+  );
+
+  @override
+  Future<void> moveLesson(String lessonId, {required bool up}) => _guard(
+    () => _client.rpc<void>(
+      'admin_move_lesson',
+      params: {'p_lesson': lessonId, 'p_up': up},
+    ),
+  );
+
+  @override
+  Future<void> deleteLesson(String lessonId) => _guard(
+    () => _client.rpc<void>(
+      'admin_delete_lesson',
+      params: {'p_lesson': lessonId},
+    ),
+  );
+
   /// Calls the `ai` Edge Function and turns its errors into [AiException]s.
   Future<T> _ai<T>(
     Map<String, dynamic> body,
@@ -1539,6 +1941,7 @@ class SupabaseBackend implements Backend {
           'too_long' => AiProblem.tooLong,
           'blocked' => AiProblem.blocked,
           'too_short' => AiProblem.tooShort,
+          'paused' => AiProblem.paused,
           _ when e.status == 404 => AiProblem.notConfigured,
           _ => AiProblem.failed,
         },
@@ -1573,6 +1976,14 @@ class SupabaseBackend implements Backend {
         'BB003' => BackendError.messageInvalid,
         'BB004' => BackendError.notAllowed,
         'BB006' => BackendError.tooManyFriendRequests,
+        'BB007' => BackendError.paused,
+        'BB008' => BackendError.contentInvalid,
+        'BB009' => BackendError.notOnSelf,
+        'BB010' => BackendError.lastAdmin,
+        'BB011' => BackendError.hasLinks,
+        'BB012' => BackendError.inUse,
+        'BB013' => BackendError.reasonInvalid,
+        'BB014' => BackendError.malayMissing,
         _ => BackendError.unknown,
       }, e.message);
     } on BackendException {

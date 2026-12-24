@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../models/user_role.dart';
+import 'admin_models.dart';
 import 'ai_models.dart';
 import 'chat_models.dart';
 import 'health_models.dart';
@@ -353,6 +355,63 @@ abstract interface class Backend {
 
   /// Admin only.
   Future<void> moderate(String reportId, ModerationAction action);
+
+  // ---------------------------------------------------------- Sprint 7 --
+  // The admin console. Every call is checked by an admin-only database
+  // function; changes to people need a reason of 5 to 300 characters and
+  // are written to the audit log. Nothing here reads anyone's health,
+  // places or private chats.
+
+  /// Platform figures, totals only (1 to 4 comes back as null).
+  Future<AdminStats> fetchAdminStats();
+
+  /// Accounts whose name, email or phone contains [query].
+  Future<List<AdminUser>> findUsers({
+    String query = '',
+    UserRole? role,
+    bool? suspended,
+  });
+
+  Future<AdminUserDetails> fetchUserDetails(String userId);
+
+  Future<void> setSuspended(
+    String userId, {
+    required bool suspended,
+    required String reason,
+  });
+
+  Future<void> setRole(String userId, UserRole role, {required String reason});
+
+  /// People stopped from writing in groups, newest first.
+  Future<List<ChannelBan>> fetchChannelBans();
+
+  Future<void> liftChannelBan(String userId, {required String reason});
+
+  /// 50 entries a page, newest first.
+  Future<AuditPage> fetchAuditLog(AuditQuery query);
+
+  Future<AuditFilters> fetchAuditFilters();
+
+  /// Every course, drafts included.
+  Future<List<AdminCourse>> fetchAdminCourses();
+
+  Future<EditableCourse> fetchCourseForEditing(String courseId);
+
+  /// Creates (no id) or changes a course; returns its id.
+  Future<String> saveCourse(CourseDraft draft);
+
+  Future<void> setCoursePublished(String courseId, {required bool published});
+
+  /// Only when nobody has started it.
+  Future<void> deleteCourse(String courseId);
+
+  /// Creates (no id) or changes a lesson and replaces its quiz.
+  Future<String> saveLesson(LessonDraft draft);
+
+  Future<void> moveLesson(String lessonId, {required bool up});
+
+  /// Only when nobody has started it; the lessons after it move up.
+  Future<void> deleteLesson(String lessonId);
 }
 
 /// Null in preview builds without server details (see `Env.hasBackend`);

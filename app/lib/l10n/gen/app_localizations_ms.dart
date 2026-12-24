@@ -139,37 +139,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get adminModeration => 'Moderasi';
 
   @override
-  String get notReadyTitle => 'Belum siap';
-
-  @override
-  String notReadyBody(int sprint) {
-    return 'Bahagian Babushka ini masih sedang dibina. Ia dirancang untuk Sprint $sprint.';
-  }
-
-  @override
-  String get whatItWillDo => 'Apa fungsinya';
-
-  @override
-  String get plannedFamilyChat =>
-      'Hantar mesej kepada keluarga anda, dan sertai kumpulan mesra bersama ahli Babushka yang lain.';
-
-  @override
-  String get plannedAdminDashboard =>
-      'Statistik platform yang dikira daripada penggunaan sebenar: pengguna aktif, pelajaran selesai, amaran yang dibuat.';
-
-  @override
-  String get plannedAdminUsers =>
-      'Cari, ubah dan gantung akaun warga emas, penjaga dan pentadbir, serta lihat siapa dipautkan dengan siapa.';
-
-  @override
-  String get plannedAdminCourses =>
-      'Tulis, terjemah dan terbitkan kursus, pelajaran dan kuiz.';
-
-  @override
-  String get plannedAdminModeration =>
-      'Semak mesej yang dilaporkan dan perbualan AI yang ditanda oleh semakan keselamatan.';
-
-  @override
   String get open => 'Buka';
 
   @override
@@ -3130,4 +3099,1098 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get chatCantSendFriend =>
       'Anda tidak lagi berkawan, jadi anda tidak boleh menghantar mesej di sini. Anda masih boleh membacanya.';
+
+  @override
+  String get errPaused =>
+      'Akaun anda dijeda untuk kumpulan, rakan dan rakan AI. Sembang keluarga, SOS dan ubat anda masih berfungsi.';
+
+  @override
+  String get errContentInvalid =>
+      'Ada yang melanggar peraturan: bahasa Inggeris diperlukan, sesetengah teks mungkin terlalu panjang, atau soalan tiada jawapan yang betul.';
+
+  @override
+  String get errMalayMissing =>
+      'Teks Bahasa Melayu tiada, jadi kursus ini tidak boleh diterbitkan. Tambah teks Bahasa Melayu yang disenaraikan, kemudian cuba lagi.';
+
+  @override
+  String get errNotOnSelf =>
+      'Anda tidak boleh melakukan ini pada akaun anda sendiri. Minta admin lain.';
+
+  @override
+  String get errLastAdmin =>
+      'Ini admin yang terakhir. Jadikan orang lain admin dahulu.';
+
+  @override
+  String get errHasLinks =>
+      'Orang ini dipautkan kepada keluarga atau mempunyai rakan, jadi peranannya tidak boleh diubah.';
+
+  @override
+  String get errInUse =>
+      'Orang ramai telah memulakannya, jadi ia tidak boleh dipadam. Nyahterbitkan sahaja.';
+
+  @override
+  String get errReasonInvalid => 'Tulis sebab antara 5 hingga 300 aksara.';
+
+  @override
+  String get aiPaused =>
+      'Akaun anda dijeda, jadi rakan AI dan penyemak penipuan ditutup buat masa ini. Sembang keluarga, SOS dan ubat anda masih berfungsi.';
+
+  @override
+  String get pausedTitle => 'Akaun anda dijeda';
+
+  @override
+  String get pausedBody =>
+      'Sembang keluarga, SOS, daftar masuk dan ubat anda masih berfungsi. Kumpulan, rakan dan rakan AI ditutup buat masa ini. Tanya pasukan Babushka sebabnya.';
+
+  @override
+  String get chatCantSendPaused =>
+      'Akaun anda dijeda, jadi anda tidak boleh menulis di sini buat masa ini. Anda masih boleh membaca. Sembang keluarga anda masih berfungsi.';
+
+  @override
+  String get chatClosedForNow =>
+      'Sembang ini ditutup buat masa ini. Anda masih boleh membacanya.';
+
+  @override
+  String get adminAudit => 'Log audit';
+
+  @override
+  String get adminDashboardIntro =>
+      'Cara Babushka digunakan, daripada rekod sebenar. Jumlah sahaja: tiada sesiapa dinamakan.';
+
+  @override
+  String get adminUsersIntro =>
+      'Cari akaun, lihat siapa yang dipautkan, dan jeda atau ubah peranannya.';
+
+  @override
+  String get adminCoursesIntro =>
+      'Tulis dan terjemah kursus, pelajaran dan kuiz, dan terbitkannya.';
+
+  @override
+  String get adminModerationIntro =>
+      'Mesej yang dilaporkan, dan orang yang dihalang menulis dalam kumpulan. Sembang rakan AI adalah peribadi dan tidak pernah ditunjukkan di sini.';
+
+  @override
+  String get adminAuditIntro =>
+      'Apa yang telah dilakukan oleh admin dan aplikasi, terbaru dahulu. Tiada sesiapa boleh mengubahnya.';
+
+  @override
+  String get adminActionFailed => 'Itu tidak berjaya';
+
+  @override
+  String get adminClose => 'Tutup';
+
+  @override
+  String get adminReason => 'Sebab';
+
+  @override
+  String get adminReasonHelp =>
+      '5 hingga 300 aksara. Disimpan dalam log audit.';
+
+  @override
+  String adminReasonWas(String reason) {
+    return 'Sebab: $reason';
+  }
+
+  @override
+  String get adminFewerThan5 => 'kurang daripada 5';
+
+  @override
+  String get adminFewerThan5People => 'kurang daripada 5 orang';
+
+  @override
+  String adminPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orang',
+      one: '1 orang',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminRoleSenior => 'Warga emas';
+
+  @override
+  String get adminRoleCaregiver => 'Ahli keluarga';
+
+  @override
+  String get adminRoleAdmin => 'Admin';
+
+  @override
+  String get adminRoleSeniors => 'warga emas';
+
+  @override
+  String get adminRoleCaregivers => 'ahli keluarga';
+
+  @override
+  String get adminRoleAdmins => 'admin';
+
+  @override
+  String get adminStatusActive => 'Aktif';
+
+  @override
+  String get adminStatusPaused => 'Dijeda';
+
+  @override
+  String get adminSomeone => 'seseorang';
+
+  @override
+  String get adminNone => 'Tiada';
+
+  @override
+  String get adminNever => 'Tidak pernah';
+
+  @override
+  String get adminNoName => '(tiada nama)';
+
+  @override
+  String get adminOpen => 'Buka';
+
+  @override
+  String get adminEdit => 'Sunting';
+
+  @override
+  String get adminDelete => 'Padam';
+
+  @override
+  String get adminSave => 'Simpan';
+
+  @override
+  String get adminSaved => 'Disimpan';
+
+  @override
+  String get adminUnsaved => 'Belum disimpan';
+
+  @override
+  String get adminDraft => 'Draf';
+
+  @override
+  String get adminPublished => 'Diterbitkan';
+
+  @override
+  String adminWorkedOut(String time) {
+    return 'Dikira pada $time';
+  }
+
+  @override
+  String get adminRefresh => 'Muat semula';
+
+  @override
+  String get adminPeopleTitle => 'Pengguna';
+
+  @override
+  String adminPausedCount(String count) {
+    return '$count dijeda';
+  }
+
+  @override
+  String get adminActive7d => 'Aktif dalam 7 hari lalu';
+
+  @override
+  String get adminLessons30d => 'Pelajaran selesai dalam 30 hari lalu';
+
+  @override
+  String get adminOpenReports => 'Laporan menunggu';
+
+  @override
+  String get adminNothingToReview => 'Tiada apa untuk disemak';
+
+  @override
+  String get adminSeeModeration => 'Lihat Moderasi';
+
+  @override
+  String adminMoreThanLastWeek(int count) {
+    return '$count lebih daripada 7 hari sebelumnya';
+  }
+
+  @override
+  String adminFewerThanLastWeek(int count) {
+    return '$count kurang daripada 7 hari sebelumnya';
+  }
+
+  @override
+  String get adminSameAsLastWeek => 'Sama seperti 7 hari sebelumnya';
+
+  @override
+  String adminMoreThanLastMonth(int count) {
+    return '$count lebih daripada 30 hari sebelumnya';
+  }
+
+  @override
+  String adminFewerThanLastMonth(int count) {
+    return '$count kurang daripada 30 hari sebelumnya';
+  }
+
+  @override
+  String get adminSameAsLastMonth => 'Sama seperti 30 hari sebelumnya';
+
+  @override
+  String get adminActiveChartTitle => 'Pengguna aktif setiap minggu';
+
+  @override
+  String adminWeekReading(String week, String people) {
+    return 'Minggu $week: $people';
+  }
+
+  @override
+  String get adminNoData => 'Belum ada angka';
+
+  @override
+  String get adminChartKeyCount => 'Bilangan orang';
+
+  @override
+  String get adminChartKeyHidden =>
+      '1 hingga 4 orang (bilangan tepat disembunyikan)';
+
+  @override
+  String get adminActiveMeaning =>
+      'Aktif bermaksud mereka melakukan sesuatu yang direkodkan oleh aplikasi: mengambil ubat, mendaftar masuk, menamatkan pelajaran, menghantar mesej, menggunakan rakan AI atau menekan SOS. Membuka aplikasi tidak direkodkan.';
+
+  @override
+  String get adminShowNumbers => 'Tunjukkan angka';
+
+  @override
+  String get adminWeekOf => 'Minggu';
+
+  @override
+  String get adminPeople => 'Orang';
+
+  @override
+  String get adminCoursesTitle => 'Kursus';
+
+  @override
+  String get adminNoCourses => 'Belum ada kursus.';
+
+  @override
+  String adminStarted(String count) {
+    return 'Dimulakan: $count';
+  }
+
+  @override
+  String adminFinished(String count) {
+    return 'Selesai: $count';
+  }
+
+  @override
+  String adminAverageScore(int score) {
+    return 'Purata markah kuiz: $score%';
+  }
+
+  @override
+  String get adminScoreHidden => 'Purata markah kuiz: perlu 5 keputusan';
+
+  @override
+  String get adminCoursesNote =>
+      'Dimulakan dan selesai mengira orang. Kursus dengan kurang daripada 5 keputusan kuiz tidak menunjukkan purata.';
+
+  @override
+  String get adminSafetyTitle => 'Keselamatan, 30 hari lalu';
+
+  @override
+  String get adminSafetySos => 'SOS ditekan';
+
+  @override
+  String get adminSafetyCheckins => 'Daftar masuk “Saya OK”';
+
+  @override
+  String get adminSafetyDosesTaken => 'Dos ubat diambil';
+
+  @override
+  String get adminSafetyDosesMissed => 'Dos ubat tertinggal';
+
+  @override
+  String get adminSafetyZoneExits => 'Keluar dari zon selamat';
+
+  @override
+  String get adminSafetySupport => 'Amaran sokongan rakan AI';
+
+  @override
+  String get adminSafetyNote =>
+      'Jumlah sahaja. Siapa orangnya kekal dengan keluarga mereka.';
+
+  @override
+  String get adminCommunityTitle => 'Komuniti, 30 hari lalu';
+
+  @override
+  String get adminCommunityGroup => 'Mesej dalam kumpulan';
+
+  @override
+  String get adminCommunityPrivate => 'Mesej dalam sembang peribadi';
+
+  @override
+  String get adminCommunityFriends => 'Persahabatan baharu';
+
+  @override
+  String get adminCommunityOpened => 'Laporan dibuat';
+
+  @override
+  String get adminCommunityClosed => 'Laporan diselesaikan';
+
+  @override
+  String get adminCommunityNote => 'Mesej dikira, tidak pernah dibaca.';
+
+  @override
+  String get adminPrivacyNote =>
+      'Jumlah dari 1 hingga 4 ditunjukkan sebagai “kurang daripada 5”, supaya nombor kecil tidak menunjuk kepada seorang.';
+
+  @override
+  String get adminSearchLabel => 'Nama, e-mel atau telefon';
+
+  @override
+  String get adminSearchHelp =>
+      'Sebahagian nama atau e-mel, atau sekurang-kurangnya 3 digit nombor telefon';
+
+  @override
+  String get adminAllRoles => 'Semua';
+
+  @override
+  String get adminPausedOnly => 'Dijeda sahaja';
+
+  @override
+  String adminPeopleFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orang ditemui',
+      one: '1 orang ditemui',
+      zero: 'Tiada sesiapa ditemui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminFirst200 =>
+      'Menunjukkan 200 yang pertama. Cari untuk mengecilkannya.';
+
+  @override
+  String adminJoined(String date) {
+    return 'Menyertai $date';
+  }
+
+  @override
+  String get adminPersonTitle => 'Orang';
+
+  @override
+  String get adminPausedTitle => 'Dijeda';
+
+  @override
+  String get adminPausedBody =>
+      'Mereka tidak boleh menulis dalam kumpulan, berkawan atau menggunakan rakan AI. SOS, daftar masuk, ubat dan sembang keluarga masih berfungsi.';
+
+  @override
+  String adminPausedSince(String time, String name) {
+    return 'Sejak $time, oleh $name.';
+  }
+
+  @override
+  String get adminDetails => 'Butiran';
+
+  @override
+  String get adminPhone => 'Telefon';
+
+  @override
+  String get adminEmail => 'E-mel';
+
+  @override
+  String get adminLanguage => 'Bahasa';
+
+  @override
+  String get adminJoinedLabel => 'Menyertai';
+
+  @override
+  String get adminLastSignIn => 'Log masuk terakhir';
+
+  @override
+  String get adminActions => 'Apa yang boleh anda lakukan';
+
+  @override
+  String get adminThisIsYou =>
+      'Ini akaun anda sendiri. Admin lain mesti membuat perubahan ini.';
+
+  @override
+  String get adminSuspend => 'Jeda akaun';
+
+  @override
+  String get adminLift => 'Tamatkan jeda';
+
+  @override
+  String adminSuspendTitle(String name) {
+    return 'Jeda akaun $name?';
+  }
+
+  @override
+  String get adminSuspendBody =>
+      'Mereka tidak akan dapat menulis dalam kumpulan, berkawan atau menggunakan rakan AI. SOS, daftar masuk, ubat dan sembang keluarga terus berfungsi. Mereka diberitahu akaun mereka dijeda, tetapi bukan sebab anda.';
+
+  @override
+  String adminLiftTitle(String name) {
+    return 'Tamatkan jeda akaun $name?';
+  }
+
+  @override
+  String get adminLiftBody =>
+      'Kumpulan, rakan dan rakan AI dibuka semula untuk mereka.';
+
+  @override
+  String get adminMakeAdmin => 'Jadikan admin';
+
+  @override
+  String adminMakeAdminTitle(String name) {
+    return 'Jadikan $name admin?';
+  }
+
+  @override
+  String get adminMakeAdminBody =>
+      'Mereka akan melihat konsol ini: statistik, akaun, kursus, laporan dan log audit. Lakukan ini hanya untuk ahli pasukan Babushka.';
+
+  @override
+  String get adminRemoveAdmin => 'Buang admin';
+
+  @override
+  String adminRemoveAdminTitle(String name) {
+    return 'Buang $name sebagai admin?';
+  }
+
+  @override
+  String get adminRemoveAdminBody =>
+      'Mereka kehilangan konsol dan menjadi akaun ahli keluarga.';
+
+  @override
+  String get adminToCaregiver => 'Tukar kepada ahli keluarga';
+
+  @override
+  String adminToCaregiverTitle(String name) {
+    return 'Tukar $name kepada akaun ahli keluarga?';
+  }
+
+  @override
+  String get adminToSenior => 'Tukar kepada warga emas';
+
+  @override
+  String adminToSeniorTitle(String name) {
+    return 'Tukar $name kepada akaun warga emas?';
+  }
+
+  @override
+  String get adminSwitchBody =>
+      'Untuk seseorang yang memilih peranan yang salah semasa mendaftar. Skrin utama mereka berubah apabila mereka membuka aplikasi nanti.';
+
+  @override
+  String get adminCantSwitch =>
+      'Warga emas dan ahli keluarga hanya boleh ditukar sebelum akaun dipautkan kepada keluarga atau mempunyai rakan.';
+
+  @override
+  String get adminLinkedTo => 'Dipautkan kepada';
+
+  @override
+  String get adminNoLinks => 'Tidak dipautkan kepada sesiapa.';
+
+  @override
+  String adminLinkSince(String role, String date) {
+    return '$role · sejak $date';
+  }
+
+  @override
+  String get adminReportsAbout => 'Laporan tentang mereka';
+
+  @override
+  String get adminNoReports => 'Tiada laporan.';
+
+  @override
+  String adminReportsMade(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mereka telah membuat $count laporan.',
+      one: 'Mereka telah membuat 1 laporan.',
+      zero: 'Mereka tidak membuat laporan.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminGroups => 'Kumpulan';
+
+  @override
+  String get adminNotBanned => 'Mereka boleh menulis dalam kumpulan.';
+
+  @override
+  String adminBannedSince(String date) {
+    return 'Dihalang menulis dalam kumpulan sejak $date';
+  }
+
+  @override
+  String get adminLiftBan => 'Benarkan menulis dalam kumpulan';
+
+  @override
+  String adminLiftBanTitle(String name) {
+    return 'Benarkan $name menulis dalam kumpulan semula?';
+  }
+
+  @override
+  String get adminLiftBanBody =>
+      'Mereka boleh menghantar mesej dalam kumpulan mereka semula.';
+
+  @override
+  String get adminPersonPrivacy =>
+      'Kesihatan, lokasi dan sembang tidak ditunjukkan di sini. Ia milik orang itu dan keluarga yang dipilihnya.';
+
+  @override
+  String get adminNewCourse => 'Kursus baharu';
+
+  @override
+  String get adminEditCourse => 'Sunting kursus';
+
+  @override
+  String adminLessonCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pelajaran',
+      one: '1 pelajaran',
+      zero: 'Tiada pelajaran',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminStartedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dimulakan oleh $count orang',
+      one: 'Dimulakan oleh 1 orang',
+      zero: 'Belum dimulakan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminNeedsMalay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count teks perlu Bahasa Melayu',
+      one: '1 teks perlu Bahasa Melayu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminCatDevice => 'Asas peranti';
+
+  @override
+  String get adminCatSafety => 'Keselamatan';
+
+  @override
+  String get adminCatCommunication => 'Berhubung';
+
+  @override
+  String get adminCatFinance => 'Wang';
+
+  @override
+  String get adminCatDaily => 'Kehidupan harian';
+
+  @override
+  String get adminCatHealth => 'Kesihatan';
+
+  @override
+  String get adminCourseDetails => 'Butiran kursus';
+
+  @override
+  String get adminFieldTitle => 'Tajuk';
+
+  @override
+  String get adminFieldSummary => 'Ringkasan';
+
+  @override
+  String get adminFieldText => 'Teks pelajaran';
+
+  @override
+  String get adminFieldQuestion => 'Soalan';
+
+  @override
+  String get adminFieldExplanation => 'Mengapa jawapan itu betul (pilihan)';
+
+  @override
+  String adminInEnglish(String field) {
+    return '$field (Bahasa Inggeris)';
+  }
+
+  @override
+  String adminInMalay(String field) {
+    return '$field (Bahasa Melayu)';
+  }
+
+  @override
+  String get adminEnglishNeeded => 'Bahasa Inggeris diperlukan';
+
+  @override
+  String get adminMalayBeforePublish => 'Diperlukan sebelum diterbitkan';
+
+  @override
+  String get adminCategory => 'Topik';
+
+  @override
+  String get adminMinutes => 'Minit untuk seluruh kursus';
+
+  @override
+  String get adminMinutesRange => '1 hingga 240 minit';
+
+  @override
+  String get adminDifficulty => 'Tahap kesukaran';
+
+  @override
+  String get adminEasy => 'Mudah';
+
+  @override
+  String get adminMedium => 'Sederhana';
+
+  @override
+  String get adminHarder => 'Lebih sukar';
+
+  @override
+  String get adminIcon => 'Gambar';
+
+  @override
+  String get adminIconPhone => 'Telefon';
+
+  @override
+  String get adminIconShield => 'Perisai';
+
+  @override
+  String get adminIconChat => 'Sembang';
+
+  @override
+  String get adminIconBank => 'Bank';
+
+  @override
+  String get adminIconTaxi => 'Teksi';
+
+  @override
+  String get adminIconBasket => 'Bakul';
+
+  @override
+  String get adminIconWalk => 'Berjalan';
+
+  @override
+  String get adminIconStar => 'Bintang';
+
+  @override
+  String get adminIconBook => 'Buku';
+
+  @override
+  String get adminCreateDraft => 'Cipta draf';
+
+  @override
+  String get adminPublishing => 'Penerbitan';
+
+  @override
+  String get adminSeniorsSeeIt => 'Warga emas boleh melihat kursus ini.';
+
+  @override
+  String get adminSeniorsDontSee => 'Ini draf. Warga emas belum melihatnya.';
+
+  @override
+  String get adminNeedsALesson =>
+      'Tambah sekurang-kurangnya satu pelajaran sebelum menerbitkan.';
+
+  @override
+  String get adminMalayMissingTitle => 'Masih perlu Bahasa Melayu';
+
+  @override
+  String get adminMissingCourseTitle => 'Tajuk kursus';
+
+  @override
+  String get adminMissingCourseSummary => 'Ringkasan kursus';
+
+  @override
+  String adminMissingLessonTitle(int n) {
+    return 'Pelajaran $n: tajuk';
+  }
+
+  @override
+  String adminMissingLessonText(int n) {
+    return 'Pelajaran $n: teks';
+  }
+
+  @override
+  String adminMissingQuestion(int n, int q) {
+    return 'Pelajaran $n: soalan $q';
+  }
+
+  @override
+  String get adminPublish => 'Terbitkan';
+
+  @override
+  String get adminUnpublish => 'Nyahterbit';
+
+  @override
+  String get adminPublishTitle => 'Terbitkan kursus ini?';
+
+  @override
+  String get adminPublishBody =>
+      'Warga emas akan melihatnya dalam Belajar dengan segera.';
+
+  @override
+  String get adminUnpublishTitle => 'Nyahterbit kursus ini?';
+
+  @override
+  String get adminUnpublishBody =>
+      'Warga emas tidak akan melihatnya dalam Belajar lagi. Kemajuan dan lencana mereka disimpan.';
+
+  @override
+  String get adminLessons => 'Pelajaran';
+
+  @override
+  String get adminAddLesson => 'Tambah pelajaran';
+
+  @override
+  String get adminNoLessons => 'Belum ada pelajaran.';
+
+  @override
+  String adminLessonN(int n, String title) {
+    return 'Pelajaran $n: $title';
+  }
+
+  @override
+  String adminQuestionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count soalan',
+      one: '1 soalan',
+      zero: 'Tiada kuiz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminStartedByPeople =>
+      'Telah dimulakan, jadi tidak boleh dipadam';
+
+  @override
+  String get adminMoveUp => 'Naikkan';
+
+  @override
+  String get adminMoveDown => 'Turunkan';
+
+  @override
+  String adminDeleteLessonTitle(int n) {
+    return 'Padam pelajaran $n?';
+  }
+
+  @override
+  String get adminDeleteLessonBody =>
+      'Pelajaran dan kuiznya dipadam. Pelajaran selepasnya dinaikkan. Ini tidak boleh dibatalkan.';
+
+  @override
+  String get adminDeleteCourse => 'Padam kursus';
+
+  @override
+  String get adminDeleteCourseHelp =>
+      'Hanya untuk kursus yang belum dimulakan sesiapa. Jika tidak, nyahterbitkannya.';
+
+  @override
+  String get adminDeleteCourseTitle => 'Padam kursus ini?';
+
+  @override
+  String get adminDeleteCourseBody =>
+      'Kursus, pelajaran, kuiz dan lencananya dipadam. Ini tidak boleh dibatalkan.';
+
+  @override
+  String get adminNewLesson => 'Pelajaran baharu';
+
+  @override
+  String adminEditLesson(int n) {
+    return 'Sunting pelajaran $n';
+  }
+
+  @override
+  String get adminLessonText => 'Pelajaran';
+
+  @override
+  String get adminFormatHelp =>
+      'Tinggalkan baris kosong antara perenggan. Mulakan baris dengan “- ” untuk perkara atau “1. ” untuk langkah. Letak **dua bintang** di sekeliling perkataan untuk menebalkannya.';
+
+  @override
+  String get adminPreview => 'Pratonton';
+
+  @override
+  String get adminPreviewHelp =>
+      'Seperti yang dilihat warga emas, pada teks Besar.';
+
+  @override
+  String get adminPreviewEmpty => 'Belum ada yang ditulis';
+
+  @override
+  String get adminQuiz => 'Kuiz';
+
+  @override
+  String get adminNoQuestions =>
+      'Tiada soalan. Pelajaran tanpa kuiz berakhir dengan butang Selesai.';
+
+  @override
+  String adminQuestionN(int n) {
+    return 'Soalan $n';
+  }
+
+  @override
+  String get adminRemoveQuestion => 'Buang soalan';
+
+  @override
+  String get adminAnswersHelp =>
+      '2 hingga 5 jawapan. Pilih yang betul dengan butang bulat.';
+
+  @override
+  String adminAnswerN(int n) {
+    return 'Jawapan $n';
+  }
+
+  @override
+  String adminAnswerRight(int n) {
+    return 'Jawapan $n (jawapan betul)';
+  }
+
+  @override
+  String adminRightAnswerN(int n) {
+    return 'Jawapan $n ialah jawapan yang betul';
+  }
+
+  @override
+  String get adminRemoveAnswer => 'Buang jawapan ini';
+
+  @override
+  String get adminAddAnswer => 'Tambah jawapan';
+
+  @override
+  String get adminAddQuestion => 'Tambah soalan';
+
+  @override
+  String get adminSaveLesson => 'Simpan pelajaran';
+
+  @override
+  String get adminFixMarked =>
+      'Betulkan medan yang ditanda merah, kemudian simpan semula.';
+
+  @override
+  String get modShowOpen => 'Menunggu';
+
+  @override
+  String get modShowDecided => 'Telah diselesaikan';
+
+  @override
+  String get modShowAll => 'Semua';
+
+  @override
+  String get modNoneOpen =>
+      'Tiada apa yang menunggu. Pilih “Telah diselesaikan” untuk melihat laporan lepas.';
+
+  @override
+  String get modOpenPerson => 'Buka halaman mereka';
+
+  @override
+  String get modBansTitle => 'Dihalang menulis dalam kumpulan';
+
+  @override
+  String get modNoBans => 'Tiada sesiapa dihalang menulis dalam kumpulan.';
+
+  @override
+  String modBy(String name) {
+    return 'oleh $name';
+  }
+
+  @override
+  String get auditIntro =>
+      'Ubat, SOS dan zon selamat tidak ditunjukkan: ia akan mendedahkan kesihatan dan lokasi seseorang.';
+
+  @override
+  String get auditWhat => 'Apa yang berlaku';
+
+  @override
+  String get auditAnything => 'Apa-apa sahaja';
+
+  @override
+  String get auditWho => 'Siapa yang melakukannya';
+
+  @override
+  String get auditAnyone => 'Sesiapa sahaja';
+
+  @override
+  String get auditAnyDate => 'Mana-mana tarikh';
+
+  @override
+  String auditDates(String from, String to) {
+    return '$from hingga $to';
+  }
+
+  @override
+  String get auditClearDates => 'Mana-mana tarikh';
+
+  @override
+  String get auditEmpty => 'Tiada yang sepadan.';
+
+  @override
+  String get auditNewer => 'Lebih baharu';
+
+  @override
+  String get auditOlder => 'Lebih lama';
+
+  @override
+  String get auditSystem => 'Aplikasi';
+
+  @override
+  String auditSuspended(String name) {
+    return 'Menjeda akaun $name';
+  }
+
+  @override
+  String auditUnsuspended(String name) {
+    return 'Menamatkan jeda akaun $name';
+  }
+
+  @override
+  String auditRoleChanged(String name, String from, String to) {
+    return 'Menukar $name daripada $from kepada $to';
+  }
+
+  @override
+  String auditBanLifted(String name) {
+    return 'Membenarkan $name menulis dalam kumpulan semula';
+  }
+
+  @override
+  String get auditReportRemoved => 'Menyelesaikan laporan: membuang mesej';
+
+  @override
+  String get auditReportBanned =>
+      'Menyelesaikan laporan: membuangnya dan menghalang penghantar menulis dalam kumpulan';
+
+  @override
+  String get auditReportDismissed => 'Menyelesaikan laporan: tiada tindakan';
+
+  @override
+  String get auditMessageRemoved => 'Membuang mesej';
+
+  @override
+  String auditCourseCreated(String title) {
+    return 'Mencipta kursus $title';
+  }
+
+  @override
+  String auditCourseChanged(String title) {
+    return 'Mengubah kursus $title';
+  }
+
+  @override
+  String auditCoursePublished(String title) {
+    return 'Menerbitkan kursus $title';
+  }
+
+  @override
+  String auditCourseUnpublished(String title) {
+    return 'Menyahterbit kursus $title';
+  }
+
+  @override
+  String auditCourseDeleted(String title) {
+    return 'Memadam kursus $title';
+  }
+
+  @override
+  String auditLessonCreated(String title, String course) {
+    return 'Menambah pelajaran $title kepada $course';
+  }
+
+  @override
+  String auditLessonChanged(String title, String course) {
+    return 'Mengubah pelajaran $title dalam $course';
+  }
+
+  @override
+  String auditLessonDeleted(String title, String course) {
+    return 'Memadam pelajaran $title daripada $course';
+  }
+
+  @override
+  String auditLessonMoved(String title, String course, String from, String to) {
+    return 'Mengalihkan pelajaran $title dalam $course dari $from ke $to';
+  }
+
+  @override
+  String auditLinked(String name) {
+    return 'Dipautkan dengan $name';
+  }
+
+  @override
+  String auditLinkRemoved(String name) {
+    return 'Membuang pautan keluarga dengan $name';
+  }
+
+  @override
+  String get auditLinkChanged => 'Mengubah apa yang boleh dilihat keluarga';
+
+  @override
+  String get auditKindSuspended => 'Akaun dijeda';
+
+  @override
+  String get auditKindUnsuspended => 'Jeda ditamatkan';
+
+  @override
+  String get auditKindRole => 'Peranan ditukar';
+
+  @override
+  String get auditKindBanLifted => 'Larangan kumpulan ditamatkan';
+
+  @override
+  String get auditKindReport => 'Laporan diselesaikan';
+
+  @override
+  String get auditKindMessage => 'Mesej dibuang';
+
+  @override
+  String get auditKindCourseCreated => 'Kursus dicipta';
+
+  @override
+  String get auditKindCourseChanged => 'Kursus diubah';
+
+  @override
+  String get auditKindCourseDeleted => 'Kursus dipadam';
+
+  @override
+  String get auditKindCoursePublished => 'Kursus diterbitkan';
+
+  @override
+  String get auditKindCourseUnpublished => 'Kursus dinyahterbit';
+
+  @override
+  String get auditKindLessonCreated => 'Pelajaran ditambah';
+
+  @override
+  String get auditKindLessonChanged => 'Pelajaran diubah';
+
+  @override
+  String get auditKindLessonDeleted => 'Pelajaran dipadam';
+
+  @override
+  String get auditKindLessonMoved => 'Pelajaran dialihkan';
+
+  @override
+  String get auditKindPairing => 'Keluarga dipautkan';
+
+  @override
+  String get auditKindLink => 'Pautan keluarga diubah';
+
+  @override
+  String get adminFilterSeniors => 'Warga emas';
+
+  @override
+  String get adminFilterCaregivers => 'Ahli keluarga';
+
+  @override
+  String get adminFilterAdmins => 'Admin';
+
+  @override
+  String get adminStartedByFew => 'Dimulakan oleh kurang daripada 5 orang';
 }

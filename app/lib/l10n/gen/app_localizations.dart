@@ -344,54 +344,6 @@ abstract class AppLocalizations {
   /// **'Moderation'**
   String get adminModeration;
 
-  /// No description provided for @notReadyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Not ready yet'**
-  String get notReadyTitle;
-
-  /// No description provided for @notReadyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This part of Babushka is still being built. It is planned for Sprint {sprint}.'**
-  String notReadyBody(int sprint);
-
-  /// No description provided for @whatItWillDo.
-  ///
-  /// In en, this message translates to:
-  /// **'What it will do'**
-  String get whatItWillDo;
-
-  /// No description provided for @plannedFamilyChat.
-  ///
-  /// In en, this message translates to:
-  /// **'Send messages to your family, and join friendly groups with other Babushka members.'**
-  String get plannedFamilyChat;
-
-  /// No description provided for @plannedAdminDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Platform statistics calculated from real usage: active users, lessons completed, alerts raised.'**
-  String get plannedAdminDashboard;
-
-  /// No description provided for @plannedAdminUsers.
-  ///
-  /// In en, this message translates to:
-  /// **'Find, edit and suspend senior, caregiver and admin accounts, and see who is linked to whom.'**
-  String get plannedAdminUsers;
-
-  /// No description provided for @plannedAdminCourses.
-  ///
-  /// In en, this message translates to:
-  /// **'Write, translate and publish courses, lessons and quizzes.'**
-  String get plannedAdminCourses;
-
-  /// No description provided for @plannedAdminModeration.
-  ///
-  /// In en, this message translates to:
-  /// **'Review reported messages and AI conversations flagged by the safety checks.'**
-  String get plannedAdminModeration;
-
   /// No description provided for @open.
   ///
   /// In en, this message translates to:
@@ -5119,6 +5071,1770 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are no longer friends, so you can\'t send messages here. You can still read them.'**
   String get chatCantSendFriend;
+
+  /// No description provided for @errPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is paused for groups, friends and the AI friend. Your family chat, SOS and medicines still work.'**
+  String get errPaused;
+
+  /// No description provided for @errContentInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Something here breaks a rule: English is needed, some text may be too long, or a question has no right answer.'**
+  String get errContentInvalid;
+
+  /// No description provided for @errMalayMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Malay text is missing, so this course can\'t be published. Add the Malay text listed, then try again.'**
+  String get errMalayMissing;
+
+  /// No description provided for @errNotOnSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t do this to your own account. Ask another admin.'**
+  String get errNotOnSelf;
+
+  /// No description provided for @errLastAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the last admin. Make someone else an admin first.'**
+  String get errLastAdmin;
+
+  /// No description provided for @errHasLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is linked to family or has friends, so their role can\'t change.'**
+  String get errHasLinks;
+
+  /// No description provided for @errInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'People have started this, so it can\'t be deleted. Unpublish it instead.'**
+  String get errInUse;
+
+  /// No description provided for @errReasonInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason of 5 to 300 characters.'**
+  String get errReasonInvalid;
+
+  /// No description provided for @aiPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is paused, so the AI friend and the scam checker are closed for now. Your family chat, SOS and medicines still work.'**
+  String get aiPaused;
+
+  /// No description provided for @pausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is paused'**
+  String get pausedTitle;
+
+  /// No description provided for @pausedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family chat, SOS, check-in and medicines still work. Groups, friends and the AI friend are closed for now. Ask the Babushka team why.'**
+  String get pausedBody;
+
+  /// No description provided for @chatCantSendPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is paused, so you can\'t write here for now. You can still read. Your family chat still works.'**
+  String get chatCantSendPaused;
+
+  /// No description provided for @chatClosedForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat is closed for now. You can still read it.'**
+  String get chatClosedForNow;
+
+  /// No description provided for @adminAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get adminAudit;
+
+  /// No description provided for @adminDashboardIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'How Babushka is used, from real records. Totals only: no one is named.'**
+  String get adminDashboardIntro;
+
+  /// No description provided for @adminUsersIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an account, see who it is linked to, and pause it or change its role.'**
+  String get adminUsersIntro;
+
+  /// No description provided for @adminCoursesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Write and translate courses, lessons and quizzes, and publish them.'**
+  String get adminCoursesIntro;
+
+  /// No description provided for @adminModerationIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported messages, and people stopped from writing in groups. AI friend chats are private and never shown here.'**
+  String get adminModerationIntro;
+
+  /// No description provided for @adminAuditIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What admins and the app have done, newest first. Nobody can change it.'**
+  String get adminAuditIntro;
+
+  /// No description provided for @adminActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work'**
+  String get adminActionFailed;
+
+  /// No description provided for @adminClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get adminClose;
+
+  /// No description provided for @adminReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get adminReason;
+
+  /// No description provided for @adminReasonHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'5 to 300 characters. Kept in the audit log.'**
+  String get adminReasonHelp;
+
+  /// No description provided for @adminReasonWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String adminReasonWas(String reason);
+
+  /// No description provided for @adminFewerThan5.
+  ///
+  /// In en, this message translates to:
+  /// **'fewer than 5'**
+  String get adminFewerThan5;
+
+  /// No description provided for @adminFewerThan5People.
+  ///
+  /// In en, this message translates to:
+  /// **'fewer than 5 people'**
+  String get adminFewerThan5People;
+
+  /// No description provided for @adminPeopleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String adminPeopleCount(int count);
+
+  /// No description provided for @adminRoleSenior.
+  ///
+  /// In en, this message translates to:
+  /// **'Senior'**
+  String get adminRoleSenior;
+
+  /// No description provided for @adminRoleCaregiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Family member'**
+  String get adminRoleCaregiver;
+
+  /// No description provided for @adminRoleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get adminRoleAdmin;
+
+  /// No description provided for @adminRoleSeniors.
+  ///
+  /// In en, this message translates to:
+  /// **'seniors'**
+  String get adminRoleSeniors;
+
+  /// No description provided for @adminRoleCaregivers.
+  ///
+  /// In en, this message translates to:
+  /// **'family members'**
+  String get adminRoleCaregivers;
+
+  /// No description provided for @adminRoleAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'admins'**
+  String get adminRoleAdmins;
+
+  /// No description provided for @adminStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminStatusActive;
+
+  /// No description provided for @adminStatusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get adminStatusPaused;
+
+  /// No description provided for @adminSomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'someone'**
+  String get adminSomeone;
+
+  /// No description provided for @adminNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get adminNone;
+
+  /// No description provided for @adminNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get adminNever;
+
+  /// No description provided for @adminNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'(no name)'**
+  String get adminNoName;
+
+  /// No description provided for @adminOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get adminOpen;
+
+  /// No description provided for @adminEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get adminEdit;
+
+  /// No description provided for @adminDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get adminDelete;
+
+  /// No description provided for @adminSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get adminSave;
+
+  /// No description provided for @adminSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get adminSaved;
+
+  /// No description provided for @adminUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet'**
+  String get adminUnsaved;
+
+  /// No description provided for @adminDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get adminDraft;
+
+  /// No description provided for @adminPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get adminPublished;
+
+  /// No description provided for @adminWorkedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out at {time}'**
+  String adminWorkedOut(String time);
+
+  /// No description provided for @adminRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get adminRefresh;
+
+  /// No description provided for @adminPeopleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get adminPeopleTitle;
+
+  /// No description provided for @adminPausedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} paused'**
+  String adminPausedCount(String count);
+
+  /// No description provided for @adminActive7d.
+  ///
+  /// In en, this message translates to:
+  /// **'Active in the last 7 days'**
+  String get adminActive7d;
+
+  /// No description provided for @adminLessons30d.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons finished in the last 30 days'**
+  String get adminLessons30d;
+
+  /// No description provided for @adminOpenReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports waiting'**
+  String get adminOpenReports;
+
+  /// No description provided for @adminNothingToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review'**
+  String get adminNothingToReview;
+
+  /// No description provided for @adminSeeModeration.
+  ///
+  /// In en, this message translates to:
+  /// **'See Moderation'**
+  String get adminSeeModeration;
+
+  /// No description provided for @adminMoreThanLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more than the 7 days before'**
+  String adminMoreThanLastWeek(int count);
+
+  /// No description provided for @adminFewerThanLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} fewer than the 7 days before'**
+  String adminFewerThanLastWeek(int count);
+
+  /// No description provided for @adminSameAsLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the 7 days before'**
+  String get adminSameAsLastWeek;
+
+  /// No description provided for @adminMoreThanLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more than the 30 days before'**
+  String adminMoreThanLastMonth(int count);
+
+  /// No description provided for @adminFewerThanLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} fewer than the 30 days before'**
+  String adminFewerThanLastMonth(int count);
+
+  /// No description provided for @adminSameAsLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the 30 days before'**
+  String get adminSameAsLastMonth;
+
+  /// No description provided for @adminActiveChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People active each week'**
+  String get adminActiveChartTitle;
+
+  /// No description provided for @adminWeekReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {week}: {people}'**
+  String adminWeekReading(String week, String people);
+
+  /// No description provided for @adminNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No figures yet'**
+  String get adminNoData;
+
+  /// No description provided for @adminChartKeyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of people'**
+  String get adminChartKeyCount;
+
+  /// No description provided for @adminChartKeyHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 4 people (exact number hidden)'**
+  String get adminChartKeyHidden;
+
+  /// No description provided for @adminActiveMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Active means they did something the app records: took a medicine, checked in, finished a lesson, sent a message, used the AI friend or raised an SOS. Opening the app is not recorded.'**
+  String get adminActiveMeaning;
+
+  /// No description provided for @adminShowNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the numbers'**
+  String get adminShowNumbers;
+
+  /// No description provided for @adminWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of'**
+  String get adminWeekOf;
+
+  /// No description provided for @adminPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get adminPeople;
+
+  /// No description provided for @adminCoursesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses'**
+  String get adminCoursesTitle;
+
+  /// No description provided for @adminNoCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'No courses yet.'**
+  String get adminNoCourses;
+
+  /// No description provided for @adminStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started: {count}'**
+  String adminStarted(String count);
+
+  /// No description provided for @adminFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished: {count}'**
+  String adminFinished(String count);
+
+  /// No description provided for @adminAverageScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Average quiz score: {score}%'**
+  String adminAverageScore(int score);
+
+  /// No description provided for @adminScoreHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Average quiz score: needs 5 results'**
+  String get adminScoreHidden;
+
+  /// No description provided for @adminCoursesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Started and finished count people. A course with fewer than 5 quiz results shows no average.'**
+  String get adminCoursesNote;
+
+  /// No description provided for @adminSafetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety, last 30 days'**
+  String get adminSafetyTitle;
+
+  /// No description provided for @adminSafetySos.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS raised'**
+  String get adminSafetySos;
+
+  /// No description provided for @adminSafetyCheckins.
+  ///
+  /// In en, this message translates to:
+  /// **'“I\'m OK” check-ins'**
+  String get adminSafetyCheckins;
+
+  /// No description provided for @adminSafetyDosesTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine doses taken'**
+  String get adminSafetyDosesTaken;
+
+  /// No description provided for @adminSafetyDosesMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine doses missed'**
+  String get adminSafetyDosesMissed;
+
+  /// No description provided for @adminSafetyZoneExits.
+  ///
+  /// In en, this message translates to:
+  /// **'Left a safe zone'**
+  String get adminSafetyZoneExits;
+
+  /// No description provided for @adminSafetySupport.
+  ///
+  /// In en, this message translates to:
+  /// **'AI friend support alerts'**
+  String get adminSafetySupport;
+
+  /// No description provided for @adminSafetyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals only. Who it was stays with their family.'**
+  String get adminSafetyNote;
+
+  /// No description provided for @adminCommunityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community, last 30 days'**
+  String get adminCommunityTitle;
+
+  /// No description provided for @adminCommunityGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages in groups'**
+  String get adminCommunityGroup;
+
+  /// No description provided for @adminCommunityPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages in private chats'**
+  String get adminCommunityPrivate;
+
+  /// No description provided for @adminCommunityFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'New friendships'**
+  String get adminCommunityFriends;
+
+  /// No description provided for @adminCommunityOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports made'**
+  String get adminCommunityOpened;
+
+  /// No description provided for @adminCommunityClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports dealt with'**
+  String get adminCommunityClosed;
+
+  /// No description provided for @adminCommunityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are counted, never read.'**
+  String get adminCommunityNote;
+
+  /// No description provided for @adminPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A total from 1 to 4 shows as “fewer than 5”, so a small number can\'t point to one person.'**
+  String get adminPrivacyNote;
+
+  /// No description provided for @adminSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, email or phone'**
+  String get adminSearchLabel;
+
+  /// No description provided for @adminSearchHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of a name or email, or at least 3 digits of a phone number'**
+  String get adminSearchHelp;
+
+  /// No description provided for @adminAllRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get adminAllRoles;
+
+  /// No description provided for @adminPausedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused only'**
+  String get adminPausedOnly;
+
+  /// No description provided for @adminPeopleFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No one found} =1{1 person found} other{{count} people found}}'**
+  String adminPeopleFound(int count);
+
+  /// No description provided for @adminFirst200.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the first 200. Search to narrow it down.'**
+  String get adminFirst200;
+
+  /// No description provided for @adminJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {date}'**
+  String adminJoined(String date);
+
+  /// No description provided for @adminPersonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get adminPersonTitle;
+
+  /// No description provided for @adminPausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get adminPausedTitle;
+
+  /// No description provided for @adminPausedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They can\'t write in groups, have friends or use the AI friend. SOS, check-in, medicines and family chat still work.'**
+  String get adminPausedBody;
+
+  /// No description provided for @adminPausedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {time}, by {name}.'**
+  String adminPausedSince(String time, String name);
+
+  /// No description provided for @adminDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get adminDetails;
+
+  /// No description provided for @adminPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get adminPhone;
+
+  /// No description provided for @adminEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get adminEmail;
+
+  /// No description provided for @adminLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get adminLanguage;
+
+  /// No description provided for @adminJoinedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get adminJoinedLabel;
+
+  /// No description provided for @adminLastSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last signed in'**
+  String get adminLastSignIn;
+
+  /// No description provided for @adminActions.
+  ///
+  /// In en, this message translates to:
+  /// **'What you can do'**
+  String get adminActions;
+
+  /// No description provided for @adminThisIsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own account. Another admin must make these changes.'**
+  String get adminThisIsYou;
+
+  /// No description provided for @adminSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause account'**
+  String get adminSuspend;
+
+  /// No description provided for @adminLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift the pause'**
+  String get adminLift;
+
+  /// No description provided for @adminSuspendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause {name}\'s account?'**
+  String adminSuspendTitle(String name);
+
+  /// No description provided for @adminSuspendBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They won\'t be able to write in groups, have friends or use the AI friend. SOS, check-in, medicines and family chat keep working. They are told their account is paused, but not your reason.'**
+  String get adminSuspendBody;
+
+  /// No description provided for @adminLiftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift the pause on {name}\'s account?'**
+  String adminLiftTitle(String name);
+
+  /// No description provided for @adminLiftBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups, friends and the AI friend open again for them.'**
+  String get adminLiftBody;
+
+  /// No description provided for @adminMakeAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Make admin'**
+  String get adminMakeAdmin;
+
+  /// No description provided for @adminMakeAdminTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make {name} an admin?'**
+  String adminMakeAdminTitle(String name);
+
+  /// No description provided for @adminMakeAdminBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They will see this console: statistics, accounts, courses, reports and the audit log. Only do this for people on the Babushka team.'**
+  String get adminMakeAdminBody;
+
+  /// No description provided for @adminRemoveAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove admin'**
+  String get adminRemoveAdmin;
+
+  /// No description provided for @adminRemoveAdminTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} as an admin?'**
+  String adminRemoveAdminTitle(String name);
+
+  /// No description provided for @adminRemoveAdminBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They lose the console and become a family member account.'**
+  String get adminRemoveAdminBody;
+
+  /// No description provided for @adminToCaregiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to family member'**
+  String get adminToCaregiver;
+
+  /// No description provided for @adminToCaregiverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {name} to a family member account?'**
+  String adminToCaregiverTitle(String name);
+
+  /// No description provided for @adminToSenior.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to senior'**
+  String get adminToSenior;
+
+  /// No description provided for @adminToSeniorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {name} to a senior account?'**
+  String adminToSeniorTitle(String name);
+
+  /// No description provided for @adminSwitchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For someone who picked the wrong role when signing up. Their home screen changes the next time they open the app.'**
+  String get adminSwitchBody;
+
+  /// No description provided for @adminCantSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Senior and family member can only be swapped before the account is linked to family or has friends.'**
+  String get adminCantSwitch;
+
+  /// No description provided for @adminLinkedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to'**
+  String get adminLinkedTo;
+
+  /// No description provided for @adminNoLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Not linked to anyone.'**
+  String get adminNoLinks;
+
+  /// No description provided for @adminLinkSince.
+  ///
+  /// In en, this message translates to:
+  /// **'{role} · since {date}'**
+  String adminLinkSince(String role, String date);
+
+  /// No description provided for @adminReportsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports about them'**
+  String get adminReportsAbout;
+
+  /// No description provided for @adminNoReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports.'**
+  String get adminNoReports;
+
+  /// No description provided for @adminReportsMade.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{They have made no reports.} =1{They have made 1 report.} other{They have made {count} reports.}}'**
+  String adminReportsMade(int count);
+
+  /// No description provided for @adminGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get adminGroups;
+
+  /// No description provided for @adminNotBanned.
+  ///
+  /// In en, this message translates to:
+  /// **'They can write in groups.'**
+  String get adminNotBanned;
+
+  /// No description provided for @adminBannedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped from writing in groups since {date}'**
+  String adminBannedSince(String date);
+
+  /// No description provided for @adminLiftBan.
+  ///
+  /// In en, this message translates to:
+  /// **'Let them write in groups'**
+  String get adminLiftBan;
+
+  /// No description provided for @adminLiftBanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let {name} write in groups again?'**
+  String adminLiftBanTitle(String name);
+
+  /// No description provided for @adminLiftBanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They can post in the groups they belong to again.'**
+  String get adminLiftBanBody;
+
+  /// No description provided for @adminPersonPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Health, places and chats are not shown here. They belong to the person and the family they chose.'**
+  String get adminPersonPrivacy;
+
+  /// No description provided for @adminNewCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'New course'**
+  String get adminNewCourse;
+
+  /// No description provided for @adminEditCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit course'**
+  String get adminEditCourse;
+
+  /// No description provided for @adminLessonCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No lessons} =1{1 lesson} other{{count} lessons}}'**
+  String adminLessonCount(int count);
+
+  /// No description provided for @adminStartedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nobody started yet} =1{Started by 1 person} other{Started by {count} people}}'**
+  String adminStartedBy(int count);
+
+  /// No description provided for @adminNeedsMalay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 text needs Malay} other{{count} texts need Malay}}'**
+  String adminNeedsMalay(int count);
+
+  /// No description provided for @adminCatDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Device basics'**
+  String get adminCatDevice;
+
+  /// No description provided for @adminCatSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get adminCatSafety;
+
+  /// No description provided for @adminCatCommunication.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping in touch'**
+  String get adminCatCommunication;
+
+  /// No description provided for @adminCatFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get adminCatFinance;
+
+  /// No description provided for @adminCatDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily life'**
+  String get adminCatDaily;
+
+  /// No description provided for @adminCatHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get adminCatHealth;
+
+  /// No description provided for @adminCourseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Course details'**
+  String get adminCourseDetails;
+
+  /// No description provided for @adminFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get adminFieldTitle;
+
+  /// No description provided for @adminFieldSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get adminFieldSummary;
+
+  /// No description provided for @adminFieldText.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson text'**
+  String get adminFieldText;
+
+  /// No description provided for @adminFieldQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get adminFieldQuestion;
+
+  /// No description provided for @adminFieldExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Why the right answer is right (optional)'**
+  String get adminFieldExplanation;
+
+  /// No description provided for @adminInEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} (English)'**
+  String adminInEnglish(String field);
+
+  /// No description provided for @adminInMalay.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} (Bahasa Melayu)'**
+  String adminInMalay(String field);
+
+  /// No description provided for @adminEnglishNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'English is needed'**
+  String get adminEnglishNeeded;
+
+  /// No description provided for @adminMalayBeforePublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed before publishing'**
+  String get adminMalayBeforePublish;
+
+  /// No description provided for @adminCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get adminCategory;
+
+  /// No description provided for @adminMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes for the whole course'**
+  String get adminMinutes;
+
+  /// No description provided for @adminMinutesRange.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 240 minutes'**
+  String get adminMinutesRange;
+
+  /// No description provided for @adminDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'How hard'**
+  String get adminDifficulty;
+
+  /// No description provided for @adminEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get adminEasy;
+
+  /// No description provided for @adminMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get adminMedium;
+
+  /// No description provided for @adminHarder.
+  ///
+  /// In en, this message translates to:
+  /// **'Harder'**
+  String get adminHarder;
+
+  /// No description provided for @adminIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get adminIcon;
+
+  /// No description provided for @adminIconPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get adminIconPhone;
+
+  /// No description provided for @adminIconShield.
+  ///
+  /// In en, this message translates to:
+  /// **'Shield'**
+  String get adminIconShield;
+
+  /// No description provided for @adminIconChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get adminIconChat;
+
+  /// No description provided for @adminIconBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get adminIconBank;
+
+  /// No description provided for @adminIconTaxi.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxi'**
+  String get adminIconTaxi;
+
+  /// No description provided for @adminIconBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Basket'**
+  String get adminIconBasket;
+
+  /// No description provided for @adminIconWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking'**
+  String get adminIconWalk;
+
+  /// No description provided for @adminIconStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get adminIconStar;
+
+  /// No description provided for @adminIconBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get adminIconBook;
+
+  /// No description provided for @adminCreateDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Create draft'**
+  String get adminCreateDraft;
+
+  /// No description provided for @adminPublishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing'**
+  String get adminPublishing;
+
+  /// No description provided for @adminSeniorsSeeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Seniors can see this course.'**
+  String get adminSeniorsSeeIt;
+
+  /// No description provided for @adminSeniorsDontSee.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a draft. Seniors don\'t see it yet.'**
+  String get adminSeniorsDontSee;
+
+  /// No description provided for @adminNeedsALesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one lesson before publishing.'**
+  String get adminNeedsALesson;
+
+  /// No description provided for @adminMalayMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needs Malay'**
+  String get adminMalayMissingTitle;
+
+  /// No description provided for @adminMissingCourseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Course title'**
+  String get adminMissingCourseTitle;
+
+  /// No description provided for @adminMissingCourseSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Course summary'**
+  String get adminMissingCourseSummary;
+
+  /// No description provided for @adminMissingLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {n}: title'**
+  String adminMissingLessonTitle(int n);
+
+  /// No description provided for @adminMissingLessonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {n}: text'**
+  String adminMissingLessonText(int n);
+
+  /// No description provided for @adminMissingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {n}: question {q}'**
+  String adminMissingQuestion(int n, int q);
+
+  /// No description provided for @adminPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get adminPublish;
+
+  /// No description provided for @adminUnpublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpublish'**
+  String get adminUnpublish;
+
+  /// No description provided for @adminPublishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish this course?'**
+  String get adminPublishTitle;
+
+  /// No description provided for @adminPublishBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Seniors will see it in Learn straight away.'**
+  String get adminPublishBody;
+
+  /// No description provided for @adminUnpublishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpublish this course?'**
+  String get adminUnpublishTitle;
+
+  /// No description provided for @adminUnpublishBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Seniors won\'t see it in Learn any more. Their progress and badges are kept.'**
+  String get adminUnpublishBody;
+
+  /// No description provided for @adminLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get adminLessons;
+
+  /// No description provided for @adminAddLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Add lesson'**
+  String get adminAddLesson;
+
+  /// No description provided for @adminNoLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons yet.'**
+  String get adminNoLessons;
+
+  /// No description provided for @adminLessonN.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {n}: {title}'**
+  String adminLessonN(int n, String title);
+
+  /// No description provided for @adminQuestionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No quiz} =1{1 question} other{{count} questions}}'**
+  String adminQuestionCount(int count);
+
+  /// No description provided for @adminStartedByPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Started by people, so it can\'t be deleted'**
+  String get adminStartedByPeople;
+
+  /// No description provided for @adminMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get adminMoveUp;
+
+  /// No description provided for @adminMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get adminMoveDown;
+
+  /// No description provided for @adminDeleteLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete lesson {n}?'**
+  String adminDeleteLessonTitle(int n);
+
+  /// No description provided for @adminDeleteLessonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The lesson and its quiz are deleted. The lessons after it move up. This can\'t be undone.'**
+  String get adminDeleteLessonBody;
+
+  /// No description provided for @adminDeleteCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete course'**
+  String get adminDeleteCourse;
+
+  /// No description provided for @adminDeleteCourseHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for a course nobody has started. Otherwise unpublish it.'**
+  String get adminDeleteCourseHelp;
+
+  /// No description provided for @adminDeleteCourseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this course?'**
+  String get adminDeleteCourseTitle;
+
+  /// No description provided for @adminDeleteCourseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The course, its lessons, quizzes and badge are deleted. This can\'t be undone.'**
+  String get adminDeleteCourseBody;
+
+  /// No description provided for @adminNewLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'New lesson'**
+  String get adminNewLesson;
+
+  /// No description provided for @adminEditLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit lesson {n}'**
+  String adminEditLesson(int n);
+
+  /// No description provided for @adminLessonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get adminLessonText;
+
+  /// No description provided for @adminFormatHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave an empty line between paragraphs. Start a line with “- ” for a point or “1. ” for a step. Put **two stars** around words to make them bold.'**
+  String get adminFormatHelp;
+
+  /// No description provided for @adminPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get adminPreview;
+
+  /// No description provided for @adminPreviewHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'As a senior sees it, at Large text.'**
+  String get adminPreviewHelp;
+
+  /// No description provided for @adminPreviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written yet'**
+  String get adminPreviewEmpty;
+
+  /// No description provided for @adminQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get adminQuiz;
+
+  /// No description provided for @adminNoQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions. A lesson without a quiz ends with a Finish button.'**
+  String get adminNoQuestions;
+
+  /// No description provided for @adminQuestionN.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {n}'**
+  String adminQuestionN(int n);
+
+  /// No description provided for @adminRemoveQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove question'**
+  String get adminRemoveQuestion;
+
+  /// No description provided for @adminAnswersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'2 to 5 answers. Pick the right one with the round button.'**
+  String get adminAnswersHelp;
+
+  /// No description provided for @adminAnswerN.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer {n}'**
+  String adminAnswerN(int n);
+
+  /// No description provided for @adminAnswerRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer {n} (right answer)'**
+  String adminAnswerRight(int n);
+
+  /// No description provided for @adminRightAnswerN.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer {n} is the right answer'**
+  String adminRightAnswerN(int n);
+
+  /// No description provided for @adminRemoveAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this answer'**
+  String get adminRemoveAnswer;
+
+  /// No description provided for @adminAddAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add answer'**
+  String get adminAddAnswer;
+
+  /// No description provided for @adminAddQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Add question'**
+  String get adminAddQuestion;
+
+  /// No description provided for @adminSaveLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Save lesson'**
+  String get adminSaveLesson;
+
+  /// No description provided for @adminFixMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the fields marked in red, then save again.'**
+  String get adminFixMarked;
+
+  /// No description provided for @modShowOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get modShowOpen;
+
+  /// No description provided for @modShowDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Dealt with'**
+  String get modShowDecided;
+
+  /// No description provided for @modShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get modShowAll;
+
+  /// No description provided for @modNoneOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting. Choose “Dealt with” to see earlier reports.'**
+  String get modNoneOpen;
+
+  /// No description provided for @modOpenPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Open their page'**
+  String get modOpenPerson;
+
+  /// No description provided for @modBansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped from writing in groups'**
+  String get modBansTitle;
+
+  /// No description provided for @modNoBans.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is stopped from writing in groups.'**
+  String get modNoBans;
+
+  /// No description provided for @modBy.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String modBy(String name);
+
+  /// No description provided for @auditIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines, SOS and safe zones are left out: they would show a named person\'s health and places.'**
+  String get auditIntro;
+
+  /// No description provided for @auditWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get auditWhat;
+
+  /// No description provided for @auditAnything.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything'**
+  String get auditAnything;
+
+  /// No description provided for @auditWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who did it'**
+  String get auditWho;
+
+  /// No description provided for @auditAnyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone'**
+  String get auditAnyone;
+
+  /// No description provided for @auditAnyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Any date'**
+  String get auditAnyDate;
+
+  /// No description provided for @auditDates.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String auditDates(String from, String to);
+
+  /// No description provided for @auditClearDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Any date'**
+  String get auditClearDates;
+
+  /// No description provided for @auditEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches.'**
+  String get auditEmpty;
+
+  /// No description provided for @auditNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Newer'**
+  String get auditNewer;
+
+  /// No description provided for @auditOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Older'**
+  String get auditOlder;
+
+  /// No description provided for @auditSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'The app'**
+  String get auditSystem;
+
+  /// No description provided for @auditSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused {name}\'s account'**
+  String auditSuspended(String name);
+
+  /// No description provided for @auditUnsuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifted the pause on {name}\'s account'**
+  String auditUnsuspended(String name);
+
+  /// No description provided for @auditRoleChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed {name} from {from} to {to}'**
+  String auditRoleChanged(String name, String from, String to);
+
+  /// No description provided for @auditBanLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'Let {name} write in groups again'**
+  String auditBanLifted(String name);
+
+  /// No description provided for @auditReportRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Dealt with a report: removed the message'**
+  String get auditReportRemoved;
+
+  /// No description provided for @auditReportBanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Dealt with a report: removed it and stopped the sender writing in groups'**
+  String get auditReportBanned;
+
+  /// No description provided for @auditReportDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dealt with a report: no action'**
+  String get auditReportDismissed;
+
+  /// No description provided for @auditMessageRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed a message'**
+  String get auditMessageRemoved;
+
+  /// No description provided for @auditCourseCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created the course {title}'**
+  String auditCourseCreated(String title);
+
+  /// No description provided for @auditCourseChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed the course {title}'**
+  String auditCourseChanged(String title);
+
+  /// No description provided for @auditCoursePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published the course {title}'**
+  String auditCoursePublished(String title);
+
+  /// No description provided for @auditCourseUnpublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpublished the course {title}'**
+  String auditCourseUnpublished(String title);
+
+  /// No description provided for @auditCourseDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted the course {title}'**
+  String auditCourseDeleted(String title);
+
+  /// No description provided for @auditLessonCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Added the lesson {title} to {course}'**
+  String auditLessonCreated(String title, String course);
+
+  /// No description provided for @auditLessonChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed the lesson {title} in {course}'**
+  String auditLessonChanged(String title, String course);
+
+  /// No description provided for @auditLessonDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted the lesson {title} from {course}'**
+  String auditLessonDeleted(String title, String course);
+
+  /// No description provided for @auditLessonMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved the lesson {title} in {course} from {from} to {to}'**
+  String auditLessonMoved(String title, String course, String from, String to);
+
+  /// No description provided for @auditLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked with {name}'**
+  String auditLinked(String name);
+
+  /// No description provided for @auditLinkRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed the family link with {name}'**
+  String auditLinkRemoved(String name);
+
+  /// No description provided for @auditLinkChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed what family can see'**
+  String get auditLinkChanged;
+
+  /// No description provided for @auditKindSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts paused'**
+  String get auditKindSuspended;
+
+  /// No description provided for @auditKindUnsuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Pauses lifted'**
+  String get auditKindUnsuspended;
+
+  /// No description provided for @auditKindRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles changed'**
+  String get auditKindRole;
+
+  /// No description provided for @auditKindBanLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'Group bans lifted'**
+  String get auditKindBanLifted;
+
+  /// No description provided for @auditKindReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports dealt with'**
+  String get auditKindReport;
+
+  /// No description provided for @auditKindMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages removed'**
+  String get auditKindMessage;
+
+  /// No description provided for @auditKindCourseCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses created'**
+  String get auditKindCourseCreated;
+
+  /// No description provided for @auditKindCourseChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses changed'**
+  String get auditKindCourseChanged;
+
+  /// No description provided for @auditKindCourseDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses deleted'**
+  String get auditKindCourseDeleted;
+
+  /// No description provided for @auditKindCoursePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses published'**
+  String get auditKindCoursePublished;
+
+  /// No description provided for @auditKindCourseUnpublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses unpublished'**
+  String get auditKindCourseUnpublished;
+
+  /// No description provided for @auditKindLessonCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons added'**
+  String get auditKindLessonCreated;
+
+  /// No description provided for @auditKindLessonChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons changed'**
+  String get auditKindLessonChanged;
+
+  /// No description provided for @auditKindLessonDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons deleted'**
+  String get auditKindLessonDeleted;
+
+  /// No description provided for @auditKindLessonMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons moved'**
+  String get auditKindLessonMoved;
+
+  /// No description provided for @auditKindPairing.
+  ///
+  /// In en, this message translates to:
+  /// **'Family linked'**
+  String get auditKindPairing;
+
+  /// No description provided for @auditKindLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Family links changed'**
+  String get auditKindLink;
+
+  /// No description provided for @adminFilterSeniors.
+  ///
+  /// In en, this message translates to:
+  /// **'Seniors'**
+  String get adminFilterSeniors;
+
+  /// No description provided for @adminFilterCaregivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Family members'**
+  String get adminFilterCaregivers;
+
+  /// No description provided for @adminFilterAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins'**
+  String get adminFilterAdmins;
+
+  /// No description provided for @adminStartedByFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Started by fewer than 5 people'**
+  String get adminStartedByFew;
 }
 
 class _AppLocalizationsDelegate

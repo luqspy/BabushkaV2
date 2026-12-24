@@ -11,6 +11,7 @@ class Profile {
     required this.fullName,
     this.phone,
     this.email,
+    this.isSuspended = false,
   });
 
   final String id;
@@ -18,6 +19,10 @@ class Profile {
   final String fullName;
   final String? phone;
   final String? email;
+
+  /// Paused by an admin (Sprint 7): groups, friends and the AI friend are
+  /// closed; SOS, check-in, medicines and family chat still work.
+  final bool isSuspended;
 }
 
 /// What a new account starts with. Sent as sign-up metadata; the database
@@ -145,6 +150,31 @@ enum BackendError {
 
   /// More than 10 friend requests in a day (Sprint 6.1).
   tooManyFriendRequests,
+
+  /// Her account is paused by an admin (Sprint 7).
+  paused,
+
+  /// Admin: course text breaks a rule (missing English, too long, a quiz
+  /// answer that isn't one of its options).
+  contentInvalid,
+
+  /// Admin: Malay text is missing, so the course can't be published.
+  malayMissing,
+
+  /// Admin: not on your own account.
+  notOnSelf,
+
+  /// Admin: the last admin can't be removed.
+  lastAdmin,
+
+  /// Admin: linked to family or friends, so the role can't change.
+  hasLinks,
+
+  /// Admin: people have started this course or lesson.
+  inUse,
+
+  /// Admin: the reason needs 5 to 300 characters.
+  reasonInvalid,
 
   /// No connection to the server.
   offline,

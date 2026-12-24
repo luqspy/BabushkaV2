@@ -139,37 +139,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminModeration => 'Moderation';
 
   @override
-  String get notReadyTitle => 'Not ready yet';
-
-  @override
-  String notReadyBody(int sprint) {
-    return 'This part of Babushka is still being built. It is planned for Sprint $sprint.';
-  }
-
-  @override
-  String get whatItWillDo => 'What it will do';
-
-  @override
-  String get plannedFamilyChat =>
-      'Send messages to your family, and join friendly groups with other Babushka members.';
-
-  @override
-  String get plannedAdminDashboard =>
-      'Platform statistics calculated from real usage: active users, lessons completed, alerts raised.';
-
-  @override
-  String get plannedAdminUsers =>
-      'Find, edit and suspend senior, caregiver and admin accounts, and see who is linked to whom.';
-
-  @override
-  String get plannedAdminCourses =>
-      'Write, translate and publish courses, lessons and quizzes.';
-
-  @override
-  String get plannedAdminModeration =>
-      'Review reported messages and AI conversations flagged by the safety checks.';
-
-  @override
   String get open => 'Open';
 
   @override
@@ -3121,4 +3090,1094 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chatCantSendFriend =>
       'You are no longer friends, so you can\'t send messages here. You can still read them.';
+
+  @override
+  String get errPaused =>
+      'Your account is paused for groups, friends and the AI friend. Your family chat, SOS and medicines still work.';
+
+  @override
+  String get errContentInvalid =>
+      'Something here breaks a rule: English is needed, some text may be too long, or a question has no right answer.';
+
+  @override
+  String get errMalayMissing =>
+      'Malay text is missing, so this course can\'t be published. Add the Malay text listed, then try again.';
+
+  @override
+  String get errNotOnSelf =>
+      'You can\'t do this to your own account. Ask another admin.';
+
+  @override
+  String get errLastAdmin =>
+      'This is the last admin. Make someone else an admin first.';
+
+  @override
+  String get errHasLinks =>
+      'This person is linked to family or has friends, so their role can\'t change.';
+
+  @override
+  String get errInUse =>
+      'People have started this, so it can\'t be deleted. Unpublish it instead.';
+
+  @override
+  String get errReasonInvalid => 'Write a reason of 5 to 300 characters.';
+
+  @override
+  String get aiPaused =>
+      'Your account is paused, so the AI friend and the scam checker are closed for now. Your family chat, SOS and medicines still work.';
+
+  @override
+  String get pausedTitle => 'Your account is paused';
+
+  @override
+  String get pausedBody =>
+      'Your family chat, SOS, check-in and medicines still work. Groups, friends and the AI friend are closed for now. Ask the Babushka team why.';
+
+  @override
+  String get chatCantSendPaused =>
+      'Your account is paused, so you can\'t write here for now. You can still read. Your family chat still works.';
+
+  @override
+  String get chatClosedForNow =>
+      'This chat is closed for now. You can still read it.';
+
+  @override
+  String get adminAudit => 'Audit log';
+
+  @override
+  String get adminDashboardIntro =>
+      'How Babushka is used, from real records. Totals only: no one is named.';
+
+  @override
+  String get adminUsersIntro =>
+      'Find an account, see who it is linked to, and pause it or change its role.';
+
+  @override
+  String get adminCoursesIntro =>
+      'Write and translate courses, lessons and quizzes, and publish them.';
+
+  @override
+  String get adminModerationIntro =>
+      'Reported messages, and people stopped from writing in groups. AI friend chats are private and never shown here.';
+
+  @override
+  String get adminAuditIntro =>
+      'What admins and the app have done, newest first. Nobody can change it.';
+
+  @override
+  String get adminActionFailed => 'That didn\'t work';
+
+  @override
+  String get adminClose => 'Close';
+
+  @override
+  String get adminReason => 'Reason';
+
+  @override
+  String get adminReasonHelp => '5 to 300 characters. Kept in the audit log.';
+
+  @override
+  String adminReasonWas(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get adminFewerThan5 => 'fewer than 5';
+
+  @override
+  String get adminFewerThan5People => 'fewer than 5 people';
+
+  @override
+  String adminPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminRoleSenior => 'Senior';
+
+  @override
+  String get adminRoleCaregiver => 'Family member';
+
+  @override
+  String get adminRoleAdmin => 'Admin';
+
+  @override
+  String get adminRoleSeniors => 'seniors';
+
+  @override
+  String get adminRoleCaregivers => 'family members';
+
+  @override
+  String get adminRoleAdmins => 'admins';
+
+  @override
+  String get adminStatusActive => 'Active';
+
+  @override
+  String get adminStatusPaused => 'Paused';
+
+  @override
+  String get adminSomeone => 'someone';
+
+  @override
+  String get adminNone => 'None';
+
+  @override
+  String get adminNever => 'Never';
+
+  @override
+  String get adminNoName => '(no name)';
+
+  @override
+  String get adminOpen => 'Open';
+
+  @override
+  String get adminEdit => 'Edit';
+
+  @override
+  String get adminDelete => 'Delete';
+
+  @override
+  String get adminSave => 'Save';
+
+  @override
+  String get adminSaved => 'Saved';
+
+  @override
+  String get adminUnsaved => 'Not saved yet';
+
+  @override
+  String get adminDraft => 'Draft';
+
+  @override
+  String get adminPublished => 'Published';
+
+  @override
+  String adminWorkedOut(String time) {
+    return 'Worked out at $time';
+  }
+
+  @override
+  String get adminRefresh => 'Refresh';
+
+  @override
+  String get adminPeopleTitle => 'People';
+
+  @override
+  String adminPausedCount(String count) {
+    return '$count paused';
+  }
+
+  @override
+  String get adminActive7d => 'Active in the last 7 days';
+
+  @override
+  String get adminLessons30d => 'Lessons finished in the last 30 days';
+
+  @override
+  String get adminOpenReports => 'Reports waiting';
+
+  @override
+  String get adminNothingToReview => 'Nothing to review';
+
+  @override
+  String get adminSeeModeration => 'See Moderation';
+
+  @override
+  String adminMoreThanLastWeek(int count) {
+    return '$count more than the 7 days before';
+  }
+
+  @override
+  String adminFewerThanLastWeek(int count) {
+    return '$count fewer than the 7 days before';
+  }
+
+  @override
+  String get adminSameAsLastWeek => 'Same as the 7 days before';
+
+  @override
+  String adminMoreThanLastMonth(int count) {
+    return '$count more than the 30 days before';
+  }
+
+  @override
+  String adminFewerThanLastMonth(int count) {
+    return '$count fewer than the 30 days before';
+  }
+
+  @override
+  String get adminSameAsLastMonth => 'Same as the 30 days before';
+
+  @override
+  String get adminActiveChartTitle => 'People active each week';
+
+  @override
+  String adminWeekReading(String week, String people) {
+    return 'Week of $week: $people';
+  }
+
+  @override
+  String get adminNoData => 'No figures yet';
+
+  @override
+  String get adminChartKeyCount => 'Number of people';
+
+  @override
+  String get adminChartKeyHidden => '1 to 4 people (exact number hidden)';
+
+  @override
+  String get adminActiveMeaning =>
+      'Active means they did something the app records: took a medicine, checked in, finished a lesson, sent a message, used the AI friend or raised an SOS. Opening the app is not recorded.';
+
+  @override
+  String get adminShowNumbers => 'Show the numbers';
+
+  @override
+  String get adminWeekOf => 'Week of';
+
+  @override
+  String get adminPeople => 'People';
+
+  @override
+  String get adminCoursesTitle => 'Courses';
+
+  @override
+  String get adminNoCourses => 'No courses yet.';
+
+  @override
+  String adminStarted(String count) {
+    return 'Started: $count';
+  }
+
+  @override
+  String adminFinished(String count) {
+    return 'Finished: $count';
+  }
+
+  @override
+  String adminAverageScore(int score) {
+    return 'Average quiz score: $score%';
+  }
+
+  @override
+  String get adminScoreHidden => 'Average quiz score: needs 5 results';
+
+  @override
+  String get adminCoursesNote =>
+      'Started and finished count people. A course with fewer than 5 quiz results shows no average.';
+
+  @override
+  String get adminSafetyTitle => 'Safety, last 30 days';
+
+  @override
+  String get adminSafetySos => 'SOS raised';
+
+  @override
+  String get adminSafetyCheckins => '“I\'m OK” check-ins';
+
+  @override
+  String get adminSafetyDosesTaken => 'Medicine doses taken';
+
+  @override
+  String get adminSafetyDosesMissed => 'Medicine doses missed';
+
+  @override
+  String get adminSafetyZoneExits => 'Left a safe zone';
+
+  @override
+  String get adminSafetySupport => 'AI friend support alerts';
+
+  @override
+  String get adminSafetyNote =>
+      'Totals only. Who it was stays with their family.';
+
+  @override
+  String get adminCommunityTitle => 'Community, last 30 days';
+
+  @override
+  String get adminCommunityGroup => 'Messages in groups';
+
+  @override
+  String get adminCommunityPrivate => 'Messages in private chats';
+
+  @override
+  String get adminCommunityFriends => 'New friendships';
+
+  @override
+  String get adminCommunityOpened => 'Reports made';
+
+  @override
+  String get adminCommunityClosed => 'Reports dealt with';
+
+  @override
+  String get adminCommunityNote => 'Messages are counted, never read.';
+
+  @override
+  String get adminPrivacyNote =>
+      'A total from 1 to 4 shows as “fewer than 5”, so a small number can\'t point to one person.';
+
+  @override
+  String get adminSearchLabel => 'Name, email or phone';
+
+  @override
+  String get adminSearchHelp =>
+      'Part of a name or email, or at least 3 digits of a phone number';
+
+  @override
+  String get adminAllRoles => 'Everyone';
+
+  @override
+  String get adminPausedOnly => 'Paused only';
+
+  @override
+  String adminPeopleFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people found',
+      one: '1 person found',
+      zero: 'No one found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminFirst200 =>
+      'Showing the first 200. Search to narrow it down.';
+
+  @override
+  String adminJoined(String date) {
+    return 'Joined $date';
+  }
+
+  @override
+  String get adminPersonTitle => 'Person';
+
+  @override
+  String get adminPausedTitle => 'Paused';
+
+  @override
+  String get adminPausedBody =>
+      'They can\'t write in groups, have friends or use the AI friend. SOS, check-in, medicines and family chat still work.';
+
+  @override
+  String adminPausedSince(String time, String name) {
+    return 'Since $time, by $name.';
+  }
+
+  @override
+  String get adminDetails => 'Details';
+
+  @override
+  String get adminPhone => 'Phone';
+
+  @override
+  String get adminEmail => 'Email';
+
+  @override
+  String get adminLanguage => 'Language';
+
+  @override
+  String get adminJoinedLabel => 'Joined';
+
+  @override
+  String get adminLastSignIn => 'Last signed in';
+
+  @override
+  String get adminActions => 'What you can do';
+
+  @override
+  String get adminThisIsYou =>
+      'This is your own account. Another admin must make these changes.';
+
+  @override
+  String get adminSuspend => 'Pause account';
+
+  @override
+  String get adminLift => 'Lift the pause';
+
+  @override
+  String adminSuspendTitle(String name) {
+    return 'Pause $name\'s account?';
+  }
+
+  @override
+  String get adminSuspendBody =>
+      'They won\'t be able to write in groups, have friends or use the AI friend. SOS, check-in, medicines and family chat keep working. They are told their account is paused, but not your reason.';
+
+  @override
+  String adminLiftTitle(String name) {
+    return 'Lift the pause on $name\'s account?';
+  }
+
+  @override
+  String get adminLiftBody =>
+      'Groups, friends and the AI friend open again for them.';
+
+  @override
+  String get adminMakeAdmin => 'Make admin';
+
+  @override
+  String adminMakeAdminTitle(String name) {
+    return 'Make $name an admin?';
+  }
+
+  @override
+  String get adminMakeAdminBody =>
+      'They will see this console: statistics, accounts, courses, reports and the audit log. Only do this for people on the Babushka team.';
+
+  @override
+  String get adminRemoveAdmin => 'Remove admin';
+
+  @override
+  String adminRemoveAdminTitle(String name) {
+    return 'Remove $name as an admin?';
+  }
+
+  @override
+  String get adminRemoveAdminBody =>
+      'They lose the console and become a family member account.';
+
+  @override
+  String get adminToCaregiver => 'Change to family member';
+
+  @override
+  String adminToCaregiverTitle(String name) {
+    return 'Change $name to a family member account?';
+  }
+
+  @override
+  String get adminToSenior => 'Change to senior';
+
+  @override
+  String adminToSeniorTitle(String name) {
+    return 'Change $name to a senior account?';
+  }
+
+  @override
+  String get adminSwitchBody =>
+      'For someone who picked the wrong role when signing up. Their home screen changes the next time they open the app.';
+
+  @override
+  String get adminCantSwitch =>
+      'Senior and family member can only be swapped before the account is linked to family or has friends.';
+
+  @override
+  String get adminLinkedTo => 'Linked to';
+
+  @override
+  String get adminNoLinks => 'Not linked to anyone.';
+
+  @override
+  String adminLinkSince(String role, String date) {
+    return '$role · since $date';
+  }
+
+  @override
+  String get adminReportsAbout => 'Reports about them';
+
+  @override
+  String get adminNoReports => 'No reports.';
+
+  @override
+  String adminReportsMade(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'They have made $count reports.',
+      one: 'They have made 1 report.',
+      zero: 'They have made no reports.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminGroups => 'Groups';
+
+  @override
+  String get adminNotBanned => 'They can write in groups.';
+
+  @override
+  String adminBannedSince(String date) {
+    return 'Stopped from writing in groups since $date';
+  }
+
+  @override
+  String get adminLiftBan => 'Let them write in groups';
+
+  @override
+  String adminLiftBanTitle(String name) {
+    return 'Let $name write in groups again?';
+  }
+
+  @override
+  String get adminLiftBanBody =>
+      'They can post in the groups they belong to again.';
+
+  @override
+  String get adminPersonPrivacy =>
+      'Health, places and chats are not shown here. They belong to the person and the family they chose.';
+
+  @override
+  String get adminNewCourse => 'New course';
+
+  @override
+  String get adminEditCourse => 'Edit course';
+
+  @override
+  String adminLessonCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons',
+      one: '1 lesson',
+      zero: 'No lessons',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminStartedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Started by $count people',
+      one: 'Started by 1 person',
+      zero: 'Nobody started yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminNeedsMalay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count texts need Malay',
+      one: '1 text needs Malay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminCatDevice => 'Device basics';
+
+  @override
+  String get adminCatSafety => 'Safety';
+
+  @override
+  String get adminCatCommunication => 'Keeping in touch';
+
+  @override
+  String get adminCatFinance => 'Money';
+
+  @override
+  String get adminCatDaily => 'Daily life';
+
+  @override
+  String get adminCatHealth => 'Health';
+
+  @override
+  String get adminCourseDetails => 'Course details';
+
+  @override
+  String get adminFieldTitle => 'Title';
+
+  @override
+  String get adminFieldSummary => 'Summary';
+
+  @override
+  String get adminFieldText => 'Lesson text';
+
+  @override
+  String get adminFieldQuestion => 'Question';
+
+  @override
+  String get adminFieldExplanation =>
+      'Why the right answer is right (optional)';
+
+  @override
+  String adminInEnglish(String field) {
+    return '$field (English)';
+  }
+
+  @override
+  String adminInMalay(String field) {
+    return '$field (Bahasa Melayu)';
+  }
+
+  @override
+  String get adminEnglishNeeded => 'English is needed';
+
+  @override
+  String get adminMalayBeforePublish => 'Needed before publishing';
+
+  @override
+  String get adminCategory => 'Topic';
+
+  @override
+  String get adminMinutes => 'Minutes for the whole course';
+
+  @override
+  String get adminMinutesRange => '1 to 240 minutes';
+
+  @override
+  String get adminDifficulty => 'How hard';
+
+  @override
+  String get adminEasy => 'Easy';
+
+  @override
+  String get adminMedium => 'Medium';
+
+  @override
+  String get adminHarder => 'Harder';
+
+  @override
+  String get adminIcon => 'Picture';
+
+  @override
+  String get adminIconPhone => 'Phone';
+
+  @override
+  String get adminIconShield => 'Shield';
+
+  @override
+  String get adminIconChat => 'Chat';
+
+  @override
+  String get adminIconBank => 'Bank';
+
+  @override
+  String get adminIconTaxi => 'Taxi';
+
+  @override
+  String get adminIconBasket => 'Basket';
+
+  @override
+  String get adminIconWalk => 'Walking';
+
+  @override
+  String get adminIconStar => 'Star';
+
+  @override
+  String get adminIconBook => 'Book';
+
+  @override
+  String get adminCreateDraft => 'Create draft';
+
+  @override
+  String get adminPublishing => 'Publishing';
+
+  @override
+  String get adminSeniorsSeeIt => 'Seniors can see this course.';
+
+  @override
+  String get adminSeniorsDontSee =>
+      'This is a draft. Seniors don\'t see it yet.';
+
+  @override
+  String get adminNeedsALesson => 'Add at least one lesson before publishing.';
+
+  @override
+  String get adminMalayMissingTitle => 'Still needs Malay';
+
+  @override
+  String get adminMissingCourseTitle => 'Course title';
+
+  @override
+  String get adminMissingCourseSummary => 'Course summary';
+
+  @override
+  String adminMissingLessonTitle(int n) {
+    return 'Lesson $n: title';
+  }
+
+  @override
+  String adminMissingLessonText(int n) {
+    return 'Lesson $n: text';
+  }
+
+  @override
+  String adminMissingQuestion(int n, int q) {
+    return 'Lesson $n: question $q';
+  }
+
+  @override
+  String get adminPublish => 'Publish';
+
+  @override
+  String get adminUnpublish => 'Unpublish';
+
+  @override
+  String get adminPublishTitle => 'Publish this course?';
+
+  @override
+  String get adminPublishBody => 'Seniors will see it in Learn straight away.';
+
+  @override
+  String get adminUnpublishTitle => 'Unpublish this course?';
+
+  @override
+  String get adminUnpublishBody =>
+      'Seniors won\'t see it in Learn any more. Their progress and badges are kept.';
+
+  @override
+  String get adminLessons => 'Lessons';
+
+  @override
+  String get adminAddLesson => 'Add lesson';
+
+  @override
+  String get adminNoLessons => 'No lessons yet.';
+
+  @override
+  String adminLessonN(int n, String title) {
+    return 'Lesson $n: $title';
+  }
+
+  @override
+  String adminQuestionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+      zero: 'No quiz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminStartedByPeople =>
+      'Started by people, so it can\'t be deleted';
+
+  @override
+  String get adminMoveUp => 'Move up';
+
+  @override
+  String get adminMoveDown => 'Move down';
+
+  @override
+  String adminDeleteLessonTitle(int n) {
+    return 'Delete lesson $n?';
+  }
+
+  @override
+  String get adminDeleteLessonBody =>
+      'The lesson and its quiz are deleted. The lessons after it move up. This can\'t be undone.';
+
+  @override
+  String get adminDeleteCourse => 'Delete course';
+
+  @override
+  String get adminDeleteCourseHelp =>
+      'Only for a course nobody has started. Otherwise unpublish it.';
+
+  @override
+  String get adminDeleteCourseTitle => 'Delete this course?';
+
+  @override
+  String get adminDeleteCourseBody =>
+      'The course, its lessons, quizzes and badge are deleted. This can\'t be undone.';
+
+  @override
+  String get adminNewLesson => 'New lesson';
+
+  @override
+  String adminEditLesson(int n) {
+    return 'Edit lesson $n';
+  }
+
+  @override
+  String get adminLessonText => 'Lesson';
+
+  @override
+  String get adminFormatHelp =>
+      'Leave an empty line between paragraphs. Start a line with “- ” for a point or “1. ” for a step. Put **two stars** around words to make them bold.';
+
+  @override
+  String get adminPreview => 'Preview';
+
+  @override
+  String get adminPreviewHelp => 'As a senior sees it, at Large text.';
+
+  @override
+  String get adminPreviewEmpty => 'Nothing written yet';
+
+  @override
+  String get adminQuiz => 'Quiz';
+
+  @override
+  String get adminNoQuestions =>
+      'No questions. A lesson without a quiz ends with a Finish button.';
+
+  @override
+  String adminQuestionN(int n) {
+    return 'Question $n';
+  }
+
+  @override
+  String get adminRemoveQuestion => 'Remove question';
+
+  @override
+  String get adminAnswersHelp =>
+      '2 to 5 answers. Pick the right one with the round button.';
+
+  @override
+  String adminAnswerN(int n) {
+    return 'Answer $n';
+  }
+
+  @override
+  String adminAnswerRight(int n) {
+    return 'Answer $n (right answer)';
+  }
+
+  @override
+  String adminRightAnswerN(int n) {
+    return 'Answer $n is the right answer';
+  }
+
+  @override
+  String get adminRemoveAnswer => 'Remove this answer';
+
+  @override
+  String get adminAddAnswer => 'Add answer';
+
+  @override
+  String get adminAddQuestion => 'Add question';
+
+  @override
+  String get adminSaveLesson => 'Save lesson';
+
+  @override
+  String get adminFixMarked => 'Fix the fields marked in red, then save again.';
+
+  @override
+  String get modShowOpen => 'Waiting';
+
+  @override
+  String get modShowDecided => 'Dealt with';
+
+  @override
+  String get modShowAll => 'All';
+
+  @override
+  String get modNoneOpen =>
+      'Nothing is waiting. Choose “Dealt with” to see earlier reports.';
+
+  @override
+  String get modOpenPerson => 'Open their page';
+
+  @override
+  String get modBansTitle => 'Stopped from writing in groups';
+
+  @override
+  String get modNoBans => 'Nobody is stopped from writing in groups.';
+
+  @override
+  String modBy(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String get auditIntro =>
+      'Medicines, SOS and safe zones are left out: they would show a named person\'s health and places.';
+
+  @override
+  String get auditWhat => 'What happened';
+
+  @override
+  String get auditAnything => 'Anything';
+
+  @override
+  String get auditWho => 'Who did it';
+
+  @override
+  String get auditAnyone => 'Anyone';
+
+  @override
+  String get auditAnyDate => 'Any date';
+
+  @override
+  String auditDates(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get auditClearDates => 'Any date';
+
+  @override
+  String get auditEmpty => 'Nothing matches.';
+
+  @override
+  String get auditNewer => 'Newer';
+
+  @override
+  String get auditOlder => 'Older';
+
+  @override
+  String get auditSystem => 'The app';
+
+  @override
+  String auditSuspended(String name) {
+    return 'Paused $name\'s account';
+  }
+
+  @override
+  String auditUnsuspended(String name) {
+    return 'Lifted the pause on $name\'s account';
+  }
+
+  @override
+  String auditRoleChanged(String name, String from, String to) {
+    return 'Changed $name from $from to $to';
+  }
+
+  @override
+  String auditBanLifted(String name) {
+    return 'Let $name write in groups again';
+  }
+
+  @override
+  String get auditReportRemoved => 'Dealt with a report: removed the message';
+
+  @override
+  String get auditReportBanned =>
+      'Dealt with a report: removed it and stopped the sender writing in groups';
+
+  @override
+  String get auditReportDismissed => 'Dealt with a report: no action';
+
+  @override
+  String get auditMessageRemoved => 'Removed a message';
+
+  @override
+  String auditCourseCreated(String title) {
+    return 'Created the course $title';
+  }
+
+  @override
+  String auditCourseChanged(String title) {
+    return 'Changed the course $title';
+  }
+
+  @override
+  String auditCoursePublished(String title) {
+    return 'Published the course $title';
+  }
+
+  @override
+  String auditCourseUnpublished(String title) {
+    return 'Unpublished the course $title';
+  }
+
+  @override
+  String auditCourseDeleted(String title) {
+    return 'Deleted the course $title';
+  }
+
+  @override
+  String auditLessonCreated(String title, String course) {
+    return 'Added the lesson $title to $course';
+  }
+
+  @override
+  String auditLessonChanged(String title, String course) {
+    return 'Changed the lesson $title in $course';
+  }
+
+  @override
+  String auditLessonDeleted(String title, String course) {
+    return 'Deleted the lesson $title from $course';
+  }
+
+  @override
+  String auditLessonMoved(String title, String course, String from, String to) {
+    return 'Moved the lesson $title in $course from $from to $to';
+  }
+
+  @override
+  String auditLinked(String name) {
+    return 'Linked with $name';
+  }
+
+  @override
+  String auditLinkRemoved(String name) {
+    return 'Removed the family link with $name';
+  }
+
+  @override
+  String get auditLinkChanged => 'Changed what family can see';
+
+  @override
+  String get auditKindSuspended => 'Accounts paused';
+
+  @override
+  String get auditKindUnsuspended => 'Pauses lifted';
+
+  @override
+  String get auditKindRole => 'Roles changed';
+
+  @override
+  String get auditKindBanLifted => 'Group bans lifted';
+
+  @override
+  String get auditKindReport => 'Reports dealt with';
+
+  @override
+  String get auditKindMessage => 'Messages removed';
+
+  @override
+  String get auditKindCourseCreated => 'Courses created';
+
+  @override
+  String get auditKindCourseChanged => 'Courses changed';
+
+  @override
+  String get auditKindCourseDeleted => 'Courses deleted';
+
+  @override
+  String get auditKindCoursePublished => 'Courses published';
+
+  @override
+  String get auditKindCourseUnpublished => 'Courses unpublished';
+
+  @override
+  String get auditKindLessonCreated => 'Lessons added';
+
+  @override
+  String get auditKindLessonChanged => 'Lessons changed';
+
+  @override
+  String get auditKindLessonDeleted => 'Lessons deleted';
+
+  @override
+  String get auditKindLessonMoved => 'Lessons moved';
+
+  @override
+  String get auditKindPairing => 'Family linked';
+
+  @override
+  String get auditKindLink => 'Family links changed';
+
+  @override
+  String get adminFilterSeniors => 'Seniors';
+
+  @override
+  String get adminFilterCaregivers => 'Family members';
+
+  @override
+  String get adminFilterAdmins => 'Admins';
+
+  @override
+  String get adminStartedByFew => 'Started by fewer than 5 people';
 }

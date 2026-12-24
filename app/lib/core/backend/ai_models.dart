@@ -26,6 +26,9 @@ enum AiProblem {
   /// Memory book: she has not told enough yet to make a story.
   tooShort,
 
+  /// Her account is paused by an admin (Sprint 7).
+  paused,
+
   /// Anything else: the AI service failed or gave an unusable answer.
   failed,
 }

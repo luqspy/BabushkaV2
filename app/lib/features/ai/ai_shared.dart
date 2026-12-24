@@ -49,6 +49,7 @@ String aiErrorText(AppLocalizations l10n, Object error) {
       AiProblem.tooShort => l10n.memoryTooShort,
       AiProblem.offline => backendErrorText(l10n, BackendError.offline),
       AiProblem.noConsent => l10n.aiNeedsConsent,
+      AiProblem.paused => l10n.aiPaused,
       AiProblem.failed => l10n.aiFailed,
     };
   }
