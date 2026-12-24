@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/backend/admin_models.dart';
 import '../../core/backend/backend.dart';
 import '../../core/backend/chat_models.dart';
 import '../../core/backend/models.dart';
@@ -9,6 +11,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/error_panel.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../chat/report_sheet.dart';
+import 'admin_providers.dart';
+import 'admin_widgets.dart';
 
 /// Reports, open ones first (`moderation_queue()`, admin only).
 final moderationQueueProvider = FutureProvider<List<ModerationItem>>((
@@ -27,8 +31,8 @@ final moderationQueueProvider = FutureProvider<List<ModerationItem>>((
 /// The admin's moderation queue (Sprint 6). Each report shows what was
 /// reported and why, who sent it and where, and three decisions: remove
 /// the message, remove it and stop the sender writing in groups, or
-/// dismiss. Every decision is in the audit log. The rest of the admin tools
-/// come in Sprint 7.
+/// dismiss. Every decision is in the audit log. Sprint 7 adds filters, a
+/// link to the person's page and the list of group bans.
 class ModerationQueue extends ConsumerStatefulWidget {
   const ModerationQueue({super.key});
 
@@ -36,9 +40,12 @@ class ModerationQueue extends ConsumerStatefulWidget {
   ConsumerState<ModerationQueue> createState() => _ModerationQueueState();
 }
 
+enum _Show { open, decided, all }
+
 class _ModerationQueueState extends ConsumerState<ModerationQueue> {
   String? _busy;
   Object? _error;
+  var _show = _Show.open;
 
   Future<void> _decide(ModerationItem item, ModerationAction action) async {
     setState(() {
@@ -66,18 +73,45 @@ class _ModerationQueueState extends ConsumerState<ModerationQueue> {
     if (!queue.hasValue) {
       return const Center(child: CircularProgressIndicator());
     }
-    final items = queue.value!;
-    final open = items.where((i) => i.open).length;
+    final all = queue.value!;
+    final open = all.where((i) => i.open).length;
+    final items = [
+      for (final i in all)
+        if (_show == _Show.all || (i.open == (_show == _Show.open))) i,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(l10n.modOpenCount(open), style: text.titleMedium),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final (show, label) in [
+              (_Show.open, l10n.modShowOpen),
+              (_Show.decided, l10n.modShowDecided),
+              (_Show.all, l10n.modShowAll),
+            ])
+              ChoiceChip(
+                label: Text(label),
+                selected: _show == show,
+                onSelected: (_) => setState(() => _show = show),
+              ),
+          ],
+        ),
         const SizedBox(height: AppTokens.gap),
         if (_error case final error?) ...[
           ErrorPanel(errorText(l10n, error)),
           const SizedBox(height: AppTokens.gap),
         ],
-        if (items.isEmpty) Text(l10n.modEmpty, style: text.bodyLarge),
+        if (items.isEmpty)
+          Text(
+            _show == _Show.open && all.isNotEmpty
+                ? l10n.modNoneOpen
+                : l10n.modEmpty,
+            style: text.bodyLarge,
+          ),
         for (final item in items) ...[
           _ReportCard(
             item: item,
@@ -86,7 +120,104 @@ class _ModerationQueueState extends ConsumerState<ModerationQueue> {
           ),
           const SizedBox(height: AppTokens.gap),
         ],
+        const SizedBox(height: AppTokens.gap),
+        const _GroupBans(),
       ],
+    );
+  }
+}
+
+/// People stopped from writing in groups, each with Lift ban.
+class _GroupBans extends ConsumerStatefulWidget {
+  const _GroupBans();
+
+  @override
+  ConsumerState<_GroupBans> createState() => _GroupBansState();
+}
+
+class _GroupBansState extends ConsumerState<_GroupBans> {
+  bool _busy = false;
+
+  Future<void> _lift(ChannelBan ban) async {
+    final l10n = AppLocalizations.of(context);
+    final reason = await askReason(
+      context,
+      title: l10n.adminLiftBanTitle(ban.name),
+      body: l10n.adminLiftBanBody,
+      action: l10n.adminLiftBan,
+    );
+    if (reason == null) return;
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(backendProvider)!
+          .liftChannelBan(ban.userId, reason: reason);
+      invalidatePeople(ref);
+    } catch (e) {
+      // Not awaited, so the busy spinner stops while the message shows.
+      if (mounted) showAdminError(context, e).ignore();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final colors = BabushkaColors.of(context);
+    final bans = ref.watch(channelBansProvider);
+    return AdminCard(
+      title: l10n.modBansTitle,
+      child: AdminAsync(
+        value: bans,
+        onRetry: () => ref.invalidate(channelBansProvider),
+        builder: (list) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (list.isEmpty) Text(l10n.modNoBans, style: text.bodyLarge),
+            for (final b in list)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    SizedBox(
+                      width: 360,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(b.name, style: text.titleMedium),
+                          Text(
+                            [
+                              l10n.adminBannedSince(adminDate(context, b.at)),
+                              if (b.bannedBy != null) l10n.modBy(b.bannedBy!),
+                              if (b.reason != null) b.reason!,
+                            ].join(' · '),
+                            style: text.bodyMedium?.copyWith(
+                              color: colors.muted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    OutlinedButton(
+                      onPressed: () => context.push('/admin/users/${b.userId}'),
+                      child: Text(l10n.modOpenPerson),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: _busy ? null : () => _lift(b),
+                      icon: const Icon(Icons.check_circle_outline_rounded),
+                      label: Text(l10n.adminLiftBan),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -169,6 +300,17 @@ class _ReportCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(body, style: text.bodyLarge),
+            ),
+          ],
+          if (item.reportedId case final id?) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => context.push('/admin/users/$id'),
+                icon: const Icon(Icons.person_search_rounded),
+                label: Text(l10n.modOpenPerson),
+              ),
             ),
           ],
           if (item.reason != item.category.name) ...[

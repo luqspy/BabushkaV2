@@ -2,7 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/admin/admin_person_screen.dart';
 import '../../features/admin/admin_shell_screen.dart';
+import '../../features/admin/course_editor_screen.dart';
+import '../../features/admin/lesson_editor_screen.dart';
 import '../../features/auth/auth_flow_screen.dart';
 import '../../features/auth/consent_screen.dart';
 import '../../features/auth/needs_account_screen.dart';
@@ -37,8 +40,6 @@ import '../../features/location/zone_list_screen.dart';
 import '../../features/medicine/medicine_form_screen.dart';
 import '../../features/medicine/medicine_list_screen.dart';
 import '../../features/medicine/medicine_today_screen.dart';
-import '../../features/planned/planned_feature.dart';
-import '../../features/planned/planned_feature_screen.dart';
 import '../../features/reminders/reminders_screen.dart';
 import '../../features/senior/senior_home_screen.dart';
 import '../../features/settings/settings_screen.dart';
@@ -58,7 +59,7 @@ const _publicPaths = {'/', '/sign-in', '/sign-up', '/settings'};
 ///   shows a spinner, or the error with "Try again".
 /// - Privacy notice not yet agreed: /consent.
 /// - Otherwise each role stays in its own area; the shared pages
-///   (/settings, /planned/…) are open to all.
+///   (/settings) is open to all.
 @visibleForTesting
 String? authRedirect({
   required String location,
@@ -86,7 +87,7 @@ String? authRedirect({
   }
   if (!t.accepted) return stayOn('/consent');
 
-  if (location == '/settings' || location.startsWith('/planned/')) return null;
+  if (location == '/settings') return null;
   final home = p.role.homePath;
   if (location == home || location.startsWith('$home/')) return null;
   return home;
@@ -370,18 +371,32 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
-      GoRoute(path: '/admin', builder: (_, _) => const AdminShellScreen()),
-      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(
-        path: '/planned/:feature',
-        redirect: (_, state) =>
-            PlannedFeature.fromName(state.pathParameters['feature']) == null
-            ? '/'
-            : null,
-        builder: (_, state) => PlannedFeatureScreen(
-          feature: PlannedFeature.fromName(state.pathParameters['feature'])!,
-        ),
+        path: '/admin',
+        builder: (_, _) => const AdminShellScreen(),
+        routes: [
+          needsAccount(
+            'users/:id',
+            (_, state) =>
+                AdminPersonScreen(userId: state.pathParameters['id']!),
+          ),
+          needsAccount(
+            'courses/:courseId',
+            (_, state) =>
+                CourseEditorScreen(courseId: state.pathParameters['courseId']!),
+            routes: [
+              needsAccount(
+                'lessons/:lessonId',
+                (_, state) => LessonEditorScreen(
+                  courseId: state.pathParameters['courseId']!,
+                  lessonId: state.pathParameters['lessonId']!,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
+      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
     ],
   );
   ref.onDispose(router.dispose);
