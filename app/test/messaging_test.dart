@@ -435,6 +435,7 @@ void main() {
 
       await tapText(tester, 'Remove and stop them writing in groups');
       expect(find.text('Nothing waiting'), findsOneWidget);
+      await tapText(tester, 'Dealt with');
       expect(
         find.text('Handled: removed, and stopped from writing in groups'),
         findsOneWidget,

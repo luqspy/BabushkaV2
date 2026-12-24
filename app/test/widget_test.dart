@@ -257,25 +257,19 @@ void main() {
     expect(find.textContaining('not connected to the server'), findsOneWidget);
   });
 
-  testWidgets('admin sections each describe their planned content', (
+  testWidgets('admin console without a server says it needs an account', (
     tester,
   ) async {
     final container = await pumpApp(tester, size: const Size(1280, 800));
     container.read(routerProvider).go('/admin');
     await tester.pumpAndSettle();
     expect(find.text('Babushka! Admin'), findsOneWidget);
-    expect(find.textContaining('calculated from real usage'), findsOneWidget);
-
-    await tester.tap(find.text('Moderation'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Review reported messages'), findsOneWidget);
-  });
-
-  testWidgets('unknown planned feature goes back to the start', (tester) async {
-    final container = await pumpApp(tester);
-    container.read(routerProvider).go('/planned/nonsense');
-    await tester.pumpAndSettle();
-    expect(find.text('Babushka!'), findsOneWidget);
+    expect(find.text('Needs an account'), findsOneWidget);
+    for (final section in ['Users', 'Courses', 'Moderation', 'Audit log']) {
+      await tester.tap(find.text(section));
+      await tester.pumpAndSettle();
+      expect(find.text('Needs an account'), findsOneWidget);
+    }
   });
 
   group('settings', () {
