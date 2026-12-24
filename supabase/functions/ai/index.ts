@@ -206,9 +206,9 @@ Deno.serve(async (req) => {
 
   const { data: profile } = await admin.from('profiles')
     .select('role, full_name, is_suspended').eq('id', user.id).maybeSingle();
-  if (!profile || profile.role !== 'senior' || profile.is_suspended) {
-    return fail(403, 'not_senior');
-  }
+  if (!profile || profile.role !== 'senior') return fail(403, 'not_senior');
+  // Paused by an admin (Sprint 7): the AI friend and scam checker are closed.
+  if (profile.is_suspended) return fail(403, 'paused');
   const { data: consented } = await admin.rpc('has_ai_consent', { p_user: user.id });
   if (consented !== true) return fail(403, 'no_consent');
 

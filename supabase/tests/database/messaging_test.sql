@@ -3,7 +3,7 @@
 -- her caregiver; Admin 33333333-...).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(49);
+select plan(50);
 
 create or replace function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -212,6 +212,9 @@ select throws_ok(
 select pg_temp.act_as('33333333-3333-4333-8333-333333333333');
 select is((select count(*)::int from public.moderation_queue() where status = 'open'), 1,
   'the admin sees one open report');
+select is((select reported_id from public.moderation_queue()),
+  '55555555-5555-4555-8555-555555555555'::uuid,
+  'the queue links to the person who wrote the message (Sprint 7)');
 select public.moderate_report((select id from public.reports), 'ban');
 select is((select (status::text, action) from public.reports), ('actioned'::text, 'banned'::text),
   'banning closes the report');

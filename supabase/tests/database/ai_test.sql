@@ -3,7 +3,7 @@
 -- her caregiver with alerts; Admin 33333333-...).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(25);
+select plan(26);
 
 create or replace function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -124,8 +124,10 @@ select lives_ok(
   'and can clear it after checking on her');
 
 select pg_temp.act_as('33333333-3333-4333-8333-333333333333');
-select is((select count(*)::int from public.ai_messages where flagged), 1,
-  'admins see guardrail-flagged messages for review');
+select is((select count(*)::int from public.ai_messages where flagged), 0,
+  'admins never read AI friend messages, flagged ones included (Sprint 7)');
+select is((select count(*)::int from public.support_alerts), 0,
+  'nor which senior raised a support alert');
 
 select * from finish();
 rollback;
